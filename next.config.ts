@@ -37,6 +37,10 @@ const nextConfig: NextConfig = {
         source: "/aias",
         destination: "/aias/index.html",
       },
+      {
+        source: "/ddal0901",
+        destination: "/ddal0901/index.html",
+      },
     ];
   },
 };
