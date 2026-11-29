@@ -27,11 +27,16 @@
       --info-soft: rgba(94, 163, 245, 0.15);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(224, 108, 62, 0.25); }
+    html {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     html, body {
       margin: 0;
       padding: 0;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
+      width: 100%;
+      max-width: 100vw;
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -486,12 +491,16 @@
 
     /* Smartphone optimizations */
     @media (max-width: 680px) {
-      header { padding: 10px 12px; }
-      .brand h1 { font-size: 0.98rem; }
+      html { font-size: 21px; }
+      header { padding: 12px 14px; }
+      .brand h1 { font-size: 1.15rem; }
+      .brand small { font-size: 0.82rem; }
+      .tab-btn, .util-btn { font-size: 0.92rem; padding: 9px 14px; min-height: 44px; }
+      .node-chip { font-size: 0.92rem; padding: 10px 13px; min-height: 44px; }
       .util-btn.print-only-desktop { display: none; }
-      main, .hint-bar { padding: 0 10px; }
-      section.panel { padding: 13px 12px; border-radius: 12px; }
-      .diagram-wrap { max-height: 62vh; padding: 10px 4px; }
+      main, .hint-bar { padding: 0 10px; width: 100%; max-width: 100vw; }
+      section.panel { padding: 14px 12px; border-radius: 12px; width: 100%; max-width: 100%; overflow: hidden; }
+      .diagram-wrap { max-height: 62vh; width: 100%; max-width: 100%; padding: 10px 4px; }
       .sb-abilities { grid-template-columns: repeat(3, 1fr); }
       .modal-backdrop {
         padding: 0;
@@ -499,11 +508,13 @@
       }
       .modal-box {
         max-width: 100%;
-        max-height: 90dvh;
+        max-height: 92dvh;
         border-radius: 18px 18px 0 0;
         border-bottom: none;
         animation: slideUp 0.2s ease-out;
       }
+      .modal-title-wrap h3 { font-size: 1.28rem; }
+      .m-section p, .m-section ul, .read-aloud, .statblock { font-size: 1.05rem; }
       @keyframes slideUp {
         from { transform: translateY(100%); }
         to { transform: translateY(0); }
@@ -1830,6 +1841,7 @@ flowchart TD
     mermaid.initialize({
       startOnLoad: false,
       theme: "dark",
+      themeVariables: { fontSize: "20px" },
       securityLevel: "loose",
       flowchart: { useMaxWidth: false, htmlLabels: false, curve: "basis" }
     });
@@ -1838,14 +1850,14 @@ flowchart TD
       buildQuickChips();
       await mermaid.run({ querySelector: ".mermaid" });
 
-      // Set readable initial zoom (on phones, start comfortably scaled & scrollable)
+      // Set readable initial zoom (on phones, start large & comfortably scrollable)
       document.querySelectorAll("section.panel").forEach(sec => {
         const svg = sec.querySelector(".mermaid svg");
         if (svg) {
           const vb = svg.viewBox && svg.viewBox.baseVal;
           const naturalW = (vb && vb.width) ? vb.width : svg.getBoundingClientRect().width;
-          const mobileTarget = Math.max(540, Math.min(naturalW, 780));
-          const desktopTarget = Math.min(naturalW, 1180);
+          const mobileTarget = Math.max(880, Math.min(naturalW * 1.05, 1350));
+          const desktopTarget = Math.min(naturalW, 1280);
           const initialW = window.innerWidth <= 680 ? mobileTarget : desktopTarget;
           svg.dataset.baseWidth = initialW;
           svg.style.width = Math.round(initialW) + "px";
