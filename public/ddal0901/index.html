@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>DDAL09-01: Escape from Elturgard — Schermo DM Interattivo</title>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
@@ -26,58 +26,79 @@
       --info: #5ea3f5;
       --info-soft: rgba(94, 163, 245, 0.15);
     }
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(224, 108, 62, 0.25); }
+    html, body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
+      overflow-x: hidden;
     }
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Sticky Compact Header */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(15, 17, 23, 0.95);
+      background: rgba(15, 17, 23, 0.96);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 10px 16px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .header-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
     .brand h1 {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       letter-spacing: 0.2px;
+      line-height: 1.25;
     }
     .brand h1 span { color: var(--accent); }
     .brand small {
+      display: block;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
+    }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .tabs {
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
-      align-items: center;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
     }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn, .util-btn {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.84rem;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 36px;
       transition: all 0.15s ease;
     }
     .tab-btn:hover, .util-btn:hover { border-color: var(--accent); }
@@ -87,138 +108,239 @@
       color: #fff;
     }
     .util-btn.gold {
-      border-color: rgba(230, 184, 92, 0.5);
+      border-color: rgba(230, 184, 92, 0.55);
       color: var(--gold);
     }
     .util-btn.gold:hover {
       background: var(--gold-soft);
       border-color: var(--gold);
     }
+
     .hint-bar {
       max-width: 1420px;
-      margin: 14px auto 0;
-      padding: 0 20px;
+      margin: 12px auto 0;
+      padding: 0 14px;
     }
     .hint-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: block;
       background: var(--accent-soft);
-      border: 1px solid rgba(224, 108, 62, 0.4);
+      border: 1px solid rgba(224, 108, 62, 0.38);
       color: #ffd7c7;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
     }
+
     main {
       max-width: 1420px;
-      margin: 16px auto 64px;
-      padding: 0 20px;
+      margin: 14px auto 64px;
+      padding: 0 14px;
     }
     section.panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 22px;
+      padding: 16px;
+      margin-bottom: 20px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
     section.panel.hidden { display: none; }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
     section.panel h2 {
-      margin: 0 0 4px;
-      font-size: 1.2rem;
+      margin: 0;
+      font-size: 1.15rem;
       color: var(--accent);
     }
+    .zoom-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #13161e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .zoom-btn {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 30px;
+    }
+    .zoom-btn:hover, .zoom-btn:active {
+      background: var(--accent-soft);
+      color: #fff;
+    }
     .subtitle {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .diagram-wrap {
-      overflow-x: auto;
-      padding: 14px 6px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 6px;
       background: #13161e;
       border-radius: 10px;
       border: 1px solid var(--border);
       text-align: center;
+      max-height: 75vh;
+    }
+    .diagram-inner {
+      display: inline-block;
+      min-width: 100%;
+      transform-origin: top left;
     }
     .mermaid svg {
-      max-width: 100%;
       height: auto;
+      display: block;
+      margin: 0 auto;
     }
-    /* Interactive Mermaid nodes */
+    /* Interactive Mermaid nodes — bulletproof touch & pointer */
+    .mermaid svg .node,
+    .mermaid svg .node * {
+      cursor: pointer !important;
+      pointer-events: all !important;
+    }
     .mermaid svg .node {
-      cursor: pointer;
-      transition: filter 0.15s ease, transform 0.15s ease;
+      touch-action: manipulation;
+      transition: filter 0.15s ease;
     }
-    .mermaid svg .node:hover {
-      filter: drop-shadow(0 0 8px rgba(224, 108, 62, 0.75)) brightness(1.14);
+    .mermaid svg .node:hover,
+    .mermaid svg .node:active {
+      filter: drop-shadow(0 0 8px rgba(224, 108, 62, 0.8)) brightness(1.14);
     }
     .mermaid svg .node:hover rect,
     .mermaid svg .node:hover polygon {
       stroke: #f07e50 !important;
       stroke-width: 2.2px !important;
     }
+
+    /* Quick-Tap Chips (super handy on smartphone!) */
+    .quick-nodes {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .quick-nodes-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .node-chip {
+      background: var(--card-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .node-chip:hover, .node-chip:active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .node-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.combat { background: var(--danger); }
+    .dot.social { background: var(--ok); }
+    .dot.explore { background: var(--gold); }
+    .dot.secret { background: #c084fc; }
+
     .note {
       background: var(--accent-soft);
       border-left: 3px solid var(--accent);
-      padding: 10px 14px;
+      padding: 10px 13px;
       border-radius: 6px;
-      font-size: 0.88rem;
-      margin-top: 14px;
+      font-size: 0.86rem;
+      margin-top: 12px;
     }
 
-    /* Modal / DM Pop-up */
+    /* Modal / Mobile Bottom-Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 12, 0.76);
+      background: rgba(5, 7, 12, 0.8);
       backdrop-filter: blur(4px);
-      z-index: 100;
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       width: 100%;
       max-width: 760px;
       max-height: 88vh;
+      max-height: 88dvh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
       overflow: hidden;
-      animation: popIn 0.16s ease-out;
+      animation: popIn 0.18s ease-out;
     }
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .modal-header {
-      padding: 16px 20px;
+      padding: 14px 16px;
       background: var(--card-elev);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+      flex-shrink: 0;
     }
     .modal-title-wrap h3 {
-      margin: 4px 0 0;
-      font-size: 1.15rem;
+      margin: 5px 0 0;
+      font-size: 1.08rem;
       color: #fff;
+      line-height: 1.3;
     }
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -232,55 +354,62 @@
     .badge.explore { background: var(--gold-soft); color: #f6d58e; border-color: rgba(230,184,92,0.4); }
     .badge.secret { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border-color: rgba(168,85,247,0.45); }
     .close-btn {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      color: var(--muted);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.35rem;
       line-height: 1;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .close-btn:hover { color: #fff; border-color: var(--accent); background: var(--accent-soft); }
+    .close-btn:hover, .close-btn:active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
     .modal-body {
-      padding: 18px 20px 22px;
+      padding: 16px 16px calc(22px + env(safe-area-inset-bottom, 0px));
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .m-section {
       background: #13161e;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 12px 13px;
     }
     .m-section h4 {
-      margin: 0 0 8px;
-      font-size: 0.85rem;
+      margin: 0 0 7px;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--accent);
     }
-    .m-section p { margin: 0 0 6px; font-size: 0.93rem; }
+    .m-section p { margin: 0 0 6px; font-size: 0.92rem; }
     .m-section p:last-child { margin-bottom: 0; }
     .m-section ul {
       margin: 0;
       padding-left: 18px;
-      font-size: 0.91rem;
+      font-size: 0.9rem;
     }
-    .m-section li { margin-bottom: 5px; }
+    .m-section li { margin-bottom: 6px; }
     .m-section li:last-child { margin-bottom: 0; }
     .read-aloud {
-      background: rgba(230, 184, 92, 0.08);
+      background: rgba(230, 184, 92, 0.09);
       border-left: 3px solid var(--gold);
-      padding: 10px 13px;
+      padding: 10px 12px;
       border-radius: 6px;
       font-style: italic;
       color: #f3e4c3;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
     /* D&D Stat Block */
@@ -289,50 +418,50 @@
       border: 1px solid rgba(230, 184, 92, 0.45);
       border-top: 3px solid var(--gold);
       border-radius: 10px;
-      padding: 13px 15px;
-      font-size: 0.88rem;
+      padding: 12px 13px;
+      font-size: 0.87rem;
     }
     .sb-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 4px;
       border-bottom: 1px solid rgba(230, 184, 92, 0.3);
       padding-bottom: 6px;
       margin-bottom: 8px;
     }
-    .sb-head strong { font-size: 1.02rem; color: var(--gold); }
-    .sb-head span { color: var(--muted); font-size: 0.82rem; font-style: italic; }
+    .sb-head strong { font-size: 1rem; color: var(--gold); }
+    .sb-head span { color: var(--muted); font-size: 0.8rem; font-style: italic; }
     .sb-core {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
       margin-bottom: 8px;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
     }
     .sb-abilities {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
+      gap: 5px;
       text-align: center;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 7px 6px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 7px 5px;
       border-radius: 6px;
       margin: 8px 0;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
-    .sb-abilities div b { display: block; color: var(--gold); font-size: 0.72rem; }
+    .sb-abilities div b { display: block; color: var(--gold); font-size: 0.7rem; }
     .sb-meta {
       color: #d6dce8;
       margin: 6px 0;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
     .sb-meta div { margin-bottom: 3px; }
     .sb-block-title {
       color: var(--accent);
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin: 8px 0 4px;
@@ -347,17 +476,52 @@
       background: rgba(224, 108, 62, 0.12);
       border-left: 3px solid var(--accent);
       border-radius: 5px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
-    @media (max-width: 600px) {
+    /* Smartphone optimizations */
+    @media (max-width: 680px) {
+      header { padding: 10px 12px; }
+      .brand h1 { font-size: 0.98rem; }
+      .util-btn.print-only-desktop { display: none; }
+      main, .hint-bar { padding: 0 10px; }
+      section.panel { padding: 13px 12px; border-radius: 12px; }
+      .diagram-wrap { max-height: 62vh; padding: 10px 4px; }
       .sb-abilities { grid-template-columns: repeat(3, 1fr); }
-      header { padding: 10px 14px; }
-      section.panel { padding: 14px; }
+      .modal-backdrop {
+        padding: 0;
+        align-items: flex-end;
+      }
+      .modal-box {
+        max-width: 100%;
+        max-height: 90dvh;
+        border-radius: 18px 18px 0 0;
+        border-bottom: none;
+        animation: slideUp 0.2s ease-out;
+      }
+      @keyframes slideUp {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+      }
     }
+
+    @media (min-width: 681px) {
+      header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 22px;
+      }
+      .sb-core {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+    }
+
     @media print {
       body { background: #fff; color: #111; }
-      header, .hint-bar, .modal-backdrop { display: none !important; }
+      header, .hint-bar, .modal-backdrop, .zoom-bar, .quick-nodes { display: none !important; }
       section.panel {
         display: block !important;
         background: #fff;
@@ -365,40 +529,52 @@
         box-shadow: none;
         page-break-inside: avoid;
       }
-      .diagram-wrap { background: #fff; border: none; }
+      .diagram-wrap { background: #fff; border: none; max-height: none; overflow: visible; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <h1><span>DDAL09-01</span> Escape from Elturgard — Schermo DM</h1>
-      <small>Tier 1 (Liv. 1–2) • APL 1 • Avernus Rising</small>
+    <div class="header-top">
+      <div class="brand">
+        <h1><span>DDAL09-01</span> Escape from Elturgard</h1>
+        <small>Schermo DM • Tier 1 (Liv. 1–2) • APL 1</small>
+      </div>
+      <div class="header-actions">
+        <button class="util-btn gold" type="button" onclick="openBestiary()">Bestiario</button>
+        <button class="util-btn print-only-desktop" type="button" onclick="window.print()">Stampa</button>
+      </div>
     </div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('all', this)">Tutti</button>
-      <button class="tab-btn" onclick="showTab('macro', this)">0. Macro</button>
-      <button class="tab-btn" onclick="showTab('p1', this)">1. Smith</button>
-      <button class="tab-btn" onclick="showTab('p2', this)">2. Miller</button>
-      <button class="tab-btn" onclick="showTab('p3', this)">3. Innkeeper</button>
-      <button class="tab-btn" onclick="showTab('p4', this)">4. Liar</button>
-      <button class="util-btn gold" onclick="openBestiary()">Bestiario</button>
-      <button class="util-btn" onclick="window.print()">Stampa</button>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" onclick="showTab('all', this)">Tutti</button>
+      <button class="tab-btn" type="button" onclick="showTab('macro', this)">0. Macro</button>
+      <button class="tab-btn" type="button" onclick="showTab('p1', this)">1. Smith</button>
+      <button class="tab-btn" type="button" onclick="showTab('p2', this)">2. Miller</button>
+      <button class="tab-btn" type="button" onclick="showTab('p3', this)">3. Innkeeper</button>
+      <button class="tab-btn" type="button" onclick="showTab('p4', this)">4. Liar</button>
     </div>
   </header>
 
   <div class="hint-bar">
     <div class="hint-pill">
-      <strong>Tip DM:</strong> Clicca su <strong>qualsiasi riquadro</strong> dei diagrammi per aprire il pop-up con spiegazione del passaggio, CD, segreti e <strong>stat block completi</strong> delle creature.
+      <strong>Come usarlo da smartphone:</strong> Tocca <strong>qualsiasi riquadro del diagramma</strong> (usa <strong>+ / −</strong> per ingrandire) oppure i <strong>pulsanti rapidi</strong> sotto ogni schema per aprire il pop-up DM con CD e stat block.
     </div>
   </div>
 
   <main>
-    <section id="macro" class="panel">
-      <h2>0. Macro-Flusso dell'Avventura</h2>
-      <p class="subtitle">Struttura generale delle 4 mini-avventure da ~1 ora ciascuna. Parti 1, 2 e 3 si possono giocare in qualsiasi ordine prima della Parte 4.</p>
+    <section id="macro" class="panel" data-part="macro">
+      <div class="panel-head">
+        <h2>0. Macro-Flusso dell'Avventura</h2>
+        <div class="zoom-bar">
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('macro', -0.25)">−</button>
+          <button class="zoom-btn" type="button" onclick="resetZoom('macro')">100%</button>
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('macro', 0.25)">+</button>
+        </div>
+      </div>
+      <p class="subtitle">4 mini-avventure da ~1 ora. Parti 1, 2 e 3 in ordine libero prima della Parte 4.</p>
       <div class="diagram-wrap">
-        <div class="mermaid">
+        <div class="diagram-inner" id="inner-macro">
+          <div class="mermaid">
 flowchart TD
     CTA["Call to Action: Evil Abounds! (10 min)\nElturel precipita nell'Averno.\nIncontro con Dara, Ghorin e la capra Clyde"]
     CTA --> HUB{"Ordine libero delle 3 missioni\n(sceglie il party)"}
@@ -411,21 +587,31 @@ flowchart TD
     CHECK -- "No" --> HUB
     CHECK -- "Sì (la carovana parte)" --> P4["Parte 4: The Liar (60 min)\nObiettivo D: omicidio di Billiam,\nindagine e scontro con Vollis"]
     P4 --> END["Epilogo -> DDAL09-02: Stopped at the Gate\nOggetto: Amulet of Proof Against Detection and Location\nStory Award opzionale: Cooler Heads Prevail"]
+          </div>
         </div>
       </div>
+      <div class="quick-nodes" data-quick="macro"></div>
       <div class="note">
-        <strong>Cross-reference tra le parti:</strong>
-        (1) <strong>Parte 3 prima di Parte 2:</strong> se i PG nominano Vasha a Ippon, Ippon mostra insofferenza per il suo ruolo di autorità.
-        (2) <strong>Parte 1 prima di Parte 2:</strong> davanti a <em>Open Skye's</em> (Percezione CD 13) i PG riconoscono i brandelli verde/neri dei cultisti del fabbro.
-        (3) <strong>Vasha muore in Parte 3:</strong> in Parte 4 il DM sostituisce il suo ruolo con Ippon.
+        <strong>Cross-reference:</strong>
+        (1) <strong>Parte 3 prima di 2:</strong> Ippon è insofferente verso Vasha.
+        (2) <strong>Parte 1 prima di 2:</strong> davanti a <em>Open Skye's</em> (Percezione CD 13) riconoscono la stoffa dei cultisti.
+        (3) <strong>Vasha morta in Parte 3:</strong> in Parte 4 usa Ippon al suo posto.
       </div>
     </section>
 
-    <section id="p1" class="panel">
-      <h2>1. Parte 1: The Smith (Obiettivo A)</h2>
-      <p class="subtitle">Fucina di Wellum, primo incontro con Vollis Foote e incursione nel tempio di Torm occupato dai cultisti di Dispater.</p>
+    <section id="p1" class="panel" data-part="p1">
+      <div class="panel-head">
+        <h2>1. Parte 1: The Smith (Obiettivo A)</h2>
+        <div class="zoom-bar">
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('p1', -0.25)">−</button>
+          <button class="zoom-btn" type="button" onclick="resetZoom('p1')">100%</button>
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('p1', 0.25)">+</button>
+        </div>
+      </div>
+      <p class="subtitle">Fucina di Wellum, primo incontro con Vollis Foote e incursione nel tempio di Torm (cultisti di Dispater &amp; Spined Devil).</p>
       <div class="diagram-wrap">
-        <div class="mermaid">
+        <div class="diagram-inner" id="inner-p1">
+          <div class="mermaid">
 flowchart TD
     S1["A. Wellum's Smithy\nIncontro con Wellum, Gordrick e Vollis Foote\n(Vollis è in realtà una cultista di Zariel)"]
     S1 --> S1_C{"Il party sospetta\no incalza Vollis?"}
@@ -459,15 +645,25 @@ flowchart TD
     LEAVE --> LOOT1
     FIGHT_D --> LOOT1
     LOOT1["Wrap Up Parte 1\nRecupero armi di Wellum (Percezione CD 12 in combattimento)\nTesoro: Potion of Healing + monete/gioielli.\nWellum, Gordrick e Vollis si uniscono alla carovana"]
+          </div>
         </div>
       </div>
+      <div class="quick-nodes" data-quick="p1"></div>
     </section>
 
-    <section id="p2" class="panel">
-      <h2>2. Parte 2: The Miller (Obiettivo B)</h2>
-      <p class="subtitle">Mulino di Ippon & Pal, reclutamento di Billiam Straodwall, raccolta dei 3 materiali per il diario e possibile scontro col Pegaso.</p>
+    <section id="p2" class="panel" data-part="p2">
+      <div class="panel-head">
+        <h2>2. Parte 2: The Miller (Obiettivo B)</h2>
+        <div class="zoom-bar">
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('p2', -0.25)">−</button>
+          <button class="zoom-btn" type="button" onclick="resetZoom('p2')">100%</button>
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('p2', 0.25)">+</button>
+        </div>
+      </div>
+      <p class="subtitle">Mulino di Ippon &amp; Pal, poeta Billiam, raccolta dei 3 materiali per il diario e incontro col Pegaso.</p>
       <div class="diagram-wrap">
-        <div class="mermaid">
+        <div class="diagram-inner" id="inner-p2">
+          <div class="mermaid">
 flowchart TD
     M1["A. Incontro con Ippon e Pal\nRecupero provviste al mulino.\nPal chiede di convincere il poeta Billiam"]
     M1 --> M2["B. Casa di Billiam Straodwall\nBilliam è riluttante a partire"]
@@ -516,15 +712,25 @@ flowchart TD
     PEG_E --> WRAP2
     PEG_OK --> WRAP2
     WRAP2["Wrap Up Parte 2\nBilliam, Ippon e Pal si uniscono alla carovana.\n(Il tono del diario dipende dalla Persuasione iniziale)"]
+          </div>
         </div>
       </div>
+      <div class="quick-nodes" data-quick="p2"></div>
     </section>
 
-    <section id="p3" class="panel">
-      <h2>3. Parte 3: The Innkeeper (Obiettivo C)</h2>
-      <p class="subtitle">Assedio dei 9 Lemuri al Fabled Fawn e corsa contro il tempo di 7 round per salvare Segren dal fienile in fiamme.</p>
+    <section id="p3" class="panel" data-part="p3">
+      <div class="panel-head">
+        <h2>3. Parte 3: The Innkeeper (Obiettivo C)</h2>
+        <div class="zoom-bar">
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('p3', -0.25)">−</button>
+          <button class="zoom-btn" type="button" onclick="resetZoom('p3')">100%</button>
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('p3', 0.25)">+</button>
+        </div>
+      </div>
+      <p class="subtitle">Assedio dei 9 Lemuri al Fabled Fawn e timer di 7 round per salvare Segren dal fienile in fiamme.</p>
       <div class="diagram-wrap">
-        <div class="mermaid">
+        <div class="diagram-inner" id="inner-p3">
+          <div class="mermaid">
 flowchart TD
     I1["A. The Fabled Fawn sotto attacco!\n9 Lemuri sfondano la porta (5 sala, 4 scale).\nVasha e Hastrine barricati nello sgabuzzino.\nIl fienile brucia: Segren è svenuto dentro"]
     I1 --> TIMER["INIZIO TIMER: 7 ROUND\ndal primo grido di Vasha per salvare Segren!\n(Intuizione CD 13: le fiamme avanzano rapide)"]
@@ -556,15 +762,25 @@ flowchart TD
     CHECK7 -- "No (7° round scaduto)" --> DIE["Una trave infuocata schiaccia e uccide Segren.\nVasha resta muta per il viaggio e rifiuta conforto.\n(Nessuna ricompensa extra da Vasha)"]
     LIVE --> WRAP3["Wrap Up Parte 3\nI sopravvissuti raggiungono la carovana"]
     DIE --> WRAP3
+          </div>
         </div>
       </div>
+      <div class="quick-nodes" data-quick="p3"></div>
     </section>
 
-    <section id="p4" class="panel">
-      <h2>4. Parte 4: The Liar (Obiettivo D)</h2>
-      <p class="subtitle">Whodunnit nella carovana: omicidio di Billiam, 7 sospettati, trappola del diario e resa dei conti con Vollis Foote.</p>
+    <section id="p4" class="panel" data-part="p4">
+      <div class="panel-head">
+        <h2>4. Parte 4: The Liar (Obiettivo D)</h2>
+        <div class="zoom-bar">
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('p4', -0.25)">−</button>
+          <button class="zoom-btn" type="button" onclick="resetZoom('p4')">100%</button>
+          <button class="zoom-btn" type="button" onclick="zoomDiagram('p4', 0.25)">+</button>
+        </div>
+      </div>
+      <p class="subtitle">Whodunnit nella carovana: omicidio di Billiam, 7 sospettati, diario piantato e resa dei conti con Vollis Foote.</p>
       <div class="diagram-wrap">
-        <div class="mermaid">
+        <div class="diagram-inner" id="inner-p4">
+          <div class="mermaid">
 flowchart TD
     L1["Omicidio nella notte\nBilliam trovato sgozzato davanti alla tenda\ncon un simbolo inciso sul petto.\nDara e Ghorin affidano l'indagine ai PG"]
     L1 --> SCENE["Esame della Scena del Crimine\nIndagare CD 12: colpevole interno.\nArcano CD 12: incisione rituale.\nReligione CD 12: simbolo di Zariel.\nMedicina CD 12: inciso appena prima/dopo la morte.\nPercezione CD 12 (o passiva 12+): manca il diario.\nSopravvivenza CD 12: fuoco spento intenzionalmente"]
@@ -593,12 +809,14 @@ flowchart TD
     FATE -- "Uccisa in combattimento" --> NO_AWARD["Nessuno Story Award"]
     AWARD --> END4["Conclusione DDAL09-01\nTesoro: Amulet of Proof Against Detection and Location\n+ monete di acciaio verde.\n(Segreto DM: diavolo passato da Billiam a Vollis)\n-> Continua in DDAL09-02: Stopped at the Gate"]
     NO_AWARD --> END4
+          </div>
         </div>
       </div>
+      <div class="quick-nodes" data-quick="p4"></div>
     </section>
   </main>
 
-  <!-- Modal DM Pop-up -->
+  <!-- Modal DM Pop-up (Bottom Sheet su smartphone) -->
   <div id="dmModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box" role="dialog" aria-modal="true">
       <div class="modal-header">
@@ -606,7 +824,7 @@ flowchart TD
           <div id="modalBadges" class="badges"></div>
           <h3 id="modalTitle">Titolo</h3>
         </div>
-        <button class="close-btn" onclick="closeModal()" aria-label="Chiudi">&times;</button>
+        <button class="close-btn" type="button" onclick="closeModal()" aria-label="Chiudi">&times;</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
     </div>
@@ -619,39 +837,37 @@ flowchart TD
     const STAT_BLOCKS = {
       bandit: {
         name: "Bandit (Bandito)",
-        type: "Umanoide Medio (qualsiasi razza), qualsiasi allineamento non legale",
-        ac: "12 (armatura di cuoio)",
+        type: "Umanoide Medio, qualsiasi allineamento non legale",
+        ac: "12 (cuoio)",
         hp: "11 (2d8 + 2)",
         speed: "9 m (30 ft.)",
         cr: "1/8 (25 XP)",
         stats: ["11 (+0)", "12 (+1)", "12 (+1)", "10 (+0)", "10 (+0)", "10 (+0)"],
         meta: [
-          "<strong>Sensi:</strong> Percezione passiva 10",
-          "<strong>Linguaggi:</strong> Comune"
+          "<strong>Sensi:</strong> Percezione passiva 10 | <strong>Linguaggi:</strong> Comune"
         ],
         traits: [],
         actions: [
-          "<strong>Scimitarra:</strong> +3 a colpire, portata 1,5 m, 1 bersaglio. <em>Colpito:</em> 4 (1d6 + 1) danni taglienti.",
-          "<strong>Balestra Leggera:</strong> +3 a colpire, gittata 24/96 m, 1 bersaglio. <em>Colpito:</em> 5 (1d8 + 1) danni perforanti."
+          "<strong>Scimitarra:</strong> +3 a colpire, 1,5 m. <em>Colpito:</em> 4 (1d6 + 1) taglienti.",
+          "<strong>Balestra Leggera:</strong> +3 a colpire, 24/96 m. <em>Colpito:</em> 5 (1d8 + 1) perforanti."
         ]
       },
       cultist: {
         name: "Cultist (Cultista di Dispater)",
-        type: "Umanoide Medio (qualsiasi razza), qualsiasi allineamento non buono",
-        ac: "12 (armatura di cuoio)",
+        type: "Umanoide Medio, qualsiasi allineamento non buono",
+        ac: "12 (cuoio)",
         hp: "9 (2d8)",
         speed: "9 m (30 ft.)",
         cr: "1/8 (25 XP)",
         stats: ["11 (+0)", "12 (+1)", "10 (+0)", "10 (+0)", "11 (+0)", "10 (+0)"],
         meta: [
-          "<strong>Abilità:</strong> Inganno +2, Religione +2",
-          "<strong>Sensi:</strong> Percezione passiva 10 | <strong>Linguaggi:</strong> Comune"
+          "<strong>Abilità:</strong> Inganno +2, Religione +2 | <strong>Perc. passiva:</strong> 10"
         ],
         traits: [
-          "<strong>Devozione Oscura:</strong> Vantaggio ai TS contro l'essere affascinato o spaventato."
+          "<strong>Devozione Oscura:</strong> Vantaggio ai TS contro affascinato/spaventato."
         ],
         actions: [
-          "<strong>Scimitarra:</strong> +3 a colpire, portata 1,5 m, 1 bersaglio. <em>Colpito:</em> 4 (1d6 + 1) danni taglienti."
+          "<strong>Scimitarra:</strong> +3 a colpire, 1,5 m. <em>Colpito:</em> 4 (1d6 + 1) taglienti."
         ]
       },
       spined_devil: {
@@ -659,46 +875,46 @@ flowchart TD
         type: "Immondo Piccolo (diavolo), legale malvagio",
         ac: "13 (armatura naturale)",
         hp: "22 (5d6 + 5)",
-        speed: "6 m (20 ft.), volare 12 m (40 ft.)",
-        cr: "1 (200 XP) — [Standard: GS 2 / 450 XP]",
+        speed: "6 m, volare 12 m",
+        cr: "1 (200 XP) [Std: GS 2]",
         stats: ["10 (+0)", "15 (+2)", "12 (+1)", "11 (+0)", "14 (+2)", "8 (-1)"],
         meta: [
-          "<strong>Resistenze ai danni:</strong> freddo <em>(nella versione Indebolita NON ha resistenza ai danni contundenti/perforanti/taglienti non magici!)</em>",
-          "<strong>Immunità ai danni:</strong> fuoco, veleno | <strong>Immunità condizioni:</strong> avvelenato",
-          "<strong>Sensi:</strong> Scurovisione 36 m, Percezione passiva 12 | <strong>Linguaggi:</strong> Infernale, telepatia 36 m"
+          "<strong>Resistenze:</strong> freddo <em>(Indebolito: NO resistenza ad armi non magiche!)</em>",
+          "<strong>Immunità:</strong> fuoco, veleno | <strong>Condizioni:</strong> avvelenato",
+          "<strong>Sensi:</strong> Scurovisione 36 m, Perc. passiva 12 | <strong>Lingue:</strong> Infernale, telepatia 36 m"
         ],
         traits: [
-          "<strong>Vista del Diavolo:</strong> L'oscurità magica non ostacola la sua scurovisione.",
-          "<strong>Sorvolare (Flyby):</strong> Non provoca attacchi di opportunità quando vola fuori dalla portata di un nemico.",
-          "<strong>Spine Limitate:</strong> Ha 12 spine caudali (ricrescono dopo un riposo lungo)."
+          "<strong>Vista del Diavolo:</strong> L'oscurità magica non ostacola la scurovisione.",
+          "<strong>Sorvolare (Flyby):</strong> Non provoca attacchi di opportunità quando vola via.",
+          "<strong>Spine Limitate:</strong> 12 spine caudali (ricrescono dopo riposo lungo)."
         ],
         actions: [
-          "<strong>Multiattacco:</strong> 2 attacchi: 1 Morso + 1 Forca, oppure 2 Spine Caudali.",
-          "<strong>Morso:</strong> +2 a colpire, portata 1,5 m. <em>Colpito:</em> 5 (2d4) danni taglienti.",
-          "<strong>Forca:</strong> +2 a colpire, portata 1,5 m. <em>Colpito:</em> 3 (1d6) danni perforanti.",
-          "<strong>Spina Caudale (a distanza):</strong> +4 a colpire, gittata 6/24 m. <em>Colpito:</em> 4 (1d4 + 2) perforanti + 3 (1d6) danni da fuoco."
+          "<strong>Multiattacco:</strong> 1 Morso + 1 Forca, oppure 2 Spine Caudali.",
+          "<strong>Morso:</strong> +2 a colpire, 1,5 m. <em>Colpito:</em> 5 (2d4) taglienti.",
+          "<strong>Forca:</strong> +2 a colpire, 1,5 m. <em>Colpito:</em> 3 (1d6) perforanti.",
+          "<strong>Spina Caudale:</strong> +4 a colpire, 6/24 m. <em>Colpito:</em> 4 (1d4 + 2) perforanti + 3 (1d6) fuoco."
         ],
-        variant: "<strong>Variante Party Molto Forte (Spined Devil standard, GS 2):</strong> aggiungi <em>Resistenza Magica</em> (vantaggio ai TS contro incantesimi/effetti magici) e <em>Resistenza a contundenti/perforanti/taglienti</em> da armi non magiche non argentate."
+        variant: "<strong>Party Very Strong (Spined Devil standard, GS 2):</strong> aggiungi <em>Resistenza Magica</em> e <em>Resistenza a contundenti/perforanti/taglienti</em> da armi non magiche non argentate."
       },
       cult_fanatic: {
-        name: "Cult Fanatic (Fanatico del Culto / Vollis Foote)",
-        type: "Umanoide Medio (mezzelfa per Vollis), legale malvagio",
-        ac: "13 (armatura di cuoio)",
+        name: "Cult Fanatic (Vollis Foote)",
+        type: "Umanoide Medio (mezzelfa), legale malvagio",
+        ac: "13 (cuoio)",
         hp: "33 (6d8 + 6)",
         speed: "9 m (30 ft.)",
         cr: "2 (450 XP)",
         stats: ["11 (+0)", "14 (+2)", "12 (+1)", "10 (+0)", "13 (+1)", "14 (+2)"],
         meta: [
-          "<strong>Abilità:</strong> Inganno +4, Persuasione +4, Religione +2",
-          "<strong>Sensi:</strong> Percezione passiva 11 | <strong>Linguaggi:</strong> Comune, Infernale"
+          "<strong>Abilità:</strong> Inganno +4, Persuasione +4, Religione +2 | <strong>Perc. passiva:</strong> 11",
+          "<strong>Linguaggi:</strong> Comune, Infernale"
         ],
         traits: [
           "<strong>Devozione Oscura:</strong> Vantaggio ai TS contro affascinato/spaventato.",
-          "<strong>Incantesimi (Chierico liv. 4, CD TS 11, +3 a colpire):</strong><br>• <em>Trucchetti:</em> luce, fiamma sacra, taumaturgia<br>• <em>1° liv. (4 slot):</em> comando, infliggi ferite, scudo della fede<br>• <em>2° liv. (3 slot):</em> blocca persone, arma spirituale"
+          "<strong>Incantesimi (Chierico liv. 4, CD 11, +3 a colpire):</strong><br>• <em>Trucchetti:</em> luce, fiamma sacra, taumaturgia<br>• <em>1° liv. (4):</em> comando, infliggi ferite, scudo della fede<br>• <em>2° liv. (3):</em> blocca persone, arma spirituale"
         ],
         actions: [
-          "<strong>Multiattacco:</strong> Effettua due attacchi in mischia.",
-          "<strong>Pugnale:</strong> +4 a colpire, portata 1,5 m o gittata 6/18 m. <em>Colpito:</em> 4 (1d4 + 2) danni perforanti."
+          "<strong>Multiattacco:</strong> Due attacchi in mischia.",
+          "<strong>Pugnale:</strong> +4 a colpire, 1,5 m o 6/18 m. <em>Colpito:</em> 4 (1d4 + 2) perforanti."
         ]
       },
       pegasus: {
@@ -706,18 +922,18 @@ flowchart TD
         type: "Celestiale Grande, caotico buono",
         ac: "12",
         hp: "59 (7d10 + 21)",
-        speed: "18 m (60 ft.), volare 27 m (90 ft.)",
+        speed: "18 m, volare 27 m",
         cr: "2 (450 XP)",
         stats: ["18 (+4)", "15 (+2)", "16 (+3)", "10 (+0)", "15 (+2)", "13 (+1)"],
         meta: [
-          "<strong>Tiri Salvezza:</strong> Des +4, Sag +4, Car +3 | <strong>Abilità:</strong> Percezione +6",
-          "<strong>Sensi:</strong> Percezione passiva 16 | <strong>Linguaggi:</strong> capisce Celestiale, Comune, Elfico, Silvano (non parla)"
+          "<strong>TS:</strong> Des +4, Sag +4, Car +3 | <strong>Percezione:</strong> +6 (passiva 16)",
+          "<strong>Lingue:</strong> capisce Celestiale, Comune, Elfico, Silvano (non parla)"
         ],
         traits: [
-          "<strong>Comportamento in scena:</strong> Attacca Billiam perché percepisce il diavolo che lo possiede! Se ridotto a metà PF (≤ 29 PF) vola via."
+          "<strong>In scena:</strong> Attacca Billiam perché sente il diavolo dentro di lui! A ≤ 29 PF vola via."
         ],
         actions: [
-          "<strong>Zoccoli:</strong> +6 a colpire, portata 1,5 m, 1 bersaglio. <em>Colpito:</em> 11 (2d6 + 4) danni contundenti."
+          "<strong>Zoccoli:</strong> +6 a colpire, 1,5 m. <em>Colpito:</em> 11 (2d6 + 4) contundenti."
         ]
       },
       lemure: {
@@ -729,16 +945,15 @@ flowchart TD
         cr: "0 (10 XP)",
         stats: ["10 (+0)", "5 (-3)", "11 (+0)", "1 (-5)", "11 (+0)", "3 (-4)"],
         meta: [
-          "<strong>Resistenze:</strong> freddo | <strong>Immunità danni:</strong> fuoco, veleno",
-          "<strong>Immunità condizioni:</strong> affascinato, spaventato, avvelenato",
-          "<strong>Sensi:</strong> Scurovisione 36 m, Percezione passiva 10 | <strong>Linguaggi:</strong> capisce Infernale (non parla)"
+          "<strong>Resistenze:</strong> freddo | <strong>Immunità:</strong> fuoco, veleno; affascinato, spaventato, avvelenato",
+          "<strong>Sensi:</strong> Scurovisione 36 m, Perc. passiva 10"
         ],
         traits: [
           "<strong>Vista del Diavolo:</strong> L'oscurità magica non ostacola la scurovisione.",
-          "<strong>Ringiovanimento Infernale:</strong> Se muore nei Nove Inferi rinasce in 1d10 giorni (qui siamo sul Piano Materiale, quindi muore normalmente)."
+          "<strong>Ringiovanimento Infernale:</strong> Solo nei Nove Inferi (qui muore normalmente)."
         ],
         actions: [
-          "<strong>Pugno:</strong> +3 a colpire, portata 1,5 m, 1 bersaglio. <em>Colpito:</em> 2 (1d4) danni contundenti."
+          "<strong>Pugno:</strong> +3 a colpire, 1,5 m. <em>Colpito:</em> 2 (1d4) contundenti."
         ]
       },
       devilspawn: {
@@ -750,15 +965,14 @@ flowchart TD
         cr: "1/4 (50 XP)",
         stats: ["9 (-1)", "12 (+1)", "11 (+0)", "5 (-3)", "8 (-1)", "5 (-3)"],
         meta: [
-          "<strong>Resistenze:</strong> freddo, fuoco, fulmine | <strong>Immunità danni:</strong> veleno",
-          "<strong>Immunità condizioni:</strong> affascinato, spaventato, avvelenato",
-          "<strong>Sensi:</strong> Scurovisione 36 m, Percezione passiva 9 | <strong>Linguaggi:</strong> capisce Infernale (non parla)"
+          "<strong>Resistenze:</strong> freddo, fuoco, fulmine | <strong>Immunità:</strong> veleno; affascinato, spaventato, avvelenato",
+          "<strong>Sensi:</strong> Scurovisione 36 m, Perc. passiva 9"
         ],
         traits: [
-          "<strong>Quando appare:</strong> Solo nello scontro finale con Vollis se il party è <em>Strong</em> (+2) o <em>Very Strong</em> (+3)."
+          "<strong>Quando appare:</strong> Solo con Vollis se il party è <em>Strong</em> (+2) o <em>Very Strong</em> (+3)."
         ],
         actions: [
-          "<strong>Morso:</strong> +3 a colpire, portata 1,5 m, 1 bersaglio. <em>Colpito:</em> 5 (1d8 + 1) danni taglienti."
+          "<strong>Morso:</strong> +3 a colpire, 1,5 m. <em>Colpito:</em> 5 (1d8 + 1) taglienti."
         ]
       }
     };
@@ -767,940 +981,692 @@ flowchart TD
     // DATI DETTAGLIATI PER OGNI NODO DEL FLOWCHART
     // =========================================================================
     const NODE_DATA = {
-      // --- MACRO ---
       CTA: {
-        part: "Call to Action",
-        tags: ["social"],
+        part: "Call to Action", tags: ["social"], short: "Evil Abounds! (Dara & Ghorin)",
         title: "Evil Abounds! — La Caduta di Elturel",
         readAloud: "Tutto è successo in un attimo. Davanti ai vostri occhi, il Compagno — la sfera splendente che illuminava Elturel — si è fatto nero, avvolgendo la città nell'oscurità. Dopo pochi istanti, della città non resta che un immenso cratere.",
-        meaning: "Serve a stabilire subito il tono cupo e disperato di <em>Avernus Rising</em> e a presentare <strong>Dara</strong> (giovane Prescelta di Ilmater), il suo anziano protettore <strong>Ghorin</strong> e la capra <strong>Clyde</strong>.",
+        meaning: "Stabilisce il tono cupo di <em>Avernus Rising</em> e presenta <strong>Dara</strong> (Prescelta di Ilmater), il suo protettore <strong>Ghorin</strong> e la capra <strong>Clyde</strong>.",
         details: [
-          "<strong>Ambiente:</strong> Luce fioca di giorno per cenere e fumo; odore di zolfo; profughi dispersi vicino a una carovana improvvisata diretta a Baldur's Gate.",
-          "<strong>Cosa sanno Dara e Ghorin:</strong> Sanno che Elturel è stata trascinata nei Nove Inferi ma non il perché. Avvisano che altri sopravvissuti hanno visto <strong>diavoli</strong> aggirarsi nei dintorni.",
-          "<strong>Agganci consigliati:</strong> Guardie/mercanti della carovana, sopravvissuti di Elturgard, oppure viaggiatori arrivati per visitare qualcuno in città."
+          "<strong>Ambiente:</strong> Luce fioca di giorno per cenere e fumo; odore di zolfo; profughi riuniti presso la carovana diretta a Baldur's Gate.",
+          "<strong>Cosa sanno:</strong> Elturel è precipitata nei Nove Inferi; alcuni profughi hanno già visto diavoli nei dintorni."
         ]
       },
       HUB: {
-        part: "Macro-Flusso",
-        tags: ["explore"],
+        part: "Macro-Flusso", tags: ["explore"], short: "Scelta ordine missioni",
         title: "Scelta libera dell'ordine delle 3 missioni",
-        meaning: "Dara affida 3 incarichi vitali prima che la carovana possa partire verso Baldur's Gate. I giocatori scelgono liberamente da dove iniziare.",
+        meaning: "Dara affida 3 incarichi vitali prima che la carovana possa partire. I giocatori scelgono liberamente l'ordine.",
         details: [
           "<strong>Parte 1 (The Smith):</strong> Fucina di Wellum — armi e fabbro.",
-          "<strong>Parte 2 (The Miller):</strong> Mulino di Ippon (parlare prima con Ghorin) — provviste e il poeta Billiam.",
+          "<strong>Parte 2 (The Miller):</strong> Mulino di Ippon — provviste e il poeta Billiam.",
           "<strong>Parte 3 (The Innkeeper):</strong> Locanda <em>The Fabled Fawn</em> — salvare locandieri e ospiti.",
-          "<strong>Nota livello AL:</strong> Se giochi in più sessioni, ricorda ai PG che se salgono al 3° livello non possono più giocare le mini-avventure rimanenti di DDAL09-01."
+          "<strong>Nota AL:</strong> Se un PG sale al 3° livello non può giocare le mini-avventure rimanenti di DDAL09-01."
         ]
       },
       P1: {
-        part: "Parte 1",
-        tags: ["combat", "explore"],
+        part: "Parte 1", tags: ["combat", "explore"], short: "Parte 1: The Smith",
         title: "Parte 1: The Smith (Obiettivo A)",
-        meaning: "Introduce <strong>Wellum</strong>, <strong>Gordrick</strong> e soprattutto <strong>Vollis Foote</strong> (la futura assassina di Parte 4) in modo del tutto innocuo. Offre un mini-dungeon con trappola, passaggio segreto e rituale infernale.",
-        details: [
-          "<strong>Durata stimata:</strong> 60 minuti.",
-          "<strong>Ricompensa trovabile:</strong> 1 <em>Potion of Healing</em> + monete/gioielli.",
-          "<strong>Collegamento:</strong> Rende riconoscibili i brandelli di stoffa verde/nera davanti a <em>Open Skye's</em> in Parte 2."
-        ]
+        meaning: "Introduce <strong>Wellum</strong>, <strong>Gordrick</strong> e <strong>Vollis Foote</strong> (la futura assassina). Mini-dungeon con trappola, passaggio segreto e rituale infernale.",
+        details: ["<strong>Durata:</strong> 60 min | <strong>Tesoro:</strong> 1 <em>Potion of Healing</em> + monete/gioielli."]
       },
       P2: {
-        part: "Parte 2",
-        tags: ["explore", "social"],
+        part: "Parte 2", tags: ["explore", "social"], short: "Parte 2: The Miller",
         title: "Parte 2: The Miller (Obiettivo B)",
-        meaning: "Mini-avventura più leggera ed esplorativa: introduce <strong>Ippon</strong>, <strong>Pal</strong> e soprattutto il poeta <strong>Billiam Straodwall</strong> (la vittima di Parte 4) e semina il mistero del Pegaso furioso.",
-        details: [
-          "<strong>Durata stimata:</strong> 60 minuti.",
-          "<strong>Ricompensa trovabile:</strong> 1 <em>Spell Scroll of Protection from Energy</em> + gemme (se cercano 10 min extra a Open Skye's).",
-          "<strong>Foreshadowing segreto:</strong> Il Pegaso attacca Billiam perché un diavolo lo sta possedendo in segreto!"
-        ]
+        meaning: "Introduce <strong>Ippon</strong>, <strong>Pal</strong> e <strong>Billiam</strong> (la vittima di Parte 4) con il mistero del Pegaso furioso.",
+        details: ["<strong>Durata:</strong> 60 min | <strong>Tesoro:</strong> <em>Spell Scroll of Protection from Energy</em> + gemme (10 min extra a Open Skye's)."]
       },
       P3: {
-        part: "Parte 3",
-        tags: ["combat", "explore"],
+        part: "Parte 3", tags: ["combat", "explore"], short: "Parte 3: The Innkeeper",
         title: "Parte 3: The Innkeeper (Obiettivo C)",
-        meaning: "Scena ad alta tensione con <strong>timer reale di 7 round</strong> e dilemma tattico (salvare i barricati in locanda dai 9 lemuri o correre nel fienile in fiamme per Segren).",
-        details: [
-          "<strong>Durata stimata:</strong> 60 minuti.",
-          "<strong>Ricompensa trovabile:</strong> 1 <em>Potion of Healing</em> + monete (solo se Vasha, Segren e Hastrine sopravvivono tutti)."
-        ]
+        meaning: "Azione ad alta tensione con <strong>timer reale di 7 round</strong> e dilemma tattico tra locanda (9 Lemuri) e fienile in fiamme (Segren).",
+        details: ["<strong>Durata:</strong> 60 min | <strong>Tesoro:</strong> 1 <em>Potion of Healing</em> + monete (solo se tutti e 3 sopravvivono)."]
       },
       CHECK: {
-        part: "Macro-Flusso",
-        tags: ["explore"],
+        part: "Macro-Flusso", tags: ["explore"], short: "Accesso a Parte 4",
         title: "Blocco di progressione verso Parte 4",
-        meaning: "La Parte 4 (<em>The Liar</em>) richiede che tutti i personaggi delle Parti 1, 2 e 3 (in particolare Billiam, Vollis, Vasha, Gordrick, Ippon, Pal, Wellum) siano già nella carovana.",
-        details: [
-          "I personaggi non possono accedere a Parte 4 finché non hanno completato le Parti 1, 2 e 3."
-        ]
+        meaning: "La Parte 4 (<em>The Liar</em>) richiede che tutti i personaggi delle Parti 1, 2 e 3 siano già nella carovana.",
+        details: ["I PG non possono accedere a Parte 4 finché non hanno completato le Parti 1, 2 e 3."]
       },
       P4: {
-        part: "Parte 4",
-        tags: ["social", "combat", "secret"],
+        part: "Parte 4", tags: ["social", "combat", "secret"], short: "Parte 4: The Liar",
         title: "Parte 4: The Liar (Obiettivo D)",
-        meaning: "Climax investigativo (<em>whodunnit</em>): durante la notte Billiam viene ucciso nella carovana. I PG interrogano tutti gli NPC conosciuti nelle prime 3 parti e smascherano Vollis Foote.",
-        details: [
-          "<strong>Durata stimata:</strong> 60 minuti.",
-          "<strong>Oggetto magico:</strong> <em>Amulet of Proof Against Detection and Location</em>.",
-          "<strong>Story Award:</strong> <em>Cooler Heads Prevail</em> se Vollis viene catturata viva (danni non letali)."
-        ]
+        meaning: "Climax investigativo (<em>whodunnit</em>): omicidio di Billiam, 7 sospettati e resa dei conti con Vollis Foote.",
+        details: ["<strong>Oggetto:</strong> <em>Amulet of Proof Against Detection and Location</em> | <strong>Story Award:</strong> <em>Cooler Heads Prevail</em> (se Vollis risparmiata)."]
       },
       END: {
-        part: "Epilogo",
-        tags: ["secret"],
+        part: "Epilogo", tags: ["secret"], short: "Epilogo -> DDAL09-02",
         title: "Epilogo e aggancio a DDAL09-02",
-        meaning: "Chiude la prima tappa della fuga verso Baldur's Gate lasciando un mistero irrisolto che prosegue direttamente in <strong>DDAL09-02: Stopped at the Gate</strong>.",
-        details: [
-          "<strong>Segreto per il DM:</strong> Vollis era una cultista di Zariel al servizio del diavolo Gharizol, ma la vera ragione dell'omicidio è che un diavolo possedeva Billiam e — dopo il sigillo rituale — è passato dentro Vollis.",
-          "<strong>Ricompense AL:</strong> 1 livello per mini-avventura (opzionale), 20 mo/ora (max 80 mo per livello al Tier 1)."
-        ]
+        meaning: "La carovana prosegue verso Baldur's Gate. La storia continua in <strong>DDAL09-02: Stopped at the Gate</strong>.",
+        details: ["<strong>Segreto DM:</strong> Un diavolo possedeva Billiam e, dopo il sigillo rituale, è passato dentro Vollis."]
       },
 
-      // --- PARTE 1 ---
+      // PARTE 1
       S1: {
-        part: "Parte 1: The Smith",
-        tags: ["social", "secret"],
-        title: "A. Wellum's Smithy — Incontro con Wellum, Gordrick e Vollis",
+        part: "Parte 1: The Smith", tags: ["social", "secret"], short: "A. Fucina di Wellum & Vollis",
+        title: "A. Wellum's Smithy — Wellum, Gordrick e Vollis",
         readAloud: "Mentre vi avvicinate, una voce profonda tuona dall'edificio: «Se siete tornati per rubare ancora, dovrete passare sul mio cadavere!»",
-        meaning: "Stabilità iniziale e piantagione di <strong>Vollis Foote</strong> nel cast. Wellum e il suo apprendista nano Gordrick sono stati appena derubati da banditi in mantelli verde/neri; Vollis arriva trafelata fingendo di essere scappata dagli stessi banditi.",
+        meaning: "Wellum e Gordrick sono appena stati derubati da banditi in mantelli verde/neri. Vollis arriva fingendo di essere scappata dagli stessi banditi.",
         details: [
-          "<strong>Wellum:</strong> Vuole assolutamente che recuperino le sue armi (e si lamenta almeno una volta che gli hanno rubato la scorta di birra!).",
-          "<strong>Gordrick:</strong> Ha un bernoccolo in testa; descrive i banditi con mantelli screziati verdi e neri.",
-          "<strong>Vollis:</strong> È in realtà una cultista di Zariel inviata da Baldur's Gate per spiare i profughi e trovare discendenti degli Hellriders. Indica la direzione del covo (a meno di 1 ora)."
+          "<strong>Wellum:</strong> Vuole recuperare le sue armi (e si lamenta della birra rubata!).",
+          "<strong>Vollis (Segreto DM):</strong> Cultista di Zariel da Baldur's Gate a caccia di discendenti degli Hellriders. Indica la via del covo (1 ora)."
         ]
       },
       S1_C: {
-        part: "Parte 1: The Smith",
-        tags: ["social"],
+        part: "Parte 1: The Smith", tags: ["social"], short: "Sospetti su Vollis?",
         title: "Bivio: I PG sospettano di Vollis?",
-        meaning: "Alcuni giocatori attenti potrebbero trovare sospetto l'arrivo così tempestivo di Vollis.",
-        details: [
-          "Vollis è un'attrice consumata ed è protetta da una potente compulsione magica: non tradisce mai il suo vero ruolo durante la Parte 1."
-        ]
+        meaning: "Se incalzata, Vollis usa una mezza verità per apparire innocua.",
+        details: ["È protetta da compulsione magica: non rivela mai il Culto né Gharizol in questa avventura."]
       },
       S1_V: {
-        part: "Parte 1: The Smith",
-        tags: ["social", "secret"],
+        part: "Parte 1: The Smith", tags: ["social", "secret"], short: "Mezza verità di Vollis",
         title: "La mezza verità di Vollis",
-        meaning: "Per deviare i sospetti in modo credibile, Vollis confessa un peccato minore.",
-        details: [
-          "Ammette di aver saccheggiato case abbandonate dai profughi e mostra una manciata di monete e cianfrusaglie come prova.",
-          "<strong>Regola del modulo:</strong> Non rivela nulla sul Culto di Zariel né su Gharizol, nemmeno sotto coercizione magica."
-        ]
+        meaning: "Ammette di aver saccheggiato case abbandonate e mostra monete/cianfrusaglie come prova.",
+        details: ["Non rivela mai la sua vera missione, nemmeno sotto magia."]
       },
       S2: {
-        part: "Parte 1: The Smith",
-        tags: ["explore"],
+        part: "Parte 1: The Smith", tags: ["explore"], short: "B1. Ingresso Tempio di Torm",
         title: "B1. Ingresso del Covo (Ex Tempio di Torm)",
-        meaning: "Wellum, Gordrick e Vollis vanno direttamente alla carovana, lasciando ai PG l'assalto al covo dei banditi.",
-        details: [
-          "<strong>Intelligenza (Religione) CD 12:</strong> Riconosce i simboli sbiaditi di <strong>Torm</strong> (dio del dovere e della lealtà) nel giardino di statue.",
-          "<strong>Illuminazione:</strong> Luce fioca; ombre profonde vicino alla collina. Una delle due porte di legno è socchiusa."
-        ]
+        meaning: "Wellum, Gordrick e Vollis vanno alla carovana; i PG affrontano il covo.",
+        details: ["<strong>Religione CD 12:</strong> Riconosce i simboli di Torm. Luce fioca, porta socchiusa."]
       },
       S3: {
-        part: "Parte 1: The Smith",
-        tags: ["explore"],
-        title: "B2. Entry Hall — La Trappola e il Diversivo",
-        meaning: "Questa stanza è un puzzle/trappola classico: premia l'osservazione (impronte verso il fonte) e punisce chi apre senza cautela la doppia porta a nord.",
+        part: "Parte 1: The Smith", tags: ["explore"], short: "B2. Trappola & Fonte",
+        title: "B2. Entry Hall — La Trappola e il Fonte",
+        meaning: "Premia l'osservazione delle impronte verso il fonte e punisce chi apre senza controllare la doppia porta a nord.",
         details: [
-          "<strong>Doppia porta di bronzo (nord):</strong> Non porta da nessuna parte! È collegata a una trappola a carrucola.",
-          "<strong>Fonte battesimale (est):</strong> Macchiato di sangue secco, con un coltellino sul bordo e la scritta <em>«Offer and Pass Freely»</em>.",
-          "<strong>Percezione passiva 13+:</strong> Nota che le impronte nella polvere sono molto più fitte davanti al fonte che davanti alla doppia porta."
+          "<strong>Doppia porta (nord):</strong> Falsa porta con trappola a carrucola.",
+          "<strong>Fonte (est):</strong> Sangue secco + coltello + scritta «Offer and Pass Freely».",
+          "<strong>Percezione passiva 13+:</strong> Nota più impronte davanti al fonte che alla porta."
         ]
       },
       TRAP: {
-        part: "Parte 1: The Smith",
-        tags: ["explore", "combat"],
+        part: "Parte 1: The Smith", tags: ["explore", "combat"], short: "Trappola a carrucola!",
         title: "Scatta la Trappola a Carrucola!",
-        meaning: "Conseguenza diretta dell'aprire la doppia porta (o fallire il disinnesco): danneggia i PG, apre da sola il passaggio segreto e dà ai cultisti il tempo di evocare subito lo Spined Devil!",
-        details: [
-          "<strong>Area:</strong> 3 metri sopra la soglia crollano.",
-          "<strong>TS Destrezza CD 12:</strong> 7 (2d6) danni contundenti (metà se riuscito).",
-          "<strong>Effetto narrativo:</strong> Le macerie spalancano la porta segreta dietro il fonte e avvertono i nemici in B3 -> vai a <strong>B3 (ALLERTATI)</strong>."
-        ]
+        meaning: "Crolla il soffitto (3 m), apre la porta segreta e avverte i cultisti in B3 (che evocano subito lo Spined Devil!).",
+        details: ["<strong>TS Destrezza CD 12:</strong> 7 (2d6) danni contundenti (metà se riuscito)."]
       },
       DISARM: {
-        part: "Parte 1: The Smith",
-        tags: ["explore"],
+        part: "Parte 1: The Smith", tags: ["explore"], short: "Disinnesco CD 13",
         title: "Individuare e disinnescare la trappola",
-        meaning: "Premia i personaggi cauti (es. ladri) evitando danni e allarme.",
-        details: [
-          "<strong>Individuare:</strong> Saggezza (Percezione) CD 13.",
-          "<strong>Disinnescare:</strong> Destrezza (Arnesi da Scasso) CD 13. Un fallimento fa scattare immediatamente la trappola!"
-        ]
+        meaning: "Evita danni e allarme.",
+        details: ["<strong>Individuare:</strong> Percezione CD 13 | <strong>Disinnescare:</strong> Arnesi da Scasso CD 13 (fallimento = scatta!)."]
       },
       EMPTY: {
-        part: "Parte 1: The Smith",
-        tags: ["explore"],
-        title: "Falsa porta disinnescata — E ora?",
-        meaning: "Dietro la doppia porta c'è solo un muro cieco: serve a spingere i PG a riesaminare la stanza e il fonte.",
-        details: [
-          "<strong>Salvacondotto DM:</strong> Se i PG restano bloccati a lungo dopo aver disinnescato la trappola, concedi una prova di <strong>Saggezza (Percezione) CD 10</strong> per notare i contorni della porta segreta attorno al fonte."
-        ]
+        part: "Parte 1: The Smith", tags: ["explore"], short: "Porta cieca (CD 10)",
+        title: "Falsa porta disinnescata",
+        meaning: "Non porta a nulla: serve a far guardare il fonte.",
+        details: ["<strong>Salvacondotto DM:</strong> Se restano bloccati, Percezione CD 10 per notare i contorni della porta segreta attorno al fonte."]
       },
       BLOOD: {
-        part: "Parte 1: The Smith",
-        tags: ["explore"],
-        title: "Offerta di sangue al fonte (Diversivo)",
-        meaning: "Il coltello e la scritta sono una trappola psicologica dei cultisti per distrarre gli intrusi e spingerli verso la doppia porta.",
-        details: [
-          "Un PG che si taglia per fare un'offerta subisce <strong>1 danno tagliente</strong>, ma non accade nulla."
-        ]
+        part: "Parte 1: The Smith", tags: ["explore"], short: "Offerta di sangue (diversivo)",
+        title: "Offerta di sangue al fonte",
+        meaning: "Diversivo dei cultisti per spingere gli intrusi verso la doppia porta.",
+        details: ["Chi si taglia subisce <strong>1 danno tagliente</strong>, senza alcun effetto."]
       },
       SECRET: {
-        part: "Parte 1: The Smith",
-        tags: ["explore"],
+        part: "Parte 1: The Smith", tags: ["explore"], short: "Passaggio segreto CD 12",
         title: "Passaggio segreto scoperto!",
-        meaning: "I PG trovano la vera via verso la camera rituale senza allertare i nemici.",
-        details: [
-          "<strong>Intelligenza (Indagare) CD 12</strong> (con <strong>vantaggio</strong> se hanno notato le impronte nella polvere).",
-          "La porta si apre semplicemente <strong>spingendo il fonte</strong>, rivelando una scala stretta che scende in B3."
-        ]
+        meaning: "Apre la scala verso la camera rituale B3 senza allertare i nemici.",
+        details: ["<strong>Indagare CD 12</strong> (vantaggio se hanno notato le impronte). Si apre spingendo il fonte."]
       },
       STEALTH: {
-        part: "Parte 1: The Smith",
-        tags: ["explore"],
+        part: "Parte 1: The Smith", tags: ["explore"], short: "Discesa furtiva in B3?",
         title: "Discesa in B3 — Furtivi o scoperti?",
-        meaning: "Se i PG scendono silenziosamente, colgono i cultisti intenti a salmodiare e possono ottenere un round di sorpresa per interrompere il rituale.",
-        details: [
-          "Confronta la Furtività del party con la Percezione passiva 10 di Banditi e Cultisti."
-        ]
+        meaning: "Permette di cogliere i cultisti di sorpresa prima che completino il rituale.",
+        details: ["Furtività del party contro Percezione passiva 10 dei Banditi/Cultisti."]
       },
       B3_ALERT: {
-        part: "Parte 1: The Smith",
-        tags: ["combat"],
-        title: "B3. Camera Rituale — NEMICI ALLERTATI (Diavolo già evocato!)",
-        readAloud: "Sopra una lastra di pietra intrisa di sangue giace un uomo incatenato, circondato da figure in vesti verde-nere. Mentre entrate, il corpo si squarcia e un diavolo alato coperto di spine emerge dal cadavere!",
-        meaning: "La trappola in B2 ha dato il tempo di finire il sacrificio: lo scontro parte subito al massimo della difficoltà con lo <strong>Spined Devil Indebolito</strong> già in campo.",
+        part: "Parte 1: The Smith", tags: ["combat"], short: "B3. Allertati (Spined Devil!)",
+        title: "B3. Camera Rituale — ALLERTATI (Diavolo già evocato!)",
+        readAloud: "Sopra una lastra di pietra intrisa di sangue giace un uomo incatenato. Mentre entrate, il corpo si squarcia e un diavolo alato coperto di spine emerge dal cadavere!",
+        meaning: "La trappola in B2 ha dato tempo ai cultisti di evocare subito il <strong>Weakened Spined Devil</strong>.",
         details: [
-          "<strong>Nemici (Average):</strong> 3 Banditi + 2 Cultisti + 1 Weakened Spined Devil.",
-          "<strong>Bilanciamento:</strong> <em>Weak:</em> niente Spined Devil. | <em>Strong:</em> 1 Cultista diventa Cult Fanatic. | <em>Very Strong:</em> Spined Devil standard (GS 2).",
-          "<strong>Luce e ambiente:</strong> Caverna circolare di 12 m illuminata da bracieri (luce intensa); odore di zolfo."
+          "<strong>Nemici:</strong> 3 Banditi + 2 Cultisti + 1 Weakened Spined Devil.",
+          "<strong>Bilanciamento:</strong> <em>Weak:</em> no diavolo | <em>Strong:</em> 1 Cultista -> Cult Fanatic | <em>Very Strong:</em> Spined Devil standard (GS 2)."
         ],
         monsters: ["bandit", "cultist", "spined_devil"]
       },
       B3_QUIET: {
-        part: "Parte 1: The Smith",
-        tags: ["combat"],
-        title: "B3. Camera Rituale — Approccio Furtivo (Corsa contro il Rituale)",
-        readAloud: "Sopra una lastra di pietra intrisa di sangue giace un uomo incatenato, circondato da umanoidi in vesti screziate verde e nere. Uno di loro gli sta incidendo un simbolo sul petto con un coltello seghettato mentre gli altri salmodiano.",
-        meaning: "I PG hanno la possibilità di impedire l'evocazione del diavolo se concentrano il fuoco sul cultista all'altare!",
+        part: "Parte 1: The Smith", tags: ["combat"], short: "B3. Sorpresa (Rituale 2 round)",
+        title: "B3. Camera Rituale — Furtivi (Corsa contro il Rituale)",
+        readAloud: "Sopra una lastra di pietra intrisa di sangue giace un uomo incatenato, circondato da figure in vesti verde-nere. Uno gli incide un simbolo sul petto con un coltello seghettato.",
+        meaning: "I PG possono impedire l'evocazione neutralizzando il cultista all'altare entro 2 round!",
         details: [
-          "<strong>Nemici (Average):</strong> 3 Banditi + 2 Cultisti (culto di Dispater).",
-          "<strong>Meccanica del rituale:</strong> 1 Cultista resta all'altare. Se usa la sua azione per <strong>2 round</strong> per pugnalare la vittima, questa muore e alla <strong>fine del 3° round</strong> appare il <em>Weakened Spined Devil</em>.",
-          "<strong>Bilanciamento:</strong> <em>Weak:</em> niente Spined Devil. | <em>Strong:</em> 1 Cultista -> Cult Fanatic. | <em>Very Strong:</em> Spined Devil standard."
+          "<strong>Nemici:</strong> 3 Banditi + 2 Cultisti (culto di Dispater).",
+          "<strong>Timer rituale:</strong> 1 Cultista all'altare usa l'azione per 2 round -> uccide la vittima -> fine 3° round appare il <em>Weakened Spined Devil</em>."
         ],
         monsters: ["bandit", "cultist", "spined_devil"]
       },
       B3_NORM: {
-        part: "Parte 1: The Smith",
-        tags: ["combat"],
-        title: "B3. Camera Rituale — Notati sulle scale",
-        meaning: "Come B3 furtivo, ma senza sorpresa: banditi e 1 cultista attaccano subito mentre l'altro cultista resta all'altare a completare il sacrificio.",
-        details: [
-          "<strong>Timer rituale:</strong> 2 azioni del cultista all'altare uccidono il sacrificato -> fine 3° round entra in campo il <em>Weakened Spined Devil</em>.",
-          "<strong>Bilanciamento:</strong> <em>Weak:</em> niente Spined Devil. | <em>Strong:</em> 1 Cultista -> Cult Fanatic. | <em>Very Strong:</em> Spined Devil standard."
-        ],
+        part: "Parte 1: The Smith", tags: ["combat"], short: "B3. Notati sulle scale",
+        title: "B3. Camera Rituale — Notati",
+        meaning: "Senza sorpresa, ma il rituale richiede ancora 2 round del cultista all'altare (+ fine 3° round per il diavolo).",
+        details: ["<strong>Bilanciamento:</strong> <em>Weak:</em> no diavolo | <em>Strong:</em> 1 Cultista -> Cult Fanatic | <em>Very Strong:</em> Spined Devil standard."],
         monsters: ["bandit", "cultist", "spined_devil"]
       },
       STOP: {
-        part: "Parte 1: The Smith",
-        tags: ["combat"],
-        title: "Bivio: Il cultista all'altare viene fermato entro 2 round?",
-        meaning: "Se il party capisce la priorità tattica e neutralizza/allontana il cultista all'altare prima che completi le 2 pugnalate, evita del tutto lo scontro col diavolo.",
-        details: [
-          "Segnala chiaramente a fine round che il cultista sta continuando a incidere la vittima all'altare."
-        ]
+        part: "Parte 1: The Smith", tags: ["combat"], short: "Fermato il rituale?",
+        title: "Il cultista all'altare viene fermato entro 2 round?",
+        meaning: "Se il cultista all'altare cade o viene impedito prima delle 2 pugnalate, il diavolo non compare.",
+        details: ["Avvisa chiaramente a fine round che il cultista continua a incidere la vittima."]
       },
       NO_DEVIL: {
-        part: "Parte 1: The Smith",
-        tags: ["combat"],
+        part: "Parte 1: The Smith", tags: ["combat"], short: "Rituale interrotto",
         title: "Rituale interrotto!",
-        meaning: "Vittoria tattica pulita del party: lo Spined Devil non viene evocato e resta solo da ripulire gli ultimi banditi/cultisti.",
-        details: [
-          "Procedi direttamente al recupero delle armi e al Wrap Up della Parte 1."
-        ]
+        meaning: "Nessuno Spined Devil evocato. Scontro molto più sicuro per PG di 1° livello.",
+        details: ["Procedi al recupero delle armi e al Wrap Up."]
       },
       DEVIL_Q: {
-        part: "Parte 1: The Smith",
-        tags: ["social", "combat"],
+        part: "Parte 1: The Smith", tags: ["social", "combat"], short: "Spined Devil: Lotta o Bluff?",
         title: "Lo Spined Devil è confuso: combattimento o inganno?",
-        meaning: "Ottima occasione di gioco di ruolo in mezzo al combattimento: il diavolo non sa perché è stato evocato!",
-        details: [
-          "Se il cultista che l'ha evocato è già morto, i PG possono provare a parlargli invece di combatterlo."
-        ],
+        meaning: "Se il cultista evocatore è morto, il diavolo non sa perché è stato evocato e i PG possono provare a farlo andare via a parole.",
+        details: ["Un'ottima valvola di sicurezza sociale se il party è malmesso."],
         monsters: ["spined_devil"]
       },
       NEG: {
-        part: "Parte 1: The Smith",
-        tags: ["social"],
+        part: "Parte 1: The Smith", tags: ["social"], short: "Inganno CD 14 (Infernale)",
         title: "Negoziare con lo Spined Devil",
-        meaning: "I PG possono bluffare per farlo andare via.",
-        details: [
-          "<strong>Prova:</strong> Carisma (Inganno) <strong>CD 14</strong>.",
-          "<strong>Vantaggio:</strong> Se il PG parla in <strong>Infernale</strong>.",
-          "<strong>Successo:</strong> Si convince che non c'è alcun patto conveniente e se ne va.",
-          "<strong>Fallimento:</strong> Sospetta un raggiro e attacca il party."
-        ]
+        meaning: "Bluff per convincerlo che non c'è alcun patto da stringere.",
+        details: ["<strong>Carisma (Inganno) CD 14</strong> (<strong>vantaggio</strong> se parlano in Infernale). Fallimento = attacca."]
       },
       LEAVE: {
-        part: "Parte 1: The Smith",
-        tags: ["social"],
+        part: "Parte 1: The Smith", tags: ["social"], short: "Il Diavolo se ne va",
         title: "Lo Spined Devil si ritira",
-        meaning: "Soluzione elegante senza spargimento di sangue (e molto utile per un party di 1° livello già ferito).",
-        details: [
-          "Il diavolo apre le ali e vola via nella foschia di Elturgard."
-        ]
+        meaning: "Soluzione sociale pulita senza ulteriori danni al party.",
+        details: ["Il diavolo vola via nella foschia."]
       },
       FIGHT_D: {
-        part: "Parte 1: The Smith",
-        tags: ["combat"],
+        part: "Parte 1: The Smith", tags: ["combat"], short: "Combattimento Spined Devil",
         title: "Combattimento con lo Spined Devil",
-        meaning: "Scontro clou della Parte 1. Sfrutta la sua capacità <em>Flyby</em> (Sorvolare) e le <em>Spine Caudali</em> a distanza per renderlo memorabile, ma senza esagerare con PG di 1° livello.",
-        details: [
-          "Ricorda: nella versione <strong>Weakened</strong> (GS 1) NON ha resistenza alle armi non magiche e NON ha Resistenza Magica."
-        ],
+        meaning: "Usa <em>Flyby</em> e <em>Spine Caudali</em> a distanza. Ricorda che il Weakened (GS 1) NON resiste alle armi non magiche.",
+        details: ["Vedi lo stat block completo qui sotto."],
         monsters: ["spined_devil"]
       },
       LOOT1: {
-        part: "Parte 1: The Smith",
-        tags: ["explore"],
-        title: "Wrap Up Parte 1 — Armi recuperate e Tesoro",
-        meaning: "Conclude l'Obiettivo A e porta Wellum, Gordrick e Vollis nella carovana.",
+        part: "Parte 1: The Smith", tags: ["explore"], short: "Wrap Up & Tesoro Parte 1",
+        title: "Wrap Up Parte 1 — Armi e Tesoro",
+        meaning: "Wellum, Gordrick e Vollis si uniscono alla carovana.",
         details: [
-          "<strong>Armi di Wellum:</strong> Sotto dei teloni nell'angolo sud della caverna (Percezione CD 12 per notarle durante il combattimento).",
-          "<strong>Tesoro:</strong> 1 <em>Potion of Healing</em> in un sacchetto sopra le casse + gioielli d'argento e monete sui cultisti."
+          "<strong>Armi di Wellum:</strong> Sotto i teloni a sud (Percezione CD 12 in combattimento).",
+          "<strong>Tesoro:</strong> 1 <em>Potion of Healing</em> + gioielli d'argento e monete."
         ]
       },
 
-      // --- PARTE 2 ---
+      // PARTE 2
       M1: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
+        part: "Parte 2: The Miller", tags: ["social"], short: "A. Ippon & Pal",
         title: "A. Incontro con Ippon e Pal",
-        meaning: "Ghorin affida ai PG un carro vuoto di Ippon Waston. Lungo la strada incontrano la mugnaia halfling <strong>Ippon</strong> (seria e pragmatica) e il suo assistente <strong>Pal</strong> (allegro e sarcastico).",
-        details: [
-          "Mentre Ippon carica il carro al mulino, Pal chiede ai PG di fare un ultimo tentativo per convincere il poeta solitario <strong>Billiam</strong> a unirsi alla carovana.",
-          "<strong>Cross-reference:</strong> Se hanno già completato Parte 3 e nominano Vasha, Ippon storce il naso sul fatto che Vasha abbia un ruolo di autorità."
-        ]
+        meaning: "Ghorin affida ai PG il carro di Ippon. Pal chiede di convincere il poeta solitario <strong>Billiam</strong> a partire con loro.",
+        details: ["Se hanno già fatto Parte 3 e nominano Vasha, Ippon mostra insofferenza per il ruolo di autorità di Vasha."]
       },
       M2: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
+        part: "Parte 2: The Miller", tags: ["social"], short: "B. Casa di Billiam",
         title: "B. Casa di Billiam Straodwall",
-        readAloud: "«Del resto, non sono che un semplice poeta. Una spada, un martello da fabbro, un mestolo? Sono ignorante nel loro uso; a cosa potrei mai servire a questa carovana?»",
-        meaning: "Introduce <strong>Billiam</strong> (storico dilettante malinconico e tormentato dai dubbi), che diventerà la vittima in Parte 4. È importante renderlo memorabile e un po' eccentrico così la sua morte colpirà i giocatori!",
-        details: [
-          "La casa è ben tenuta ma leggermente danneggiata dal cataclisma; un boschetto si trova lì vicino."
-        ]
+        readAloud: "«Del resto, non sono che un semplice poeta. Una spada, un martello da fabbro, un mestolo? A cosa potrei mai servire a questa carovana?»",
+        meaning: "Introduce Billiam (la futura vittima di Parte 4). Rendilo eccentrico e simpatico!",
+        details: ["Accetta di venire in ogni caso, ma vuole 3 materiali per il suo diario di viaggio."]
       },
       PERS: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
+        part: "Parte 2: The Miller", tags: ["social"], short: "Persuasione CD 12 (Diario)",
         title: "Convincere Billiam (Persuasione CD 12)",
-        meaning: "Scelta puramente narrativa/di ruolo: Billiam accetterà comunque di venire, ma l'esito cambia il modo in cui descriverà il party nel suo diario!",
-        details: [
-          "<strong>Prova:</strong> Carisma (Persuasione) CD 12 dopo un buon tentativo di ruolo."
-        ]
+        meaning: "Cambia il tono con cui Billiam descriverà il party nel suo diario alla fine di Parte 2.",
+        details: ["Successo = eroi ispiratori | Fallimento = disperati da compatire."]
       },
       TONE_OK: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
+        part: "Parte 2: The Miller", tags: ["social"], short: "Diario: Eroi ispiratori",
         title: "Esito positivo: Eroi ispiratori",
-        meaning: "Quando alla fine di Parte 2 i PG sbirceranno il nuovo diario di Billiam, leggeranno che è stato ispirato dal loro eroismo.",
-        details: ["Billiam chiede comunque aiuto per preparare il suo «diario di viaggio» prima di partire."]
+        meaning: "Nel diario finale Billiam scriverà di essere stato ispirato dal loro eroismo.",
+        details: ["Passa alla raccolta dei 3 materiali."]
       },
       TONE_KO: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
+        part: "Parte 2: The Miller", tags: ["social"], short: "Diario: Disperati",
         title: "Esito negativo: Disperati da compatire",
-        meaning: "Nel diario finale Billiam descriverà i PG come individui estremamente disperati che ha deciso di accompagnare solo per pietà!",
-        details: ["Un tocco comico perfetto prima del dramma di Parte 4."]
+        meaning: "Nel diario finale Billiam scriverà che li ha accompagnati solo per pietà!",
+        details: ["Passa alla raccolta dei 3 materiali."]
       },
       RUN: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "3 Materiali (ordine libero)",
         title: "Supply Run — I 3 Materiali per il Diario",
-        meaning: "Mini-sandbox esplorativo in ordine libero: Inchiostro (Emryn's Grove), Carta (Open Skye's) e Piume (River Island).",
-        details: [
-          "<strong>Consiglio DM:</strong> Premia incantesimi e idee creative (es. <em>Mano Magica</em>, <em>Passare Senza Tracce</em>, famigli, ecc.) per superare le sfide."
-        ]
+        meaning: "Inchiostro (Emryn's Grove), Carta (Open Skye's) e Piume (River Island) in qualsiasi ordine.",
+        details: ["Premia incantesimi e approcci creativi del party."]
       },
       INK: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "C. Boschetto (Inchiostro)",
         title: "C. Emryn's Grove — Inchiostro",
-        meaning: "L'area più vicina a casa di Billiam, ben illuminata. Servono bacche di caroba (cespugli bassi) e noci di galla (alberi alti 6 m).",
-        details: ["Sfida ambientale a due fasi: spine velenose + arrampicata con vespe."]
+        meaning: "Bacche di caroba (spine velenose) + noci di galla sugli alberi (vespe).",
+        details: ["L'area più vicina alla casa di Billiam."]
       },
       BERRY: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Bacche velenose CD 12",
         title: "Bacche di Caroba (Spine Velenose)",
-        meaning: "Rischio di veleno, ma il materiale si ottiene in ogni caso.",
-        details: [
-          "<strong>Prova:</strong> Destrezza (Rapidità di Mano) CD 12 oppure Saggezza/Intelligenza (Natura) CD 12.",
-          "<strong>Fallimento:</strong> TS Costituzione CD 12 o subisce <strong>7 (2d6) danni da veleno</strong> ed è <strong>avvelenato per 1 ora</strong>."
-        ]
+        meaning: "Si raccolgono comunque, ma con rischio di veleno.",
+        details: ["<strong>Rapidità di Mano o Natura CD 12.</strong> Fallimento: TS COS CD 12 o <strong>7 (2d6) veleno</strong> + avvelenato 1 ora."]
       },
       TREE: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Alberi (6 m) & Vespe",
         title: "Alberi di Noci di Galla (6 metri)",
-        meaning: "Salita sugli alberi per raccogliere le galle sui rami piccoli.",
-        details: [
-          "<strong>Arrampicata:</strong> Forza (Atletica) CD 12 (<strong>vantaggio</strong> con corda o attrezzatura da scalata).",
-          "<strong>Nidi di vespe:</strong> Saggezza (Percezione) CD 11 per notarli lungo il tronco prima di toccare i rami."
-        ]
+        meaning: "Arrampicata per raggiungere le galle.",
+        details: ["<strong>Atletica CD 12</strong> (vantaggio con corda). <strong>Percezione CD 11:</strong> nota i nidi di vespe."]
       },
       WASP: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
-        title: "Raccogliere le galle evitando le vespe",
-        meaning: "Richiede mano ferma in quota.",
-        details: [
-          "<strong>Prova:</strong> Destrezza (Rapidità di Mano) CD 12.",
-          "<strong>Fallimento:</strong> Sciame di vespe! TS Destrezza CD 12 o <strong>5 danni perforanti</strong>. Se fallisce il TS <strong>di 5 o più</strong>, cade dall'albero subendo <strong>10 (3d6) danni contundenti</strong>. Le vespe poi si disperdono."
-        ]
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Sciame di vespe CD 12",
+        title: "Raccogliere senza irritare le vespe",
+        meaning: "Prova di mano ferma in quota.",
+        details: ["<strong>Rapidità di Mano CD 12.</strong> Fallimento: TS DES CD 12 o <strong>5 perforanti</strong>; se fallito di 5+ cade dall'albero (<strong>10 [3d6] contundenti</strong>)."]
       },
       PAPER: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
-        title: "D. Open Skye's — Bottega del Saggio (Carta)",
-        meaning: "Negozio abbandonato di Tilly Skye con un cartello sulla porta: <em>«Chiuso indefinitamente per incidenti infernali»</em>. Segno di bruciatura a terra davanti all'ingresso.",
-        details: [
-          "<strong>Saggezza (Percezione) CD 13:</strong> Nota brandelli di stoffa verde e nera (se hanno fatto Parte 1, li riconoscono come i vestiti dei cultisti del fabbro!)."
-        ]
+        part: "Parte 2: The Miller", tags: ["explore"], short: "D. Open Skye's (Carta)",
+        title: "D. Open Skye's — Bottega del Saggio",
+        meaning: "Cartello sulla porta: «Chiuso indefinitamente per incidenti infernali».",
+        details: ["<strong>Percezione CD 13:</strong> stoffa verde/nera (cultisti di Parte 1)."]
       },
       GLYPH: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Glifo sulla porta CD 13",
         title: "Porta protetta da un Glifo Magico",
-        meaning: "Un glifo è inciso superficialmente nel legno proprio dietro la pergamena inchiodata alla porta.",
-        details: [
-          "<strong>Individuazione:</strong> <em>Individuazione del Magico</em> oppure Intelligenza (Indagare) CD 13.",
-          "Aprire la porta senza disattivarlo o evitarlo lo fa scattare."
-        ]
+        meaning: "Inciso nel legno dietro il cartello.",
+        details: ["Individuabile con <em>Individuazione del Magico</em> o <strong>Indagare CD 13</strong>."]
       },
       ZAP: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Glifo: 3d6 fulmine!",
         title: "Esplosione del Glifo!",
-        meaning: "Danno fulmineo ad area davanti alla porta.",
-        details: [
-          "<strong>Area:</strong> Tutte le creature entro 1,5 m dalla porta.",
-          "<strong>TS Costituzione CD 11:</strong> <strong>10 (3d6) danni da fulmine</strong> (metà se riuscito)."
-        ]
+        meaning: "Colpisce chi apre la porta e chi è entro 1,5 m.",
+        details: ["<strong>TS Costituzione CD 11:</strong> 10 (3d6) danni da fulmine (metà se riuscito)."]
       },
       SHOP: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
-        title: "Interno di Open Skye's — Globo di Energia Instabile",
-        meaning: "La bottega (12×9 m) è sottosopra; a 3 m da terra fluttua una sfera bianco-blu larga 1,5 m (<strong>Arcano CD 14:</strong> ward magica impazzita).",
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Globo instabile (ogni 5 min)",
+        title: "Globo di Energia Instabile in Bottega",
+        meaning: "Sfera fluttuante a 3 m da terra (<strong>Arcano CD 14:</strong> ward impazzita).",
         details: [
-          "<strong>Toccare il globo:</strong> TS Costituzione CD 11 o 4 (1d8) danni da fulmine.",
-          "<strong>Scarica periodica:</strong> Ogni <strong>5 minuti</strong> colpisce 2 creature casuali entro 1,5 m (TS COS CD 11 o 4 [1d8] fulmine). Chi resta <strong>rasente al muro o prono</strong> non viene bersagliato!"
+          "Ogni <strong>5 minuti</strong> colpisce 2 creature entro 1,5 m: <strong>TS COS CD 11</strong> o 4 (1d8) fulmine.",
+          "Chi sta <strong>rasente al muro o prono</strong> non viene bersagliato."
         ]
       },
       FIND1: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Ricerca normale (10/20 min)",
         title: "Ricerca normale della pergamena",
-        meaning: "Più veloce, ma espone alle scariche ogni 5 minuti.",
-        details: [
-          "<strong>Indagare di gruppo CD 12:</strong> Successo = <strong>10 minuti</strong> (2 scariche) | Fallimento = <strong>20 minuti</strong> (4 scariche)."
-        ]
+        meaning: "Più veloce ma espone al globo.",
+        details: ["<strong>Indagare di gruppo CD 12:</strong> Successo = 10 min | Fallimento = 20 min."]
       },
       FIND2: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Rasenti al muro (sicuri)",
         title: "Ricerca prudente rasente ai muri",
-        meaning: "Scelta tattica rischio/tempo.",
-        details: [
-          "<strong>Vantaggio</strong> ai TS contro le scariche del globo, ma <strong>Svantaggio</strong> alle prove di Indagare."
-        ]
+        meaning: "Compromesso tra sicurezza e velocità.",
+        details: ["<strong>Vantaggio</strong> ai TS contro il globo, ma <strong>Svantaggio</strong> a Indagare."]
       },
       EXTRA: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "10 min extra per tesoro?",
         title: "Spendere 10 minuti extra nella bottega?",
-        meaning: "Ricompensa chi rischia ancora un po' per frugare tra le pile di carta e dietro il bancone.",
-        details: ["10 minuti in più significano altre 2 scariche del globo se non si sta al riparo."]
+        meaning: "Permette di trovare l'oggetto magico della Parte 2.",
+        details: ["Comporta altre 2 scariche del globo se non si sta al riparo."]
       },
       SCROLL: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Pergamena + Gemme!",
         title: "Tesoro nascosto di Open Skye's!",
-        meaning: "Oggetto magico consumabile ufficiale della Parte 2.",
-        details: [
-          "<strong>Spell Scroll of Protection from Energy</strong> nascosta tra le pile di carta.",
-          "<strong>Cassetta dietro il bancone:</strong> Manciata di gemme preziose."
-        ]
+        meaning: "Ricompensa extra per chi esplora bene.",
+        details: ["<strong>Spell Scroll of Protection from Energy</strong> + gemme nella cassetta dietro il bancone."]
       },
       DONE_P: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
-        title: "Pergamena raccolta senza extra",
-        meaning: "Il party prende le 150 pagine di vellum rilegate in pelle ed esce in sicurezza.",
-        details: ["Perde la <em>Spell Scroll of Protection from Energy</em> e le gemme."]
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Carta raccolta",
+        title: "Pergamena raccolta",
+        meaning: "Raccolte le 150 pagine di vellum rilegate in pelle.",
+        details: ["Senza i 10 min extra non trovano la pergamena magica."]
       },
       FEATH: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
-        title: "E. River Island — Attraversare il fiume Chionthar (18 m)",
-        meaning: "L'isola dista 18 m (60 ft.) dalla riva rocciosa e la corrente è vivace. I giocatori scelgono la loro strategia.",
-        details: ["Tre approcci standard (Nuoto, Salto, Corda), ma accetta anche magie o idee creative."]
+        part: "Parte 2: The Miller", tags: ["explore"], short: "E. River Island (18 m)",
+        title: "E. River Island — Attraversare il Chionthar",
+        meaning: "Isola a 18 m dalla riva, corrente rapida.",
+        details: ["Scegli tra Nuoto (Atletica), Salto (Acrobazia) o Corda (Sopravvivenza)."]
       },
       SWIM: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Nuoto: Atletica CD 12",
         title: "Attraversamento a nuoto",
-        meaning: "Approccio diretto basato sulla Forza.",
-        details: ["<strong>Forza (Atletica) CD 12.</strong> Fallimento: trascinato contro gli scogli, subisce <strong>3 (1d6) danni contundenti</strong>."]
+        meaning: "Prova fisica diretta.",
+        details: ["<strong>Atletica CD 12.</strong> Fallimento: 3 (1d6) danni contundenti sugli scogli."]
       },
       JUMP: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
-        title: "Saltare sulle rocce con un lungo ramo",
-        meaning: "Approccio basato sull'Agilità.",
-        details: ["<strong>Destrezza (Acrobazia) CD 12.</strong> Fallimento: cade in acqua sugli scogli, subisce <strong>3 (1d6) danni contundenti</strong>."]
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Salto: Acrobazia CD 12",
+        title: "Saltare sulle rocce con un ramo",
+        meaning: "Prova di agilità.",
+        details: ["<strong>Acrobazia CD 12.</strong> Fallimento: 3 (1d6) danni contundenti."]
       },
       ROPE: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
-        title: "Tattica di sopravvivenza con corda",
-        meaning: "Approccio cooperativo più sicuro, ma attenzione al sovraccarico!",
-        details: [
-          "Un PG deve prima portare la corda sull'isola (nuotando o saltando).",
-          "<strong>Saggezza (Sopravvivenza) CD 12</strong> per fissarla: poi passano <strong>uno alla volta</strong> in sicurezza.",
-          "Se passano <strong>più PG contemporaneamente</strong>, la corda si spezza e tutti cadono in acqua (<strong>3 [1d6] danni contundenti</strong> ciascuno)."
-        ]
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Corda: Sopravvivenza CD 12",
+        title: "Tattica con corda (1 PG alla volta)",
+        meaning: "Un PG attraversa prima con la corda; poi passano in sicurezza 1 alla volta.",
+        details: ["<strong>Sopravvivenza CD 12.</strong> Se passano >1 PG insieme, la corda si spezza (3 [1d6] contundenti a tutti)."]
       },
       ISLAND: {
-        part: "Parte 2: The Miller",
-        tags: ["explore", "secret"],
-        title: "Raccolta delle Piume sull'Isola (Stealth cruciale!)",
-        meaning: "L'avvertimento di Billiam («restate nell'ombra!») serve proprio a evitare di farsi vedere dal <strong>Pegaso</strong> che vive sull'isola.",
-        details: [
-          "Ci sono una dozzina di piume nell'erba (ne servono almeno 3).",
-          "<strong>Furtività di gruppo CD 12</strong> all'inizio di ogni round di raccolta (se non provano a nascondersi, falliscono in automatico).",
-          "<strong>Fallimento:</strong> Il Pegaso li segue volando in anticipo verso casa di Billiam -> scatta <strong>Winged Fury</strong>!"
-        ]
+        part: "Parte 2: The Miller", tags: ["explore", "secret"], short: "Stealth CD 12 (Pegaso!)",
+        title: "Raccolta Piume — Furtività CD 12",
+        meaning: "Se falliscono, il Pegaso dell'isola li segue e attacca Billiam!",
+        details: ["<strong>Furtività di gruppo CD 12</strong> ogni round (fallimento automatico se non si nascondono)."]
       },
       BACK_SAFE: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
+        part: "Parte 2: The Miller", tags: ["social"], short: "Ritorno senza Pegaso",
         title: "Ritorno tranquillo da Billiam",
-        meaning: "Se la Furtività sull'isola è riuscita, il Pegaso non li segue: si salta direttamente al Wrap Up della Parte 2!",
+        meaning: "Stealth riuscito: salta <em>Winged Fury</em> e vai al Wrap Up.",
         details: ["Nessuno scontro con il Pegaso."]
       },
       BACK: {
-        part: "Parte 2: The Miller",
-        tags: ["combat", "social", "secret"],
+        part: "Parte 2: The Miller", tags: ["combat", "social", "secret"], short: "WINGED FURY! (Pegaso)",
         title: "WINGED FURY! — Il Pegaso attacca Billiam",
-        readAloud: "Raggiungendo la radura, udite nitriti furiosi provenienti dalla casa di Billiam. Il poeta è riuscito finora a schivare la furia della bestia celestiale, ma non resisterà a lungo!",
-        meaning: "Incontro clou della Parte 2 con un <strong>indizio segreto fondamentale</strong>: Billiam giura di non sapere perché una creatura buona e celestiale lo stia attaccando... in realtà il Pegaso percepisce il diavolo che possiede segretamente Billiam!",
-        details: [
-          "Tre modi per risolverlo (i 3 pilastri): Combattimento, Osservazione/Attesa, oppure Approccio Sociale."
-        ],
+        readAloud: "Raggiungendo la radura, udite nitriti furiosi dalla casa di Billiam. Il poeta sta schivando la furia della bestia celestiale, ma non resisterà a lungo!",
+        meaning: "<strong>Segreto DM:</strong> Il Pegaso celestiale attacca Billiam perché percepisce il diavolo che lo possiede!",
+        details: ["Risolvibile in 3 modi: Combattimento (fugge a ≤ 29 PF), Attesa (3 round), oppure Persuasione CD 13."],
         monsters: ["pegasus"]
       },
       PEG: {
-        part: "Parte 2: The Miller",
-        tags: ["combat", "social"],
+        part: "Parte 2: The Miller", tags: ["combat", "social"], short: "Gestire il Pegaso",
         title: "Come gestiscono il Pegaso?",
-        meaning: "Attenzione: il Pegaso (GS 2, +6 a colpire, 2d6+4) è letale per PG di 1° livello se combattuto allo sbaraglio, ma fugge a metà PF ed è calmabile!",
-        details: ["Incoraggia approcci creativi o diplomatici se il party è ferito."]
+        meaning: "Attenzione: +6 a colpire e 2d6+4 danni sono letali al 1° livello, ma ha vie non violente.",
+        details: ["Scegli uno dei 3 pilastri (Combattimento / Attesa / Sociale)."]
       },
       PEG_C: {
-        part: "Parte 2: The Miller",
-        tags: ["combat"],
-        title: "Scontro col Pegaso",
-        meaning: "Non combatte fino alla morte.",
-        details: ["Appena scende a <strong>metà PF o meno (≤ 29 PF)</strong>, il Pegaso spiega le ali e vola via."],
+        part: "Parte 2: The Miller", tags: ["combat"], short: "Lotta (fugge a <=29 PF)",
+        title: "Combattimento con il Pegaso",
+        meaning: "Appena scende a metà PF (≤ 29 PF), vola via.",
+        details: ["Vedi stat block qui sotto."],
         monsters: ["pegasus"]
       },
       PEG_E: {
-        part: "Parte 2: The Miller",
-        tags: ["explore"],
+        part: "Parte 2: The Miller", tags: ["explore"], short: "Aspettare (3 round)",
         title: "Osservare e attendere",
-        meaning: "Opzione non violenta alternativa.",
-        details: ["Billiam riesce a chiudersi dentro casa; il Pegaso scalcia contro le pareti per <strong>3 round</strong> e poi vola via."]
+        meaning: "Billiam si chiude in casa; il Pegaso colpisce le pareti per 3 round e poi vola via.",
+        details: ["Zero danni al party."]
       },
       PEG_S: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
+        part: "Parte 2: The Miller", tags: ["social"], short: "Calmare: Persuasione CD 13",
         title: "Calmare il Pegaso (Persuasione CD 13)",
-        meaning: "Il Pegaso è intelligente e capisce il Comune (anche se non parla).",
-        details: [
-          "<strong>Prova:</strong> Carisma (Persuasione) CD 13 per attirare la sua attenzione e convincerlo che hanno raccolto le piume pacificamente.",
-          "<strong>Fallimento:</strong> Passa al combattimento."
-        ]
+        meaning: "Il Pegaso capisce il Comune e può essere convinto delle intenzioni pacifiche.",
+        details: ["<strong>Persuasione CD 13.</strong> Fallimento = combattimento."]
       },
       PEG_OK: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
+        part: "Parte 2: The Miller", tags: ["social"], short: "Pegaso placato",
         title: "Pegaso placato!",
-        meaning: "Il celestiale desiste e si allontana in volo, lasciando Billiam sconcertato.",
-        details: ["Billiam ringrazia i PG e dichiara di non avere idea del motivo dell'attacco."]
+        meaning: "Vola via in pace; Billiam resta confuso sul perché lo abbia attaccato.",
+        details: ["Procedi al Wrap Up Parte 2."]
       },
       WRAP2: {
-        part: "Parte 2: The Miller",
-        tags: ["social"],
-        title: "Wrap Up Parte 2 — Il Diario di Viaggio",
-        meaning: "Billiam, Ippon e Pal si uniscono alla carovana con i rifornimenti.",
-        details: [
-          "<strong>From a Certain Point of View:</strong> Billiam scrive subito la prima pagina del suo nuovo diario descrivendo i PG come eroi (se Persuasione CD 12 riuscita) o come disperati (se fallita)."
-        ]
+        part: "Parte 2: The Miller", tags: ["social"], short: "Wrap Up Parte 2",
+        title: "Wrap Up Parte 2 — Il Diario",
+        meaning: "Billiam, Ippon e Pal raggiungono la carovana.",
+        details: ["Il tono della prima pagina del diario dipende dalla Persuasione CD 12 iniziale."]
       },
 
-      // --- PARTE 3 ---
+      // PARTE 3
       I1: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["combat"],
+        part: "Parte 3: The Innkeeper", tags: ["combat"], short: "A. Fabled Fawn (9 Lemuri)",
         title: "A. The Fabled Fawn sotto attacco!",
-        readAloud: "Avanzando lungo la strada, vedete creature immonde che sfondano la porta della locanda. Fumo nero e denso si alza dal tetto del fienile vicino, avvolto dalle fiamme. Dall'interno si odono urla e imprecazioni mentre i diavoli irrompono!",
-        meaning: "Scena d'azione immediata. <strong>Vasha Hall</strong> (locandiera, nobile umana) e <strong>Hastrine Leaftender</strong> (elfo non-binario esploratore) sono barricati nello sgabuzzino. <strong>Segren</strong> (marito di Vasha) è svenuto nel fienile in fiamme dopo essere stato scalciato da un cavallo.",
+        readAloud: "Avanzando lungo la strada, vedete creature immonde che sfondano la porta della locanda. Fumo nero e denso si alza dal tetto del fienile vicino, avvolto dalle fiamme!",
+        meaning: "<strong>Vasha</strong> e <strong>Hastrine</strong> sono barricati nello sgabuzzino; <strong>Segren</strong> è svenuto nel fienile in fiamme.",
         details: [
-          "<strong>Nemici (Average):</strong> 9 Lemuri (5 nella sala principale davanti allo sgabuzzino, 4 che salgono dalle scale).",
-          "<strong>Bilanciamento:</strong> <em>Weak:</em> 7 Lemuri (-2) | <em>Strong:</em> 11 Lemuri (+2) | <em>Very Strong:</em> 13 Lemuri (+4)."
+          "<strong>Nemici:</strong> 9 Lemuri (5 sala, 4 scale).",
+          "<strong>Bilanciamento:</strong> <em>Weak:</em> 7 | <em>Strong:</em> 11 | <em>Very Strong:</em> 13 Lemuri."
         ],
         monsters: ["lemure"]
       },
       TIMER: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore", "combat"],
-        title: "TIMER CRITICO: 7 ROUND per salvare Segren!",
-        meaning: "Appena Vasha sente i PG, urla dallo sgabuzzino: <em>«Vi prego salvate mio marito! È nel fienile!»</em>. Da questo esatto momento parte il conto alla rovescia di <strong>7 round</strong>.",
-        details: [
-          "<strong>Saggezza (Intuizione) CD 13:</strong> Guardando dalle finestre il PG capisce che le fiamme si propagano velocemente e resta pochissimo tempo.",
-          "<strong>Consiglio DM:</strong> Tieni un dado d8 o un segnapunti ben visibile sul tavolo per aumentare la tensione!"
-        ]
+        part: "Parte 3: The Innkeeper", tags: ["explore", "combat"], short: "TIMER: 7 ROUND!",
+        title: "TIMER CRITICO: 7 ROUND per Segren!",
+        meaning: "Scatta appena Vasha urla dallo sgabuzzino: «Vi prego salvate mio marito! È nel fienile!».",
+        details: ["<strong>Intuizione CD 13:</strong> Capisce che le fiamme avanzano rapidissime."]
       },
       SPLIT: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["combat", "explore"],
-        title: "Dilemma Tattico — Dividere il party?",
-        meaning: "Il cuore progettuale della Parte 3: costringe i giocatori a coordinarsi su due fronti contemporanei (combattimento facile ma numeroso vs salvataggio ambientale ad alto rischio).",
-        details: [
-          "Fai tirare l'Iniziativa a <strong>tutti</strong> subito, così tracci i 7 round con precisione e i PG possono cambiare fronte se serve."
-        ]
+        part: "Parte 3: The Innkeeper", tags: ["combat", "explore"], short: "Dilemma: Dividere il party?",
+        title: "Dilemma Tattico — Dividere le forze?",
+        meaning: "Fai tirare Iniziativa a tutti subito per tracciare esattamente i 7 round.",
+        details: ["Locanda (9 Lemuri lenti ma numerosi) vs Fienile (fuoco + 1d8 complicazioni)."]
       },
       INN_ONLY: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["combat"],
+        part: "Parte 3: The Innkeeper", tags: ["combat"], short: "Tutti in locanda (rischio!)",
         title: "Scelta: Tutti in locanda",
-        meaning: "Eliminare 9 lemuri (13 PF ciascuno) richiede facilmente 3-4 round: resta pochissimo margine per raggiungere il fienile, cercare Segren e portarlo fuori entro il 7° round!",
-        details: ["Ricorda di avvisare i giocatori al termine di ogni round che il fienile sta cedendo."]
+        meaning: "Alto rischio di finire i 7 round prima di riuscire a estrarre Segren dal fienile!",
+        details: ["Ricorda il conto alla rovescia a ogni fine round."]
       },
       BARN_ONLY: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Tutti al fienile",
         title: "Scelta: Tutti al fienile",
-        meaning: "Massimizza le probabilità di salvare Segren, ma lascia Vasha e Hastrine soli a difendersi dai lemuri una volta che la porta dello sgabuzzino cede.",
-        details: ["I lemuri sono lenti (4,5 m) e poco intelligenti, ma attratti dalla paura: se i PG tardano troppo, Vasha o Hastrine possono restare feriti o uccisi."]
+        meaning: "Segren si salva più facilmente, ma Vasha e Hastrine restano esposti ai Lemuri.",
+        details: ["Valuta se la barricata cede dopo qualche round."]
       },
       BOTH: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["combat", "explore"],
+        part: "Parte 3: The Innkeeper", tags: ["combat", "explore"], short: "Dividere le forze (ottimale)",
         title: "Scelta ottimale: Dividere le forze",
-        meaning: "Un gruppo tiene occupati/elimina i lemuri in locanda mentre 1-2 PG agili/resistenti corrono al fienile.",
-        details: ["Gestisci tutto in un unico ordine di Iniziativa, tirando le Complicazioni del Fienile (1d8) alla fine di ogni round per chi è dentro il fienile."]
+        meaning: "Un gruppo tiene i Lemuri, l'altro corre al fienile in parallelo sullo stesso ordine di Iniziativa.",
+        details: ["I PG possono cambiare fronte in qualsiasi momento."]
       },
       INN_ACT: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["combat"],
-        title: "Combattimento nella Locanda (9 Lemuri)",
-        meaning: "I lemuri hanno CA 7 e fanno solo 1d4 danni, ma sono tanti e possono circondare i PG.",
-        details: [
-          "<strong>Terreno:</strong> Tavoli rovesciati = copertura parziale; scavalcare il bancone = terreno difficile.",
-          "<strong>Indizio sociale:</strong> Se chiedono a Vasha dov'è Segren nel fienile, lei dice che era andato a occuparsi di uno dei cavalli."
-        ],
+        part: "Parte 3: The Innkeeper", tags: ["combat"], short: "Locanda: 9 Lemuri",
+        title: "Combattimento nella Locanda",
+        meaning: "Tavoli rovesciati = copertura parziale; bancone = terreno difficile.",
+        details: ["Vasha sa che Segren era andato a badare ai cavalli nel fienile."],
         monsters: ["lemure"]
       },
       BARN_ACT: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
-        title: "Il Fienile in Fiamme — Complicazioni di fine round",
-        meaning: "Il fumo limita la visibilità a <strong>6 metri (20 ft.)</strong>. Alla fine di ogni round, ogni PG dentro il fienile tira <strong>1d8</strong>:",
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Fienile: Tabella 1d8",
+        title: "Fienile in Fiamme — Complicazioni 1d8",
+        meaning: "Visibilità 6 m. Fine di ogni round nel fienile, ogni PG tira <strong>1d8</strong>:",
         details: [
-          "<strong>1 — Trave che crolla:</strong> TS Destrezza CD 12 o <strong>7 (2d6) danni contundenti</strong>.",
-          "<strong>2 — Pioggia di braci:</strong> TS Saggezza CD 12 per trovare un varco o <strong>3 (1d6) danni da fuoco</strong>.",
-          "<strong>3 — Nube di fumo nero:</strong> TS Costituzione CD 13 o <strong>avvelenato</strong> fino alla fine del turno successivo.",
-          "<strong>4 — Cavallo imbizzarrito:</strong> TS Forza CD 12 o <strong>4 (1d8) danni e prono</strong> (nulla se i cavalli sono già stati fatti uscire!).",
-          "<strong>5–8:</strong> Non succede nulla."
+          "<strong>1:</strong> Trave — TS DES CD 12 o 7 (2d6) contundenti.",
+          "<strong>2:</strong> Braci — TS SAG CD 12 o 3 (1d6) fuoco.",
+          "<strong>3:</strong> Fumo — TS COS CD 13 o avvelenato 1 turno.",
+          "<strong>4:</strong> Cavallo — TS FOR CD 12 o 4 (1d8) + prono (nulla se cavalli usciti).",
+          "<strong>5–8:</strong> Nulla."
         ]
       },
       HORSE: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "2 Cavalli (CD 12)",
         title: "I 2 Cavalli imbizzarriti",
-        meaning: "Guidare i cavalli fuori dalla porta del fienile rende più sicuro l'ambiente per chi cerca Segren.",
-        details: ["<strong>Saggezza (Addestrare Animali) CD 12</strong> per ciascuno dei due cavalli."]
+        meaning: "Portarli fuori disattiva la complicazione d8 = 4.",
+        details: ["<strong>Addestrare Animali CD 12</strong> per ciascun cavallo."]
       },
       NO_H: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Cavalli salvi (d8=4 off)",
         title: "Cavalli in salvo!",
-        meaning: "Ottimo gesto eroico con beneficio meccanico immediato.",
-        details: ["Il risultato <strong>4</strong> sulla tabella delle Complicazioni del Fienile non ha più alcun effetto."]
+        meaning: "Il risultato 4 sulla tabella Complicazioni non ha più effetto.",
+        details: ["Ora è più sicuro muoversi nel fienile."]
       },
       FIND_S: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Trovare Segren (CD 13)",
         title: "Individuare e trasportare Segren",
-        meaning: "Segren giace privo di sensi in uno degli stalli (marcato 'S' sulla mappa).",
-        details: [
-          "<strong>Saggezza (Percezione) CD 13</strong> per individuarlo tra fumo e fiamme (<strong>vantaggio</strong> se il PG è sul piano superiore del fienile).",
-          "<strong>Importante:</strong> La magia curativa <strong>NON</strong> sveglia Segren: deve essere fisicamente sollevato e trasportato fuori!"
-        ]
+        meaning: "Giace svenuto in uno stallo ('S' sulla mappa). Le cure NON lo svegliano!",
+        details: ["<strong>Percezione CD 13</strong> (<strong>vantaggio</strong> dal piano superiore). Va portato fuori di peso."]
       },
       ROUTE: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Percorso tra le fiamme",
         title: "Scegliere il percorso tra le fiamme",
-        meaning: "Tre modi per arrivare allo stallo di Segren: forza bruta, occhio esperto o acrobazia dall'alto.",
-        details: ["Scegliere il piano superiore evita del tutto il fuoco, ma richiede più movimento e una prova di Acrobazia."]
+        meaning: "Tre vie: diretto (1d10), varco debole (1d6) o piano superiore + scala (0 fuoco).",
+        details: ["Scegli in base ai round rimasti!"]
       },
       FIRE_D: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Fiamme dirette (1d10)",
         title: "Attraversamento diretto delle fiamme",
-        meaning: "La via più rapida ma la più pericolosa al 1° livello.",
-        details: ["Entrare o terminare il turno in un quadretto in fiamme infligge <strong>5 (1d10) danni da fuoco</strong>."]
+        meaning: "Più veloce ma molto rischioso al 1° livello.",
+        details: ["<strong>5 (1d10) danni da fuoco</strong> per quadretto/turno nelle fiamme."]
       },
       FIRE_W: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
-        title: "Trovare un varco debole nel muro di fuoco",
-        meaning: "Premia i ranger/druidi/esploratori con buona Sopravvivenza.",
-        details: ["<strong>Saggezza (Sopravvivenza) CD 14:</strong> Riduce il danno del passaggio nelle fiamme a soli <strong>3 (1d6) danni da fuoco</strong>."]
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Varco debole (CD 14 -> 1d6)",
+        title: "Varco debole nel muro di fuoco",
+        meaning: "Riduce il danno da fuoco.",
+        details: ["<strong>Sopravvivenza CD 14:</strong> solo <strong>3 (1d6) danni da fuoco</strong>."]
       },
       NO_FIRE: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Piano sup. + Scala (CD 11)",
         title: "Percorso sicuro dal piano superiore",
-        meaning: "L'unico modo per raggiungere Segren senza subire danni da fuoco.",
-        details: [
-          "Una scala a pioli scende dal piano superiore direttamente nello stallo di Segren.",
-          "Attraversare la rampa superiore richiede <strong>Destrezza (Acrobazia) CD 11</strong>."
-        ]
+        meaning: "Unico modo per raggiungere Segren senza toccare le fiamme.",
+        details: ["Rampa superiore: <strong>Acrobazia CD 11</strong>, poi scala a pioli nello stallo di Segren."]
       },
       CHECK7: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["explore"],
+        part: "Parte 3: The Innkeeper", tags: ["explore"], short: "Check 7° Round",
         title: "Verifica del 7° Round",
-        meaning: "Momento decisivo dell'intera Parte 3.",
-        details: ["Se al termine del 7° round Segren è ancora dentro il fienile, una trave infuocata crolla dal soffitto e lo schiaccia a morte."]
+        meaning: "Segren è fuori dal fienile entro la fine del 7° round?",
+        details: ["Se no, una trave infuocata crolla e lo uccide."]
       },
       LIVE: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["social"],
+        part: "Parte 3: The Innkeeper", tags: ["social"], short: "Segren Vive (+Tesoro)",
         title: "Segren è salvo!",
-        meaning: "Segren sembra fisicamente illeso ma resta in uno stato di coma inspiegabile (nemmeno le cure lo svegliano). Vasha è profondamente grata.",
-        details: [
-          "<strong>Tesoro (solo se Vasha, Segren e Hastrine sono tutti salvi):</strong> Vasha regala al party <strong>1 Potion of Healing</strong> e un sacchetto di monete."
-        ]
+        meaning: "Resta in coma inspiegabile, ma è vivo.",
+        details: ["<strong>Tesoro (se Vasha, Segren e Hastrine sono tutti salvi):</strong> 1 <em>Potion of Healing</em> + sacchetto di monete."]
       },
       DIE: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["social"],
+        part: "Parte 3: The Innkeeper", tags: ["social"], short: "Segren Muore",
         title: "Segren muore nel rogo",
-        meaning: "Esito tragico che pesa sul morale della carovana e sul comportamento di Vasha in Parte 4.",
-        details: [
-          "Vasha resta in silenzio per tutto il viaggio e rifiuta qualsiasi conforto.",
-          "Nessuna ricompensa extra (niente Potion of Healing)."
-        ]
+        meaning: "Vasha resta muta e inconsolabile per tutto il viaggio.",
+        details: ["Nessuna ricompensa extra da Vasha."]
       },
       WRAP3: {
-        part: "Parte 3: The Innkeeper",
-        tags: ["social"],
+        part: "Parte 3: The Innkeeper", tags: ["social"], short: "Wrap Up Parte 3",
         title: "Wrap Up Parte 3",
-        meaning: "I sopravvissuti raggiungono la carovana (Vasha ne diventa di fatto la leader organizzativa).",
-        details: ["Se anche Parti 1 e 2 sono completate, la carovana parte verso Baldur's Gate -> Parte 4: The Liar."]
+        meaning: "I sopravvissuti raggiungono la carovana; Vasha diventa la leader organizzativa.",
+        details: ["Completate Parti 1, 2 e 3 -> inizia Parte 4: The Liar."]
       },
 
-      // --- PARTE 4 ---
+      // PARTE 4
       L1: {
-        part: "Parte 4: The Liar",
-        tags: ["social", "secret"],
-        title: "Omicidio nella Notte — La morte di Billiam",
-        readAloud: "Tutti nella carovana vengono svegliati di soprassalto da urla agghiaccianti! Diversi profughi si accalcano intorno alla tenda di Billiam, spingendosi per vedere. Sussulti, pianti e imprecazioni annunciano che è accaduto qualcosa di orribile.",
-        meaning: "La tenda di Billiam era isolata a 27 m (90 ft.) dal resto del campo. Il poeta giace a pancia in su con la gola squarciata e un simbolo lungo 20 cm inciso sul petto. Dara (sconvolta) e Ghorin affidano l'indagine ai PG: sono gli unici senza movente.",
-        details: [
-          "<strong>Se i PG sospettano Dara o Ghorin:</strong> Dara elogia il loro scrupolo; molti testimoni li hanno visti in testa alla carovana per tutta la notte."
-        ]
+        part: "Parte 4: The Liar", tags: ["social", "secret"], short: "Omicidio di Billiam",
+        title: "Omicidio nella Notte — Morte di Billiam",
+        readAloud: "Tutti nella carovana vengono svegliati da urla agghiaccianti! Diversi profughi si accalcano intorno alla tenda di Billiam...",
+        meaning: "Billiam è sgozzato davanti alla sua tenda (a 27 m dal campo) con un simbolo inciso sul petto. Dara e Ghorin affidano l'indagine ai PG.",
+        details: ["Dara e Ghorin hanno alibi solidi (visti in testa alla carovana tutta la notte)."]
       },
       SCENE: {
-        part: "Parte 4: The Liar",
-        tags: ["explore"],
+        part: "Parte 4: The Liar", tags: ["explore"], short: "Scena del Crimine (6 CD 12)",
         title: "Esame della Scena del Crimine (6 Prove CD 12)",
-        meaning: "Permette a quasi ogni classe di brillare e raccogliere i primi indizi concreti prima degli interrogatori.",
+        meaning: "Indizi fondamentali prima degli interrogatori:",
         details: [
-          "<strong>Indagare CD 12:</strong> Conferma l'ipotesi di Ghorin (nessuna traccia esterna: il colpevole è nella carovana).",
-          "<strong>Arcano CD 12:</strong> L'incisione sul petto è parte di un rituale.",
-          "<strong>Religione CD 12:</strong> È il marchio dell'arcidiavolo <strong>Zariel</strong>.",
-          "<strong>Medicina CD 12:</strong> Il simbolo è stato inciso immediatamente prima o dopo la morte.",
-          "<strong>Percezione CD 12 (o passiva 12+):</strong> Manca il <strong>diario di viaggio</strong> di Billiam!",
-          "<strong>Sopravvivenza CD 12:</strong> Il falò è stato spento intenzionalmente, non si è esaurito da solo."
+          "<strong>Indagare CD 12:</strong> Colpevole interno alla carovana.",
+          "<strong>Arcano CD 12:</strong> Incisione rituale.",
+          "<strong>Religione CD 12:</strong> Marchio dell'arcidiavolo <strong>Zariel</strong>.",
+          "<strong>Medicina CD 12:</strong> Inciso appena prima/dopo la morte.",
+          "<strong>Percezione CD 12 (o passiva 12+):</strong> Manca il <strong>diario di Billiam</strong>.",
+          "<strong>Sopravvivenza CD 12:</strong> Falò spento intenzionalmente."
         ]
       },
       SUS: {
-        part: "Parte 4: The Liar",
-        tags: ["social"],
-        title: "I 7 Sospettati — Come gestire il Whodunnit",
-        meaning: "L'indagine converge su una catena logica precisa: <strong>Vollis</strong>, dopo aver chiacchierato con <strong>Gordrick</strong>, è andata alla tenda di <strong>Vasha</strong> per nasconderci il diario di Billiam (che aveva già ucciso o stava per uccidere), e poi mente sull'aver parlato con Vasha.",
-        details: [
-          "<strong>Se Vasha è morta in Parte 3:</strong> Usa Ippon al posto di Vasha per la scena del diario nascosto.",
-          "<strong>Se i giocatori si bloccano:</strong> Concedi una prova di <strong>Saggezza (Intuizione) CD 12</strong> per collegare gli indizi, oppure fai intervenire Ghorin con un suggerimento."
-        ]
+        part: "Parte 4: The Liar", tags: ["social"], short: "Guida al Whodunnit",
+        title: "I 7 Sospettati — Chiave logica",
+        meaning: "Vollis -> parla con Gordrick -> va alla tenda di Vasha a piantare il diario -> mente dicendo di aver parlato con Vasha.",
+        details: ["Se i PG si bloccano: <strong>Intuizione CD 12</strong> o suggerimento di Ghorin."]
       },
       S_GOR: {
-        part: "Parte 4: The Liar",
-        tags: ["social"],
-        title: "Sospettato 1: Gordrick Ironarm (Indizio Chiave!)",
-        meaning: "Fornisce l'alibi spezzato che incastra Vollis!",
+        part: "Parte 4: The Liar", tags: ["social"], short: "1. Gordrick (Indizio Chiave)",
+        title: "Gordrick Ironarm — Indizio Chiave!",
+        meaning: "Smaschera gli spostamenti di Vollis.",
         details: [
-          "Era di guardia la sera: nessuno estraneo è entrato o uscito.",
-          "Billiam è passato da lui (per la terza sera di fila) a chiedere di poter scrivere la sua storia.",
-          "<strong>INDIZIO CHIAVE:</strong> Dopo Billiam, <strong>Vollis Foote</strong> gli ha tenuto compagnia per un paio d'ore e poi <strong>si è diretta verso la tenda di Vasha</strong> dicendo di volerle parlare.",
-          "<strong>Extra (Persuasione CD 13 dopo la rissa Pal/Wellum):</strong> Rivela che Pal e Wellum sono entrambi innamorati di Hastrine."
+          "Ha visto <strong>Vollis</strong> andare verso la tenda di Vasha dopo essere stata 2 ore con lui.",
+          "<strong>Persuasione CD 13 (dopo rissa Pal/Wellum):</strong> Rivela che entrambi amano Hastrine."
         ]
       },
       S_HAS: {
-        part: "Parte 4: The Liar",
-        tags: ["social"],
-        title: "Sospettato 2: Hastrine Leaftender",
-        meaning: "Falsa pista su Vasha + conferma dei contatti di Billiam.",
-        details: [
-          "Ha meditato la notte, ma al crepuscolo ha fatto una passeggiata e ha visto <strong>Billiam parlare con Vasha</strong> (che ha salutato con la mano).",
-          "Conferma che Billiam parlava spesso con <strong>Ippon</strong> e <strong>Vollis</strong>."
-        ]
+        part: "Parte 4: The Liar", tags: ["social"], short: "2. Hastrine",
+        title: "Hastrine Leaftender",
+        meaning: "Ha visto Billiam parlare con Vasha al crepuscolo; Billiam parlava spesso con Ippon e Vollis.",
+        details: ["Falsa pista su Vasha."]
       },
       S_IPP: {
-        part: "Parte 4: The Liar",
-        tags: ["social"],
-        title: "Sospettato 3: Ippon Waston",
-        meaning: "Aumenta i sospetti su Vasha e aggiunge un indizio inquietante sulla possessione di Billiam.",
-        details: [
-          "Incolpa Vasha per aver organizzato male i turni di guardia e sottolinea che Vasha è molto nervosa per la situazione del marito.",
-          "<strong>Indizio segreto:</strong> Ha sentito Billiam dire cose orribili e cattive <em>a se stesso</em> (era il conflitto con il diavolo dentro di lui)."
-        ]
+        part: "Parte 4: The Liar", tags: ["social"], short: "3. Ippon",
+        title: "Ippon Waston",
+        meaning: "Incolpa Vasha per la guardia; ha sentito Billiam insultarsi da solo (indizio della possessione!).",
+        details: ["Sottolinea il nervosismo di Vasha."]
       },
       S_PW: {
-        part: "Parte 4: The Liar",
-        tags: ["social"],
-        title: "Sospettati 4 & 5: Rissa tra Pal Tithrin e Wellum Smith",
-        meaning: "Scena vivace e falsa pista romantica.",
+        part: "Parte 4: The Liar", tags: ["social"], short: "4-5. Rissa Pal & Wellum",
+        title: "Rissa tra Pal Tithrin e Wellum Smith",
+        meaning: "Falsa pista romantica.",
         details: [
-          "<strong>Wellum (ubriaco):</strong> Urla «Bugiardo!» e tira un pugno a Pal perché lo ha visto con fogli scritti con la grafia di Billiam.",
-          "<strong>Pal (affranto):</strong> Il giorno prima aveva chiesto a Billiam di aiutarlo a scrivere un <strong>sonetto d'amore</strong> (per Hastrine, anche se non dice il nome). Lascia il sonetto ai PG perché ora lo rattrista."
+          "Wellum (ubriaco) accusa Pal di avere fogli con la grafia di Billiam.",
+          "In realtà è un sonetto d'amore per Hastrine scritto da Pal con l'aiuto di Billiam."
         ]
       },
       S_VAS: {
-        part: "Parte 4: The Liar",
-        tags: ["social"],
-        title: "Sospettato 6: Vasha (e Segren) Hall — Il Diario Nascosto",
-        meaning: "Sembra la colpevole perfetta, ma è stata incastrata da Vollis!",
+        part: "Parte 4: The Liar", tags: ["social"], short: "6. Vasha (Diario piantato!)",
+        title: "Vasha (e Segren) Hall — Il Diario Nascosto",
+        meaning: "Sembra colpevole, ma è stata incastrata da Vollis!",
         details: [
-          "<strong>Percezione passiva 12+ (o pressione):</strong> Vasha sta esaminando di nascosto il <strong>diario di Billiam</strong>! Dice di averlo trovato nel proprio zaino stamattina e di non sapere di chi fidarsi.",
-          "<strong>Confessione:</strong> Si sente in colpa perché ieri ha rimproverato bruscamente Billiam (che si autocommiserava), poi è tornata da Segren.",
-          "<strong>INDIZIO CHIAVE:</strong> Quando è rientrata, <strong>il lembo della sua tenda era smosso</strong>, e <strong>NON ha mai parlato con Vollis</strong> la sera scorsa! Il diario si ferma all'altro ieri."
+          "<strong>Percezione passiva 12+ (o pressione):</strong> Nasconde il diario di Billiam trovato nel suo zaino.",
+          "<strong>INDIZIO CHIAVE:</strong> La sua tenda era smossa quando è rientrata e <strong>NON ha mai parlato con Vollis</strong> la sera scorsa."
         ]
       },
       S_VOL: {
-        part: "Parte 4: The Liar",
-        tags: ["social", "secret"],
-        title: "Sospettato 7: Vollis Foote — LA BUGIA CHE LA INCASTRA",
-        meaning: "La vera colpevole. Fa di tutto per indirizzare i sospetti su Pal e Vasha, ma cade in contraddizione con Vasha e Gordrick.",
+        part: "Parte 4: The Liar", tags: ["social", "secret"], short: "7. Vollis (LA COLPEVOLE!)",
+        title: "Vollis Foote — LA BUGIA CHE LA INCASTRA",
+        meaning: "La vera colpevole! Cerca di incolpare Pal e Vasha.",
         details: [
-          "Esprime condoglianze e insinua che Vasha era agitata e che Pal vedeva spesso Billiam.",
-          "<strong>LA BUGIA:</strong> Se le chiedono della visita alla tenda di Vasha (riferita da Gordrick), mente dicendo di aver parlato brevemente con Vasha per aiutarla nella carovana.",
-          "<strong>Saggezza (Intuizione) CD 12:</strong> Appare chiaramente falsa, e il suo intero atteggiamento è stranamente diverso da quando l'hanno incontrata in Parte 1 (perché ora è posseduta dal diavolo!)."
+          "<strong>BUGIA:</strong> Se chiesta della visita a Vasha, mente dicendo di averci parlato brevemente.",
+          "<strong>Intuizione CD 12:</strong> Appare falsa e stranamente diversa da Parte 1 (ora è posseduta dal diavolo!)."
         ]
       },
       DED: {
-        part: "Parte 4: The Liar",
-        tags: ["social", "combat"],
+        part: "Parte 4: The Liar", tags: ["social", "combat"], short: "Accusa finale",
         title: "Resa dei conti: chi accusano i PG?",
-        meaning: "Il momento in cui i giocatori formulano la loro accusa determina il vantaggio tattico dello scontro finale.",
-        details: [
-          "Valuta se i PG hanno fatto capire apertamente a Vollis che la sospettano prima di affrontarla."
-        ]
+        meaning: "Determina se Vollis ha un round di sorpresa o se scatta lo scenario alternativo su Wellum.",
+        details: ["Valuta se i PG l'hanno già messa in allarme."]
       },
       VOL_SURP: {
-        part: "Parte 4: The Liar",
-        tags: ["combat"],
+        part: "Parte 4: The Liar", tags: ["combat"], short: "Vollis attacca di SORPRESA!",
         title: "Vollis attacca di SORPRESA!",
-        meaning: "Se i PG hanno telegrafato i loro sospetti prima di confrontarla, Vollis colpisce per prima con un round di sorpresa.",
+        meaning: "Se i PG hanno mostrato apertamente i loro sospetti prima di confrontarla, Vollis ottiene sorpresa.",
         details: [
-          "<strong>Nemici (Average):</strong> Vollis Foote (Cult Fanatic, 33 PF, CA 13).",
-          "<strong>Bilanciamento:</strong> <em>Strong:</em> evoca 2 Devilspawn | <em>Very Strong:</em> evoca 3 Devilspawn.",
-          "<strong>Tattica:</strong> Combatte fino alla morte. Attenzione a <em>Inflict Wounds</em> (3d10) e <em>Hold Person</em> su PG di 1°-2° livello!"
+          "<strong>Nemici:</strong> Vollis (Cult Fanatic, 33 PF).",
+          "<strong>Bilanciamento:</strong> <em>Strong:</em> +2 Devilspawn | <em>Very Strong:</em> +3 Devilspawn."
         ],
         monsters: ["cult_fanatic", "devilspawn"]
       },
       VOL_NORM: {
-        part: "Parte 4: The Liar",
-        tags: ["combat"],
+        part: "Parte 4: The Liar", tags: ["combat"], short: "Scontro finale con Vollis",
         title: "Scontro finale con Vollis Foote",
-        meaning: "Smascherata, Vollis maledice i PG in Infernale e attacca fino alla morte.",
+        meaning: "Maledice i PG in Infernale e combatte fino alla morte.",
         details: [
-          "<strong>Nemici (Average):</strong> Vollis Foote (Cult Fanatic, 33 PF, CA 13).",
-          "<strong>Bilanciamento:</strong> <em>Strong:</em> evoca 2 Devilspawn | <em>Very Strong:</em> evoca 3 Devilspawn."
+          "<strong>Nemici:</strong> Vollis (Cult Fanatic, 33 PF).",
+          "<strong>Bilanciamento:</strong> <em>Strong:</em> +2 Devilspawn | <em>Very Strong:</em> +3 Devilspawn."
         ],
         monsters: ["cult_fanatic", "devilspawn"]
       },
       ALT: {
-        part: "Parte 4: The Liar",
-        tags: ["combat"],
+        part: "Parte 4: The Liar", tags: ["combat"], short: "Scenario Alternativo (Wellum)",
         title: "Scenario Alternativo: Vollis colpisce ancora!",
-        meaning: "Se i PG accusano la persona sbagliata o non arrivano a Vollis, l'avventura non si blocca mai: Vollis tenta di eliminare Wellum.",
-        details: [
-          "Gordrick corre dai PG dicendo che Wellum e Vollis sono spariti.",
-          "Cercando nei dintorni, i PG sorprendono Vollis con un pugnale in mano sopra <strong>Wellum privo di sensi</strong> -> parte lo scontro finale!"
-        ]
+        meaning: "Se i PG non arrivano a Vollis, Gordrick avvisa che Wellum e Vollis sono spariti.",
+        details: ["I PG sorprendono Vollis con il pugnale sopra <strong>Wellum svenuto</strong> -> scontro finale!"]
       },
       FATE: {
-        part: "Parte 4: The Liar",
-        tags: ["combat", "social"],
+        part: "Parte 4: The Liar", tags: ["combat", "social"], short: "Uccidere o Risparmiare?",
         title: "Scelta Finale: Uccidere o Risparmiare Vollis?",
-        meaning: "Dara all'inizio aveva chiesto di <em>«scoprire il colpevole e sottometterlo affinché sia portato davanti alla giustizia»</em>. Ricordare questa richiesta premia il party!",
-        details: [
-          "In D&D 5e, qualsiasi attacco in mischia che porta a 0 PF può essere dichiarato <strong>non letale</strong> dal giocatore."
-        ]
+        meaning: "Dara aveva chiesto di sottomettere il colpevole per portarlo alla giustizia.",
+        details: ["Un attacco in mischia a 0 PF può essere dichiarato <strong>non letale</strong>."]
       },
       AWARD: {
-        part: "Parte 4: The Liar",
-        tags: ["social"],
+        part: "Parte 4: The Liar", tags: ["social"], short: "Story Award: Cooler Heads",
         title: "STORY AWARD: Cooler Heads Prevail",
-        meaning: "I PG hanno risparmiato Vollis per consegnarla alla giustizia una volta arrivati a Baldur's Gate.",
-        details: [
-          "<strong>Effetto AL:</strong> I giocatori annotano sul logsheet lo Story Award <em>Cooler Heads Prevail</em> (ha riflessi nei moduli successivi della Season 9)."
-        ]
+        meaning: "Vollis risparmiata e consegnata alla giustizia a Baldur's Gate.",
+        details: ["Annotare <em>Cooler Heads Prevail</em> sui logsheet dei giocatori."]
       },
       NO_AWARD: {
-        part: "Parte 4: The Liar",
-        tags: ["combat"],
+        part: "Parte 4: The Liar", tags: ["combat"], short: "Vollis uccisa",
         title: "Vollis uccisa in combattimento",
-        meaning: "L'avventura si conclude comunque con successo, ma i PG non ottengono lo Story Award <em>Cooler Heads Prevail</em>.",
-        details: ["Possono comunque recuperare il tesoro dal corpo di Vollis."]
+        meaning: "Avventura conclusa, nessuno Story Award.",
+        details: ["Il tesoro resta comunque recuperabile."]
       },
       END4: {
-        part: "Conclusione",
-        tags: ["secret"],
+        part: "Conclusione", tags: ["secret"], short: "Tesoro & Segreto Finale",
         title: "Conclusione DDAL09-01 & Tesoro Finale",
-        meaning: "La carovana riparte verso Baldur's Gate in stato di allerta, sapendo che il Culto di Zariel si è già infiltrato tra i profughi.",
+        meaning: "La carovana prosegue in allerta verso Baldur's Gate.",
         details: [
-          "<strong>Oggetto Magico:</strong> <em>Amulet of Proof Against Detection and Location</em> (Oggetto meraviglioso, non comune — nasconde dalla magia di divinazione e dallo scrutamento).",
-          "<strong>Indizio extra:</strong> Una manciata di insolite <strong>monete di acciaio verde</strong> (aggancio per i moduli successivi).",
-          "<strong>Verità per il DM:</strong> Un diavolo ignoto possedeva Billiam (motivo dell'ira del Pegaso). Billiam ha inciso il sigillo sul proprio petto liberando il diavolo, che ha posseduto Vollis e ha ucciso Billiam. Continua in <strong>DDAL09-02: Stopped at the Gate</strong>!"
+          "<strong>Oggetto Magico:</strong> <em>Amulet of Proof Against Detection and Location</em> (non comune).",
+          "<strong>Indizio:</strong> Monete di acciaio verde.",
+          "<strong>Segreto DM:</strong> Il diavolo che possedeva Billiam è passato in Vollis. Continua in <strong>DDAL09-02: Stopped at the Gate</strong>."
         ]
       }
     };
 
+    const PART_NODES = {
+      macro: ["CTA", "HUB", "P1", "P2", "P3", "CHECK", "P4", "END"],
+      p1: ["S1", "S1_V", "S2", "S3", "TRAP", "DISARM", "SECRET", "B3_ALERT", "B3_QUIET", "DEVIL_Q", "NEG", "FIGHT_D", "LOOT1"],
+      p2: ["M1", "M2", "PERS", "INK", "BERRY", "TREE", "WASP", "PAPER", "GLYPH", "ZAP", "SHOP", "SCROLL", "FEATH", "ISLAND", "BACK", "PEG_S", "PEG_C", "WRAP2"],
+      p3: ["I1", "TIMER", "SPLIT", "INN_ACT", "BARN_ACT", "HORSE", "FIND_S", "FIRE_D", "FIRE_W", "NO_FIRE", "LIVE", "DIE"],
+      p4: ["L1", "SCENE", "S_GOR", "S_HAS", "S_IPP", "S_PW", "S_VAS", "S_VOL", "VOL_SURP", "VOL_NORM", "ALT", "AWARD", "END4"]
+    };
+
     // =========================================================================
-    // RENDERING STAT BLOCKS & MODAL
+    // RENDERING STAT BLOCKS, QUICK CHIPS & MODAL
     // =========================================================================
     function renderStatBlock(key) {
       const m = STAT_BLOCKS[key];
@@ -1743,11 +1709,9 @@ flowchart TD
     function openNodeModal(nodeId) {
       const d = NODE_DATA[nodeId];
       if (!d) return;
-
       const badgesEl = document.getElementById("modalBadges");
       badgesEl.innerHTML = `<span class="badge part">${d.part}</span>` +
         (d.tags || []).map(t => `<span class="badge ${t}">${TAG_LABELS[t] || t}</span>`).join("");
-
       document.getElementById("modalTitle").textContent = d.title;
 
       let html = "";
@@ -1758,13 +1722,16 @@ flowchart TD
         html += `<div class="m-section"><h4>Senso del passaggio (Guida DM)</h4><p>${d.meaning}</p></div>`;
       }
       if (d.details && d.details.length) {
-        html += `<div class="m-section"><h4>Prove, CD, Indizi & Conseguenze</h4><ul>${d.details.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+        html += `<div class="m-section"><h4>Prove, CD, Indizi &amp; Conseguenze</h4><ul>${d.details.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
       }
       if (d.monsters && d.monsters.length) {
         html += d.monsters.map(renderStatBlock).join("");
       }
 
-      document.getElementById("modalBody").innerHTML = html;
+      const bodyEl = document.getElementById("modalBody");
+      bodyEl.innerHTML = html;
+      bodyEl.scrollTop = 0;
+      document.body.classList.add("modal-open");
       document.getElementById("dmModal").classList.add("open");
     }
 
@@ -1772,12 +1739,16 @@ flowchart TD
       document.getElementById("modalBadges").innerHTML = `<span class="badge part">DDAL09-01</span><span class="badge combat">Bestiario Completo</span>`;
       document.getElementById("modalTitle").textContent = "Tutte le Creature di DDAL09-01";
       const order = ["bandit", "cultist", "spined_devil", "pegasus", "lemure", "cult_fanatic", "devilspawn"];
-      document.getElementById("modalBody").innerHTML = order.map(renderStatBlock).join("");
+      const bodyEl = document.getElementById("modalBody");
+      bodyEl.innerHTML = order.map(renderStatBlock).join("");
+      bodyEl.scrollTop = 0;
+      document.body.classList.add("modal-open");
       document.getElementById("dmModal").classList.add("open");
     }
 
     function closeModal() {
       document.getElementById("dmModal").classList.remove("open");
+      document.body.classList.remove("modal-open");
     }
 
     document.addEventListener("keydown", (e) => {
@@ -1791,35 +1762,135 @@ flowchart TD
         if (id === "all" || sec.id === id) sec.classList.remove("hidden");
         else sec.classList.add("hidden");
       });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Zoom controls per diagram
+    const zoomLevels = {};
+    function applyZoom(partId) {
+      const inner = document.getElementById("inner-" + partId);
+      if (!inner) return;
+      const svg = inner.querySelector("svg");
+      if (!svg) return;
+      const z = zoomLevels[partId] || 1;
+      const baseW = Number(svg.dataset.baseWidth || svg.getBoundingClientRect().width || 800);
+      if (!svg.dataset.baseWidth) svg.dataset.baseWidth = baseW;
+      svg.style.width = Math.round(baseW * z) + "px";
+      svg.style.maxWidth = "none";
+    }
+    function zoomDiagram(partId, delta) {
+      const cur = zoomLevels[partId] || 1;
+      zoomLevels[partId] = Math.min(2.5, Math.max(0.6, +(cur + delta).toFixed(2)));
+      applyZoom(partId);
+    }
+    function resetZoom(partId) {
+      zoomLevels[partId] = window.innerWidth <= 680 ? 1.35 : 1;
+      applyZoom(partId);
+    }
+
+    // Render finger-friendly Quick-Tap Chips under every diagram
+    function buildQuickChips() {
+      document.querySelectorAll(".quick-nodes").forEach(container => {
+        const part = container.getAttribute("data-quick");
+        const ids = PART_NODES[part] || [];
+        const chipsHtml = ids.map(id => {
+          const d = NODE_DATA[id];
+          if (!d) return "";
+          const primaryTag = (d.tags && d.tags[0]) || "explore";
+          return `<button type="button" class="node-chip" onclick="openNodeModal('${id}')"><span class="dot ${primaryTag}"></span>${d.short || d.title}</button>`;
+        }).join("");
+        container.innerHTML = `<div class="quick-nodes-label">Accesso rapido schede DM (1 tap)</div><div class="chip-grid">${chipsHtml}</div>`;
+      });
+    }
+
+    // Extract nodeId reliably across Mermaid versions & mobile browsers
+    function extractNodeId(nodeEl) {
+      if (!nodeEl) return null;
+      const dataId = nodeEl.getAttribute("data-id");
+      if (dataId && NODE_DATA[dataId]) return dataId;
+      const rawId = nodeEl.id || "";
+      const m = rawId.match(/^flowchart-(.+?)-\d+$/);
+      if (m && NODE_DATA[m[1]]) return m[1];
+      if (NODE_DATA[rawId]) return rawId;
+      // Fallback: check any key wrapped with delimiters in id
+      for (const k of Object.keys(NODE_DATA)) {
+        if (rawId.includes("-" + k + "-")) return k;
+      }
+      return null;
     }
 
     // =========================================================================
-    // MERMAID INIT + BIND CLICK HANDLERS ON ALL NODES
+    // MERMAID INIT + BULLETPROOF TOUCH/CLICK DELEGATION
     // =========================================================================
     mermaid.initialize({
       startOnLoad: false,
       theme: "dark",
       securityLevel: "loose",
-      flowchart: { useMaxWidth: true, htmlLabels: false, curve: "basis" }
+      flowchart: { useMaxWidth: false, htmlLabels: false, curve: "basis" }
     });
 
-    async function initDiagrams() {
+    async function initApp() {
+      buildQuickChips();
       await mermaid.run({ querySelector: ".mermaid" });
-      document.querySelectorAll(".mermaid svg .node").forEach(nodeEl => {
-        const m = (nodeEl.id || "").match(/^flowchart-(.+?)-\d+$/);
-        if (!m) return;
-        const nodeId = m[1];
-        if (NODE_DATA[nodeId]) {
-          nodeEl.setAttribute("title", "Clicca per aprire la scheda DM: " + NODE_DATA[nodeId].title);
-          nodeEl.addEventListener("click", (ev) => {
+
+      // Set readable initial zoom (on phones, start comfortably scaled & scrollable)
+      document.querySelectorAll("section.panel").forEach(sec => {
+        const svg = sec.querySelector(".mermaid svg");
+        if (svg) {
+          const vb = svg.viewBox && svg.viewBox.baseVal;
+          const naturalW = (vb && vb.width) ? vb.width : svg.getBoundingClientRect().width;
+          const mobileTarget = Math.max(540, Math.min(naturalW, 780));
+          const desktopTarget = Math.min(naturalW, 1180);
+          const initialW = window.innerWidth <= 680 ? mobileTarget : desktopTarget;
+          svg.dataset.baseWidth = initialW;
+          svg.style.width = Math.round(initialW) + "px";
+          svg.style.maxWidth = "none";
+          zoomLevels[sec.id] = 1;
+        }
+      });
+
+      // Bulletproof tap & click delegation on every diagram container
+      document.querySelectorAll(".diagram-wrap").forEach(wrap => {
+        let startX = 0, startY = 0, startTime = 0, lastTouchOpen = 0;
+
+        wrap.addEventListener("touchstart", (ev) => {
+          if (ev.touches.length === 1) {
+            startX = ev.touches[0].clientX;
+            startY = ev.touches[0].clientY;
+            startTime = Date.now();
+          }
+        }, { passive: true });
+
+        wrap.addEventListener("touchend", (ev) => {
+          if (ev.changedTouches.length !== 1) return;
+          const dx = Math.abs(ev.changedTouches[0].clientX - startX);
+          const dy = Math.abs(ev.changedTouches[0].clientY - startY);
+          const dt = Date.now() - startTime;
+          if (dx < 14 && dy < 14 && dt < 500) {
+            const target = document.elementFromPoint(ev.changedTouches[0].clientX, ev.changedTouches[0].clientY) || ev.target;
+            const nodeEl = target && target.closest ? target.closest(".node") : null;
+            const nodeId = extractNodeId(nodeEl);
+            if (nodeId) {
+              ev.preventDefault();
+              lastTouchOpen = Date.now();
+              openNodeModal(nodeId);
+            }
+          }
+        }, { passive: false });
+
+        wrap.addEventListener("click", (ev) => {
+          if (Date.now() - lastTouchOpen < 450) return;
+          const nodeEl = ev.target && ev.target.closest ? ev.target.closest(".node") : null;
+          const nodeId = extractNodeId(nodeEl);
+          if (nodeId) {
             ev.stopPropagation();
             openNodeModal(nodeId);
-          });
-        }
+          }
+        });
       });
     }
 
-    window.addEventListener("DOMContentLoaded", initDiagrams);
+    window.addEventListener("DOMContentLoaded", initApp);
   </script>
 </body>
 </html>
