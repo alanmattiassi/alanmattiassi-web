@@ -13,6 +13,19 @@ export interface PressItem {
 
 export const pressItems: PressItem[] = [
   {
+    id: "PRESS-16",
+    data: "2026-11-30",
+    anno: 2026,
+    titolo: "Game Psychology: playing to understand who we are | Alan Mattiassi | TEDxUdine - TED Talks",
+    testata: "TED Talks",
+    url: "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRnRqbzJ6R3JwbjR1NkY5Mi1neVR1QmNKZmpvQ0RCU092TzhQMUVoa05qSi1xLTB1RXVlWjB6WVdWY3I3dDB5c0RZTV9wRldsZmNha0ZvdkZoN0R6NGdDV1BSX0JIUkhmanpBdTM3Wm4wTXpRS2JKMER5dVhkUnZKdzhUQlB4Y2pNajlpdm5R?oc=5",
+    estratto: "Game Psychology: playing to understand who we are | Alan Mattiassi | TEDxUdine TED Talks",
+    tipologia: "articolo",
+    tag: "Psicologia del Gioco",
+    highlight: true,
+  },
+
+  {
     id: "PRESS-01",
     data: "2026-09-15",
     anno: 2026,
