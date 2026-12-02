@@ -153,7 +153,7 @@ export default function MasterclassPage() {
             className="inline-flex items-center space-x-2 px-5 py-4 rounded-xl font-medium text-sm text-[var(--text-main)] bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-all"
           >
             <Compass className="w-4 h-4 mr-1 text-amber-600 dark:text-amber-400 shrink-0" />
-            <span>Esplora il Programma Provvisorio ↓</span>
+            <span>Esplora il Programma ↓</span>
           </a>
         </div>
 
@@ -319,7 +319,7 @@ export default function MasterclassPage() {
       <section id="programma" className="max-w-5xl mx-auto px-4 sm:px-8 space-y-12">
         <div className="text-center space-y-2 max-w-3xl mx-auto">
           <div className="text-xs font-bold text-sky-400 uppercase tracking-wider">
-            IL PROGRAMMA PROVVISORIO DEL WEEKEND
+            IL PROGRAMMA DEL WEEKEND
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-main)]">
             Due Giornate Intensive
@@ -342,48 +342,78 @@ export default function MasterclassPage() {
               </div>
 
               <h3 className="text-2xl font-bold text-[var(--text-main)]">
-                I Modelli Cognitivi &amp; L&apos;Architettura del Gioco
+                Capire la Mente che Gioca
               </h3>
 
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                Una giornata per smontare i miti sul gioco e comprendere a fondo cosa accade nel cervello e nella mente di chi gioca:
-              </p>
-
-              <ul className="space-y-3 text-xs sm:text-sm text-[var(--text-muted)]">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-[var(--text-muted)]">
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Oltre la gamification superficiale</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Evoluzione del gioco &amp; <em>Safe Failure</em></span>
+                </li>
                 <li className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[var(--text-main)]">Il Core Psicologico del Gioco:</strong> Regole come schemi d&apos;azione,
-                    la visione evoluzionistica e gli <em>obiettivi lusori</em>.
+                    <strong className="text-[var(--text-main)]">Obiettivi lusori</strong> &amp;{" "}
+                    <strong className="text-[var(--text-main)]">Atteggiamento lusorio</strong>
                   </span>
                 </li>
                 <li className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[var(--text-main)]">Neurobiologia del Gioco:</strong> Sistemi di ricompensa,
-                    dopamina, curiosità, esplorazione e correlati neurali dell&apos;ingaggio.
+                    Il modello del <strong className="text-[var(--text-main)]"><em>Gameful State</em></strong> (4 dimensioni)
                   </span>
                 </li>
                 <li className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-[var(--text-main)]">Funzioni Esecutive in Azione:</strong> Memoria di lavoro,
-                    controllo inibitorio e flessibilità cognitiva analizzati su giochi fisici e digitali.
-                  </span>
+                  <span>Confine Sé / Ruolo &amp; setting protetto</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Neurobiologia del gioco, dopamina &amp; curiosità</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Cooperazione vs. competizione nel cervello</span>
                 </li>
                 <li className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[var(--text-main)]">Decision-Making &amp; Bias:</strong> Pensieri lenti e veloci,
-                    euristiche, bias cognitivi e percezione del rischio.
+                    <strong className="text-[var(--text-main)]">Agency vs. Controllo</strong> &amp; motivazione profonda
                   </span>
                 </li>
                 <li className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Profili motivazionali validati (oltre gli stereotipi)</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Funzioni esecutive &amp; carico cognitivo</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Decision-making, bias &amp; pensiero strategico</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Ergonomia cognitiva: analogico, digitale e aula</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Decodifica ecologica di casi reali</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-[var(--text-main)]">Retorica Procedurale &amp; Debriefing:</strong> Come le regole
-                    persuadono e come costruire una sequenza di debriefing metacognitivo.
+                    <strong className="text-[var(--text-main)]">Retorica procedurale</strong> &amp; messaggi parassiti
                   </span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Psicologia del debriefing &amp; trasferimento</span>
                 </li>
               </ul>
             </div>
@@ -405,34 +435,66 @@ export default function MasterclassPage() {
               </div>
 
               <h3 className="text-2xl font-bold text-[var(--text-main)]">
-                Laboratorio di Co-Design &amp; Supervisione Continua
+                Progettare con il Metodo in 6 Fasi
               </h3>
 
               <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                Il cuore applicativo della Masterclass: quasi un&apos;intera seconda giornata dedicata a lavorare direttamente sui progetti dei partecipanti con la supervisione 1-a-1 di Alan Mattiassi.
+                <em>Design Before Game</em>: un&apos;intera giornata applicativa sui progetti reali dei partecipanti con la supervisione 1-a-1 di Alan Mattiassi.
               </p>
 
-              <div className="space-y-3.5 text-xs sm:text-sm text-[var(--text-muted)]">
-                <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-color)] space-y-1">
-                  <div className="font-bold text-[var(--text-main)] text-sm">
-                    🌅 Mattina (09:00 - 13:00): Scomposizione &amp; Co-Design
-                  </div>
-                  <p>
-                    Lavoro a tavoli tematici. Porti il tuo workshop aziendale, prototipo di gioco,
-                    attività di team building o unità GBL: analizziamo i loop di gioco,
-                    rimuoviamo i messaggi parassiti, tariamo il carico cognitivo e progettiamo il debriefing.
-                  </p>
-                </div>
+              <ul className="space-y-3 text-xs sm:text-sm text-[var(--text-muted)]">
+                <li className="flex items-start space-x-2.5">
+                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    1
+                  </span>
+                  <span>
+                    <strong className="text-[var(--text-main)]">Analisi del contesto:</strong> vincoli forti, barriere e limiti strutturali
+                  </span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    2
+                  </span>
+                  <span>
+                    <strong className="text-[var(--text-main)]">Obiettivo &amp; Baseline:</strong> indicatori osservabili di cambiamento
+                  </span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    3
+                  </span>
+                  <span>
+                    <strong className="text-[var(--text-main)]">Processo di cambiamento:</strong> evoluzione dei modelli mentali (<em>&ldquo;Quello che so non basta&rdquo;</em>)
+                  </span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    4
+                  </span>
+                  <span>
+                    <strong className="text-[var(--text-main)]">Feedback &amp; Core Game Loop:</strong> incentivi, coerenza e <em>nested loops</em>
+                  </span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    5
+                  </span>
+                  <span>
+                    <strong className="text-[var(--text-main)]">Il gioco intero:</strong> gli 8 pattern di feedback, <strong className="text-[var(--text-main)]">obiettivo lusorio</strong> e prospettiva alterata
+                  </span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    6
+                  </span>
+                  <span>
+                    <strong className="text-[var(--text-main)]">Debriefing &amp; Valutazione:</strong> modalità di conduzione ed evidenze di apprendimento
+                  </span>
+                </li>
+              </ul>
 
-                <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-color)] space-y-1">
-                  <div className="font-bold text-[var(--text-main)] text-sm">
-                    ☀️ Pomeriggio (14:00 - 16:30 / 17:00): Playtesting &amp; Debriefing
-                  </div>
-                  <p>
-                    Playtesting rapido tra tavoli incrociati. Simulazione della facilitazione,
-                    conduzione del debriefing e supervisione finale personalizzata.
-                  </p>
-                </div>
+              <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-emerald-500/25 text-xs sm:text-sm text-[var(--text-muted)]">
+                <strong className="text-[var(--text-main)]">Co-Design, Playtesting incrociato &amp; Supervisione 1-a-1</strong> sui progetti reali portati dai partecipanti.
               </div>
             </div>
 
