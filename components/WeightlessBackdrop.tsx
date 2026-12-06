@@ -301,14 +301,15 @@ export default function WeightlessBackdrop() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const isPortableTouch = window.matchMedia(
-      "(hover: none) and (pointer: coarse)"
-    ).matches;
+    const isPortableTouch =
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches ||
+      window.matchMedia("(max-width: 767px)").matches ||
+      (navigator.maxTouchPoints > 0 && window.innerWidth <= 1024);
 
     const farCtx = farCanvas.getContext("2d");
     const midCtx = midCanvas.getContext("2d");
     const nearCtx = nearCanvas.getContext("2d");
-    if (!farCtx || !nearCtx || (!isPortableTouch && !midCtx)) return;
+    if (!farCtx || (!isPortableTouch && (!midCtx || !nearCtx))) return;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -519,21 +520,20 @@ export default function WeightlessBackdrop() {
       }
 
       if (isPortableTouch) {
-        // Near live canvas at DPR 1
-        nearCanvas.width = Math.floor(width);
-        nearCanvas.height = Math.floor(height);
-        nearCanvas.style.width = `${width}px`;
-        nearCanvas.style.height = `${height}px`;
-        nearCtx.setTransform(1, 0, 0, 1, 0, 0);
+        // Hide near canvas on mobile (only keep the smooth pre-rendered blurred far plane)
+        nearCanvas.style.display = "none";
+        midCanvas.style.display = "none";
+        farCanvas.style.display = "block";
 
         // Pre-render static defocused far plane once
         drawStaticMobileFarPlane();
       } else {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const desktopCanvases = [farCanvas, midCanvas, nearCanvas];
-        const desktopCtxs = [farCtx, midCtx!, nearCtx];
+        const desktopCtxs = [farCtx, midCtx!, nearCtx!];
         farCanvas.style.transform = "";
         desktopCanvases.forEach((canvas, idx) => {
+          canvas.style.display = "block";
           canvas.width = Math.floor(width * dpr);
           canvas.height = Math.floor(height * dpr);
           canvas.style.width = `${width}px`;
@@ -553,12 +553,24 @@ export default function WeightlessBackdrop() {
     let currentMouseY = 0;
     let rafId: number | null = null;
     let lastTime = performance.now();
-    let lastDrawTime = 0;
     const startTime = lastTime;
-    const minFrameInterval = isPortableTouch ? 1000 / 30 : 0;
+
+    const updateMobileFarTransform = () => {
+      // Zero-lag 1:1 GPU translate3d locked directly to scrollY (no rubber-band lerp lag)
+      const farShift =
+        (((window.scrollY * planes[0].cfg.scrollFactor) % worldH) + worldH) %
+        worldH;
+      farCanvas.style.transform = `translate3d(0, ${(-farShift).toFixed(1)}px, 0)`;
+    };
 
     const onScroll = () => {
       targetScrollY = window.scrollY;
+      if (isPortableTouch && !prefersReduced && rafId === null) {
+        rafId = window.requestAnimationFrame(() => {
+          updateMobileFarTransform();
+          rafId = null;
+        });
+      }
     };
 
     const onMouseMove = (e: MouseEvent) => {
@@ -697,49 +709,33 @@ export default function WeightlessBackdrop() {
     };
 
     const render = (now: number) => {
-      if (minFrameInterval > 0 && now - lastDrawTime < minFrameInterval) {
-        if (!prefersReduced) {
-          rafId = window.requestAnimationFrame(render);
-        }
+      if (isPortableTouch) {
+        updateMobileFarTransform();
+        rafId = null;
         return;
       }
 
       const dt = Math.min(now - lastTime, 64);
       lastTime = now;
-      lastDrawTime = now;
 
-      currentScrollY +=
-        (targetScrollY - currentScrollY) * (isPortableTouch ? 0.2 : 0.12);
-      if (!isPortableTouch) {
-        currentMouseX += (targetMouseX - currentMouseX) * 0.07;
-        currentMouseY += (targetMouseY - currentMouseY) * 0.07;
-      }
+      currentScrollY += (targetScrollY - currentScrollY) * 0.12;
+      currentMouseX += (targetMouseX - currentMouseX) * 0.07;
+      currentMouseY += (targetMouseY - currentMouseY) * 0.07;
 
       const palettes = getActivePalettes();
       const elapsed = prefersReduced ? 0 : now - startTime;
+      const desktopCtxs = [farCtx, midCtx!, nearCtx!];
 
-      if (isPortableTouch) {
-        // 1) Pure GPU translate3d parallax on the pre-rendered blurred far plane (zero redraw!)
-        const farShift =
-          (((currentScrollY * planes[0].cfg.scrollFactor) % worldH) + worldH) %
-          worldH;
-        farCanvas.style.transform = `translate3d(0, ${(-farShift).toFixed(1)}px, 0)`;
-
-        // 2) Crisp near live neural plane at 30fps
-        drawLivePlane(nearCtx, planes[2].cfg, palettes[2], planes[2].data, elapsed, dt);
-      } else {
-        const desktopCtxs = [farCtx, midCtx!, nearCtx];
-        planes.forEach((plane, idx) => {
-          drawLivePlane(
-            desktopCtxs[idx],
-            plane.cfg,
-            palettes[idx],
-            plane.data,
-            elapsed,
-            dt
-          );
-        });
-      }
+      planes.forEach((plane, idx) => {
+        drawLivePlane(
+          desktopCtxs[idx],
+          plane.cfg,
+          palettes[idx],
+          plane.data,
+          elapsed,
+          dt
+        );
+      });
 
       if (!prefersReduced) {
         rafId = window.requestAnimationFrame(render);
@@ -749,8 +745,8 @@ export default function WeightlessBackdrop() {
     const observer = new MutationObserver(() => {
       if (isPortableTouch) {
         drawStaticMobileFarPlane();
-      }
-      if (prefersReduced) {
+        updateMobileFarTransform();
+      } else if (prefersReduced) {
         render(performance.now());
       }
     });
@@ -759,7 +755,11 @@ export default function WeightlessBackdrop() {
       attributeFilter: ["data-theme"],
     });
 
-    rafId = window.requestAnimationFrame(render);
+    if (isPortableTouch) {
+      updateMobileFarTransform();
+    } else {
+      rafId = window.requestAnimationFrame(render);
+    }
 
     return () => {
       observer.disconnect();

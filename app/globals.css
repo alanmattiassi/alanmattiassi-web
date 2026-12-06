@@ -1044,20 +1044,20 @@ html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] .
 }
 
 /* ==========================================================================
-   H) PORTABLE TOUCH PERFORMANCE MODE (Smartphones & Tablets ONLY)
+   H) PORTABLE MOBILE/TABLET PERFORMANCE MODE (Unified across ALL mobile browsers)
+   Applies consistently on in-app browsers, Edge Mobile, Chrome & Safari Mobile.
    Leaves laptops & desktop PCs 100% untouched.
-   Eliminates nested backdrop-filters, reduces blur radius (~4x faster GPU),
-   hides extra full-screen CSS-blurred canvases, and streamlines cast shadows.
    ========================================================================== */
-@media (hover: none) and (pointer: coarse) {
-  /* Mobile true 2-plane optical DOF: keep static pre-rendered blurred far canvas + crisp near canvas; hide mid */
-  .weightless-dof-mid {
+@media (hover: none) and (pointer: coarse), (max-width: 767px) {
+  /* Keep ONLY the smooth GPU-parallaxed blurred far neural plane; hide mid & foreground near */
+  .weightless-dof-mid,
+  .weightless-dof-near {
     display: none !important;
   }
 
   .weightless-dof-far {
     filter: blur(3.2px);
-    opacity: 0.72;
+    opacity: 0.78;
   }
 
   /* Streamlined 2-layer floating shadows (keeps strong elevation with far lower raster cost) */
