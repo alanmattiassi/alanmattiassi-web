@@ -238,19 +238,30 @@ export default function Navbar() {
             <LanguageSwitcher variant="nav" />
           </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-hover)] transition-colors"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile Quick Theme + Menu Toggle Button */}
+          <div className="lg:hidden flex items-center space-x-2">
+            <div className="sm:hidden">
+              <ThemeSwitcher variant="nav" />
+            </div>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card-hover)] transition-colors"
+              aria-label="Toggle Navigation Menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[var(--border-color)] bg-[var(--bg-card)] px-4 pt-4 pb-6 space-y-3 animate-in fade-in slide-in-from-top-4 duration-200 shadow-2xl">
+          <div className="lg:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-[var(--border-color)] bg-[var(--bg-card)] px-4 pt-4 pb-8 space-y-4 animate-in fade-in slide-in-from-top-4 duration-200 shadow-2xl">
+            {/* Theme & Language Switchers right at the top for instant access */}
+            <div className="pb-3 border-b border-[var(--border-color)] space-y-3">
+              <ThemeSwitcher variant="mobile" />
+              <LanguageSwitcher variant="mobile" />
+            </div>
+
             <div className="grid grid-cols-1 gap-1 text-base font-medium">
               <NextLink
                 href={isEn ? "/en" : "/"}
@@ -341,11 +352,6 @@ export default function Navbar() {
               >
                 {isEn ? "Choose your training path" : "Scegli la tua formazione"}
               </NextLink>
-            </div>
-
-            <div className="pt-3 border-t border-[var(--border-color)] space-y-3">
-              <LanguageSwitcher variant="mobile" />
-              <ThemeSwitcher variant="mobile" />
             </div>
 
             <div className="pt-3 border-t border-[var(--border-color)] flex items-center justify-center space-x-5 text-xs text-[var(--text-muted)]">
