@@ -44,6 +44,8 @@ interface PlaneGeometryConfig {
   minRadius: number;
   maxRadius: number;
   pulseCount: number;
+  /** Softness multiplier used on single-canvas mobile mode to emulate DOF without CSS blur */
+  softness: number;
 }
 
 interface PlanePalette {
@@ -266,9 +268,12 @@ function buildNeuralPlane(cfg: PlaneGeometryConfig) {
 
 /**
  * Multi-Theme Organic Neural Network Backdrop
- * Renders across all 5 themes with 3 optical depth-of-field focal planes,
- * organic clustered neurons, curved dendritic synapses, subliminal independent
- * drift, gentle synaptic impulses, and scroll + pointer parallax.
+ *
+ * - Desktop / Laptop (hover + fine pointer): full 3-canvas optical depth-of-field
+ *   pipeline at 60fps with CSS blur planes, DPR up to 2, scroll + mouse parallax.
+ * - Portable touch devices (hover: none & pointer: coarse): lightweight single-canvas
+ *   pipeline at 30fps, DPR 1, ~58 neurons across 3 simulated focal planes (zero
+ *   full-screen CSS blur passes, zero mousemove listeners) for silky touch scroll.
  */
 export default function WeightlessBackdrop() {
   const farCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -278,66 +283,128 @@ export default function WeightlessBackdrop() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const canvases = [
-      farCanvasRef.current,
-      midCanvasRef.current,
-      nearCanvasRef.current,
-    ];
-    if (canvases.some((c) => !c)) return;
-    const ctxs = canvases.map((c) => c!.getContext("2d"));
-    if (ctxs.some((ctx) => !ctx)) return;
+    const farCanvas = farCanvasRef.current;
+    const midCanvas = midCanvasRef.current;
+    const nearCanvas = nearCanvasRef.current;
+    if (!farCanvas || !midCanvas || !nearCanvas) return;
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const planeConfigs: PlaneGeometryConfig[] = [
-      // Plane 1: Far defocused neural horizon
-      {
-        seed: 104729,
-        nodeCount: 34,
-        clusterCount: 6,
-        maxDistRatio: 0.24,
-        maxNeighbors: 3,
-        scrollFactor: 0.1,
-        mouseXFactor: -16,
-        mouseYFactor: -12,
-        lineWidth: 1.6,
-        minRadius: 3.4,
-        maxRadius: 6.2,
-        pulseCount: 4,
-      },
-      // Plane 2: Mid soft-focus cortical network
-      {
-        seed: 224737,
-        nodeCount: 46,
-        clusterCount: 8,
-        maxDistRatio: 0.19,
-        maxNeighbors: 3,
-        scrollFactor: 0.27,
-        mouseXFactor: -34,
-        mouseYFactor: -26,
-        lineWidth: 1.15,
-        minRadius: 2.2,
-        maxRadius: 4.4,
-        pulseCount: 6,
-      },
-      // Plane 3: Near razor-sharp focal filaments
-      {
-        seed: 350377,
-        nodeCount: 38,
-        clusterCount: 7,
-        maxDistRatio: 0.18,
-        maxNeighbors: 3,
-        scrollFactor: 0.48,
-        mouseXFactor: -56,
-        mouseYFactor: -42,
-        lineWidth: 0.95,
-        minRadius: 1.6,
-        maxRadius: 3.3,
-        pulseCount: 5,
-      },
-    ];
+    // Detect portable touch devices (smartphones & tablets) without affecting laptops/PCs
+    const isPortableTouch = window.matchMedia(
+      "(hover: none) and (pointer: coarse)"
+    ).matches;
+
+    const desktopCanvases = [farCanvas, midCanvas, nearCanvas];
+    const desktopCtxs = desktopCanvases.map((c) => c.getContext("2d"));
+    const mobileCtx = nearCanvas.getContext("2d");
+
+    if (isPortableTouch && !mobileCtx) return;
+    if (!isPortableTouch && desktopCtxs.some((ctx) => !ctx)) return;
+
+    const planeConfigs: PlaneGeometryConfig[] = isPortableTouch
+      ? [
+          // Portable Plane 1 (simulated far DOF via soft opacity & wide halos)
+          {
+            seed: 104729,
+            nodeCount: 16,
+            clusterCount: 4,
+            maxDistRatio: 0.3,
+            maxNeighbors: 3,
+            scrollFactor: 0.1,
+            mouseXFactor: 0,
+            mouseYFactor: 0,
+            lineWidth: 1.5,
+            minRadius: 3.0,
+            maxRadius: 5.4,
+            pulseCount: 2,
+            softness: 0.55,
+          },
+          // Portable Plane 2 (simulated mid DOF)
+          {
+            seed: 224737,
+            nodeCount: 22,
+            clusterCount: 5,
+            maxDistRatio: 0.25,
+            maxNeighbors: 3,
+            scrollFactor: 0.27,
+            mouseXFactor: 0,
+            mouseYFactor: 0,
+            lineWidth: 1.1,
+            minRadius: 2.1,
+            maxRadius: 4.0,
+            pulseCount: 3,
+            softness: 0.8,
+          },
+          // Portable Plane 3 (crisp near focal plane)
+          {
+            seed: 350377,
+            nodeCount: 20,
+            clusterCount: 5,
+            maxDistRatio: 0.24,
+            maxNeighbors: 3,
+            scrollFactor: 0.48,
+            mouseXFactor: 0,
+            mouseYFactor: 0,
+            lineWidth: 0.9,
+            minRadius: 1.6,
+            maxRadius: 3.1,
+            pulseCount: 3,
+            softness: 1.0,
+          },
+        ]
+      : [
+          // Desktop Plane 1: Far defocused neural horizon (CSS blur 4.2px)
+          {
+            seed: 104729,
+            nodeCount: 34,
+            clusterCount: 6,
+            maxDistRatio: 0.24,
+            maxNeighbors: 3,
+            scrollFactor: 0.1,
+            mouseXFactor: -16,
+            mouseYFactor: -12,
+            lineWidth: 1.6,
+            minRadius: 3.4,
+            maxRadius: 6.2,
+            pulseCount: 4,
+            softness: 1.0,
+          },
+          // Desktop Plane 2: Mid soft-focus cortical network (CSS blur 1.1px)
+          {
+            seed: 224737,
+            nodeCount: 46,
+            clusterCount: 8,
+            maxDistRatio: 0.19,
+            maxNeighbors: 3,
+            scrollFactor: 0.27,
+            mouseXFactor: -34,
+            mouseYFactor: -26,
+            lineWidth: 1.15,
+            minRadius: 2.2,
+            maxRadius: 4.4,
+            pulseCount: 6,
+            softness: 1.0,
+          },
+          // Desktop Plane 3: Near razor-sharp focal filaments (CSS blur 0px)
+          {
+            seed: 350377,
+            nodeCount: 38,
+            clusterCount: 7,
+            maxDistRatio: 0.18,
+            maxNeighbors: 3,
+            scrollFactor: 0.48,
+            mouseXFactor: -56,
+            mouseYFactor: -42,
+            lineWidth: 0.95,
+            minRadius: 1.6,
+            maxRadius: 3.3,
+            pulseCount: 5,
+            softness: 1.0,
+          },
+        ];
 
     const planes = planeConfigs.map((cfg) => ({
       cfg,
@@ -346,20 +413,28 @@ export default function WeightlessBackdrop() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = isPortableTouch ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvases.forEach((canvas, idx) => {
-        if (!canvas) return;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        ctxs[idx]!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      });
+      dpr = isPortableTouch ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+
+      if (isPortableTouch) {
+        nearCanvas.width = Math.floor(width * dpr);
+        nearCanvas.height = Math.floor(height * dpr);
+        nearCanvas.style.width = `${width}px`;
+        nearCanvas.style.height = `${height}px`;
+        mobileCtx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      } else {
+        desktopCanvases.forEach((canvas, idx) => {
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = `${width}px`;
+          canvas.style.height = `${height}px`;
+          desktopCtxs[idx]!.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+      }
     };
 
     resize();
@@ -372,7 +447,9 @@ export default function WeightlessBackdrop() {
     let currentMouseY = 0;
     let rafId: number | null = null;
     let lastTime = performance.now();
+    let lastDrawTime = 0;
     const startTime = lastTime;
+    const minFrameInterval = isPortableTouch ? 1000 / 30 : 0; // 30fps cap on portable touch
 
     const onScroll = () => {
       targetScrollY = window.scrollY;
@@ -385,7 +462,9 @@ export default function WeightlessBackdrop() {
 
     window.addEventListener("resize", resize);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    if (!isPortableTouch) {
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+    }
 
     const getActivePalettes = (): [PlanePalette, PlanePalette, PlanePalette] => {
       const attr = document.documentElement.getAttribute(
@@ -403,9 +482,12 @@ export default function WeightlessBackdrop() {
       pal: PlanePalette,
       data: ReturnType<typeof buildNeuralPlane>,
       elapsed: number,
-      dt: number
+      dt: number,
+      shouldClear: boolean
     ) => {
-      ctx.clearRect(0, 0, width, height);
+      if (shouldClear) {
+        ctx.clearRect(0, 0, width, height);
+      }
 
       const worldH = Math.max(height * 1.45, 1150);
       const padX = width * 0.08;
@@ -415,6 +497,7 @@ export default function WeightlessBackdrop() {
         (((currentScrollY * cfg.scrollFactor) % worldH) + worldH) % worldH;
       const mouseOffsetX = currentMouseX * cfg.mouseXFactor;
       const mouseOffsetY = currentMouseY * cfg.mouseYFactor;
+      const soft = cfg.softness;
 
       const coords = data.neurons.map((n) => {
         const driftX = prefersReduced
@@ -447,7 +530,7 @@ export default function WeightlessBackdrop() {
         const ctrlX = midX - dy * syn.curveOffset;
         const ctrlY = midY + dx * syn.curveOffset;
 
-        const alpha = pal.lineAlpha * (0.45 + syn.strength * 0.55);
+        const alpha = pal.lineAlpha * soft * (0.45 + syn.strength * 0.55);
         ctx.strokeStyle = `rgba(${lr}, ${lg}, ${lb}, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
@@ -486,14 +569,14 @@ export default function WeightlessBackdrop() {
           const [pr, pg, pbCol] = pulse.warm ? pal.warmColor : pal.coolColor;
 
           ctx.fillStyle = `rgba(${pr}, ${pg}, ${pbCol}, ${(
-            Math.min(1, envelope * 0.26 * pal.nodeAlphaBoost)
+            Math.min(1, envelope * 0.24 * soft * pal.nodeAlphaBoost)
           ).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(px, py, cfg.maxRadius * 2.1, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = `rgba(${pr}, ${pg}, ${pbCol}, ${(
-            Math.min(1, envelope * 0.8 * pal.nodeAlphaBoost)
+            Math.min(1, envelope * 0.78 * soft * pal.nodeAlphaBoost)
           ).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(px, py, cfg.minRadius * 0.95, 0, Math.PI * 2);
@@ -509,14 +592,24 @@ export default function WeightlessBackdrop() {
         const breathe = prefersReduced
           ? 1
           : 0.85 + 0.15 * Math.sin(elapsed * 0.00055 + n.phaseX * 1.7);
-        const alpha = Math.min(1, n.baseAlpha * breathe * pal.nodeAlphaBoost);
+        const alpha = Math.min(
+          1,
+          n.baseAlpha * soft * breathe * pal.nodeAlphaBoost
+        );
 
-        if (n.isHub) {
+        // Soft outer halo for hubs (and far-plane neurons on portable single-canvas mode)
+        if (n.isHub || (isPortableTouch && soft < 0.7)) {
           ctx.fillStyle = `rgba(${nr}, ${ng}, ${nb}, ${(alpha * 0.22).toFixed(
             3
           )})`;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, n.radius * 3.0, 0, Math.PI * 2);
+          ctx.arc(
+            p.x,
+            p.y,
+            n.radius * (soft < 0.7 ? 2.6 : 3.0),
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
         }
 
@@ -528,25 +621,58 @@ export default function WeightlessBackdrop() {
     };
 
     const render = (now: number) => {
-      const dt = Math.min(now - lastTime, 48);
-      lastTime = now;
+      if (minFrameInterval > 0 && now - lastDrawTime < minFrameInterval) {
+        if (!prefersReduced) {
+          rafId = window.requestAnimationFrame(render);
+        }
+        return;
+      }
 
-      currentScrollY += (targetScrollY - currentScrollY) * 0.12;
-      currentMouseX += (targetMouseX - currentMouseX) * 0.07;
-      currentMouseY += (targetMouseY - currentMouseY) * 0.07;
+      const dt = Math.min(now - lastTime, 64);
+      lastTime = now;
+      lastDrawTime = now;
+
+      currentScrollY += (targetScrollY - currentScrollY) * (isPortableTouch ? 0.22 : 0.12);
+      if (!isPortableTouch) {
+        currentMouseX += (targetMouseX - currentMouseX) * 0.07;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.07;
+      }
 
       const palettes = getActivePalettes();
       const elapsed = prefersReduced ? 0 : now - startTime;
-      planes.forEach((plane, idx) => {
-        drawPlane(ctxs[idx]!, plane.cfg, palettes[idx], plane.data, elapsed, dt);
-      });
+
+      if (isPortableTouch) {
+        mobileCtx!.clearRect(0, 0, width, height);
+        planes.forEach((plane, idx) => {
+          drawPlane(
+            mobileCtx!,
+            plane.cfg,
+            palettes[idx],
+            plane.data,
+            elapsed,
+            dt,
+            false
+          );
+        });
+      } else {
+        planes.forEach((plane, idx) => {
+          drawPlane(
+            desktopCtxs[idx]!,
+            plane.cfg,
+            palettes[idx],
+            plane.data,
+            elapsed,
+            dt,
+            true
+          );
+        });
+      }
 
       if (!prefersReduced) {
         rafId = window.requestAnimationFrame(render);
       }
     };
 
-    // Re-draw static frame on theme change when reduced-motion is enabled
     const observer = new MutationObserver(() => {
       if (prefersReduced) {
         render(performance.now());
@@ -563,7 +689,9 @@ export default function WeightlessBackdrop() {
       observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("mousemove", onMouseMove);
+      if (!isPortableTouch) {
+        window.removeEventListener("mousemove", onMouseMove);
+      }
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
@@ -576,19 +704,19 @@ export default function WeightlessBackdrop() {
       {/* Theme-adapted atmospheric base gradient */}
       <div className="weightless-base absolute inset-0" />
 
-      {/* Depth-of-Field Plane 1: Far defocused neural field */}
+      {/* Depth-of-Field Plane 1: Far defocused neural field (hidden on portable touch) */}
       <canvas
         ref={farCanvasRef}
         className="weightless-plexus-canvas weightless-dof-far absolute inset-0 h-full w-full"
       />
 
-      {/* Depth-of-Field Plane 2: Mid soft-focus cortical network */}
+      {/* Depth-of-Field Plane 2: Mid soft-focus cortical network (hidden on portable touch) */}
       <canvas
         ref={midCanvasRef}
         className="weightless-plexus-canvas weightless-dof-mid absolute inset-0 h-full w-full"
       />
 
-      {/* Depth-of-Field Plane 3: Near razor-sharp focal filaments */}
+      {/* Depth-of-Field Plane 3: Near focal filaments (unified single canvas on portable touch) */}
       <canvas
         ref={nearCanvasRef}
         className="weightless-plexus-canvas weightless-dof-near absolute inset-0 h-full w-full"

@@ -1043,6 +1043,90 @@ html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] .
   color: #db2777 !important;
 }
 
+/* ==========================================================================
+   H) PORTABLE TOUCH PERFORMANCE MODE (Smartphones & Tablets ONLY)
+   Leaves laptops & desktop PCs 100% untouched.
+   Eliminates nested backdrop-filters, reduces blur radius (~4x faster GPU),
+   hides extra full-screen CSS-blurred canvases, and streamlines cast shadows.
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) {
+  /* Single-canvas mode: hide the 2 extra CSS-blurred canvas layers */
+  .weightless-dof-far,
+  .weightless-dof-mid {
+    display: none !important;
+  }
+
+  /* Streamlined 2-layer floating shadows (keeps strong elevation with far lower raster cost) */
+  :root,
+  html[data-theme="light-clean"] {
+    --bg-card: rgba(255, 255, 255, 0.72);
+    --card-shadow:
+      0 20px 38px -12px rgba(15, 23, 42, 0.24),
+      0 6px 14px -4px rgba(14, 165, 233, 0.12),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96);
+    --nav-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.14);
+  }
+
+  html[data-theme="light-vibrant"] {
+    --bg-card: rgba(255, 255, 255, 0.72);
+    --card-shadow:
+      0 20px 38px -12px rgba(46, 16, 101, 0.22),
+      0 6px 14px -4px rgba(124, 58, 237, 0.14),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96);
+    --nav-shadow: 0 10px 24px -8px rgba(46, 16, 101, 0.14);
+  }
+
+  html[data-theme="dark-neon"] {
+    --bg-card: rgba(15, 23, 42, 0.74);
+    --card-shadow:
+      0 22px 42px -12px rgba(0, 0, 0, 0.72),
+      0 6px 16px -4px rgba(56, 189, 248, 0.14),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    --nav-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.6);
+  }
+
+  html[data-theme="dark-elegant"] {
+    --bg-card: rgba(24, 25, 36, 0.76);
+    --card-shadow:
+      0 22px 42px -12px rgba(0, 0, 0, 0.76),
+      0 6px 16px -4px rgba(212, 175, 55, 0.12),
+      inset 0 1px 0 0 rgba(255, 245, 214, 0.14);
+    --nav-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.64);
+  }
+
+  /* Lighter 10px frosted glass on main cards, navbar & footer (~4x faster mobile GPU kernel) */
+  html[data-theme] [class*="bg-[var(--bg-card)]"]:not(section),
+  html[data-theme] .glass-panel,
+  html[data-theme] .glass-panel-glow,
+  html[data-theme] nav,
+  html[data-theme] footer {
+    backdrop-filter: blur(10px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(145%) !important;
+  }
+
+  /* Eliminate expensive nested backdrop-filters on small/inner elements */
+  html[data-theme] [class*="bg-[var(--bg-surface)]"]:not(section),
+  html[data-theme] [class*="bg-[var(--bg-card-subtle)]"]:not(section),
+  html[data-theme] [class*="bg-[var(--badge-bg)]"],
+  html[data-theme] blockquote,
+  html[data-theme] input,
+  html[data-theme] textarea,
+  html[data-theme] select,
+  html[data-theme] a[class*="bg-[var(--btn-secondary-bg)]"],
+  html[data-theme] button[class*="bg-[var(--btn-secondary-bg)]"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Prevent sticky touch-hover scale/lift jitter during mobile scroll */
+  html[data-theme] div[class*="rounded-2xl"][class*="bg-[var(--bg-card)]"]:hover,
+  html[data-theme] div[class*="rounded-xl"][class*="bg-[var(--bg-card)]"]:hover,
+  html[data-theme] article[class*="bg-[var(--bg-card)]"]:hover {
+    transform: none !important;
+    box-shadow: var(--card-shadow) !important;
+  }
+}
+
 
 
 /* ==========================================================================
