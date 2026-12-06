@@ -3,9 +3,9 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 export type ThemeMode =
+  | "light-clean"
   | "dark-neon"
   | "dark-elegant"
-  | "light-clean"
   | "light-vibrant";
 
 export interface ThemeOption {
@@ -22,13 +22,33 @@ export interface ThemeOption {
 export const THEME_OPTIONS: ThemeOption[] = [
   {
     id: "light-clean",
-    name: "chiara",
-    nameEn: "clear",
-    tagline: "Accademica & Essenziale: sfondo bianco e massima leggibilità",
-    taglineEn: "Academic & Essential: crisp white and optimal clarity",
+    name: "chiaro",
+    nameEn: "light",
+    tagline: "Vetro & Luce: superfici satinate, rete neurale e massima leggibilità",
+    taglineEn: "Glass & Light: frosted surfaces, neural backdrop & optimal clarity",
     category: "light",
-    badgeColor: "bg-slate-200 text-slate-800 border-slate-300",
-    dotColor: "#0284c7",
+    badgeColor: "bg-sky-100/80 text-sky-700 border-white/80",
+    dotColor: "#0ea5e9",
+  },
+  {
+    id: "light-vibrant",
+    name: "vivace",
+    nameEn: "vibrant",
+    tagline: "Gameful Learning: vetro chiaro con accenti dinamici",
+    taglineEn: "Gameful Learning: light glass with dynamic accents",
+    category: "light",
+    badgeColor: "bg-purple-100 text-purple-700 border-purple-300",
+    dotColor: "#8b5cf6",
+  },
+  {
+    id: "dark-elegant",
+    name: "scuro",
+    nameEn: "dark",
+    tagline: "Executive Minimal: grafite satinata e accenti oro",
+    taglineEn: "Executive Minimal: smoked graphite and gold accents",
+    category: "dark",
+    badgeColor: "bg-amber-500/10 text-amber-300 border-amber-500/30",
+    dotColor: "#d4af37",
   },
   {
     id: "dark-neon",
@@ -39,26 +59,6 @@ export const THEME_OPTIONS: ThemeOption[] = [
     category: "dark",
     badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
     dotColor: "#38bdf8",
-  },
-  {
-    id: "dark-elegant",
-    name: "scura",
-    nameEn: "dark",
-    tagline: "Executive Minimal: grafite matte e accenti oro",
-    taglineEn: "Executive Minimal: matte graphite and gold accents",
-    category: "dark",
-    badgeColor: "bg-amber-500/10 text-amber-300 border-amber-500/30",
-    dotColor: "#d4af37",
-  },
-  {
-    id: "light-vibrant",
-    name: "vivace",
-    nameEn: "vibrant",
-    tagline: "Gameful Learning: sfondo chiaro con accenti dinamici",
-    taglineEn: "Gameful Learning: light background with dynamic accents",
-    category: "light",
-    badgeColor: "bg-purple-100 text-purple-700 border-purple-300",
-    dotColor: "#8b5cf6",
   },
 ];
 
@@ -71,6 +71,18 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const STORAGE_KEY = "am_theme";
+const VALID_THEMES: ThemeMode[] = [
+  "light-clean",
+  "dark-neon",
+  "dark-elegant",
+  "light-vibrant",
+];
+
+function normalizeTheme(raw: string | null): ThemeMode | null {
+  if (!raw) return null;
+  if (raw === "glass-weightless") return "light-clean";
+  return VALID_THEMES.includes(raw as ThemeMode) ? (raw as ThemeMode) : null;
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light-clean");
@@ -78,13 +90,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
-      if (
-        saved &&
-        ["light-clean", "dark-neon", "dark-elegant", "light-vibrant"].includes(
-          saved
-        )
-      ) {
+      const params = new URLSearchParams(window.location.search);
+      const urlTheme = normalizeTheme(params.get("theme"));
+      if (urlTheme) {
+        setThemeState(urlTheme);
+        applyTheme(urlTheme);
+        localStorage.setItem(STORAGE_KEY, urlTheme);
+        setMounted(true);
+        return;
+      }
+
+      const saved = normalizeTheme(localStorage.getItem(STORAGE_KEY));
+      if (saved) {
         setThemeState(saved);
         applyTheme(saved);
       } else {

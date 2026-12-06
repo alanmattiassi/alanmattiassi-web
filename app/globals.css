@@ -3,179 +3,255 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   MULTI-THEME DESIGN SYSTEM (4 VARIANTI)
-   1. dark-neon (attuale)
-   2. dark-elegant (executive minimal, senza neon)
-   3. light-clean (accademica, chiara pura)
-   4. light-vibrant (gameful, chiara con accenti colorati)
+   MULTI-THEME DESIGN SYSTEM (4 VARIANTI WEIGHTLESS GLASSMORPHISM)
+   1. light-clean (chiaro — vetro aereo, superfici satinate, luce diffusa)
+   2. dark-neon (neon — cyber bioluminescente su vetro scuro)
+   3. dark-elegant (scuro — executive grafite satinata e accenti oro)
+   4. light-vibrant (vivace — gameful glass con accenti dinamici)
    ========================================================================== */
 
 :root,
 html[data-theme="light-clean"] {
   color-scheme: light;
-  --bg-canvas: #f8fafc;
-  --bg-surface: #f1f5f9;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
-  --bg-card-subtle: #f8fafc;
-  --nav-top-bg: #f1f5f9;
-  --nav-bg: rgba(255, 255, 255, 0.95);
-  --nav-border: rgba(226, 232, 240, 0.9);
+  --bg-canvas: transparent;
+  --bg-body-fallback: #eef5fc;
+  --bg-surface: rgba(255, 255, 255, 0.46);
+  --bg-card: rgba(255, 255, 255, 0.56);
+  --bg-card-hover: rgba(255, 255, 255, 0.78);
+  --bg-card-subtle: rgba(255, 255, 255, 0.34);
+  --card-glass-gradient: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.44) 100%);
+  --nav-top-bg: rgba(255, 255, 255, 0.36);
+  --nav-bg: rgba(255, 255, 255, 0.56);
+  --nav-border: rgba(255, 255, 255, 0.82);
+  --footer-glass-bg: rgba(255, 255, 255, 0.44);
+  --input-glass-bg: rgba(255, 255, 255, 0.64);
   --text-main: #0f172a;
-  --text-muted: #475569;
+  --text-muted: #334155;
   --text-subtle: #64748b;
   --text-nav-link: #1e293b;
-  --border-color: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border-color: rgba(255, 255, 255, 0.8);
+  --border-strong: rgba(14, 165, 233, 0.38);
   --accent-primary: #0284c7;
-  --accent-secondary: #059669;
-  --badge-bg: #f1f5f9;
-  --badge-text: #0f172a;
-  --badge-border: #cbd5e1;
-  --btn-secondary-bg: #ffffff;
+  --accent-secondary: #0d9488;
+  --badge-bg: rgba(255, 255, 255, 0.64);
+  --badge-text: #0369a1;
+  --badge-border: rgba(255, 255, 255, 0.88);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.58);
   --btn-secondary-text: #0f172a;
-  --btn-secondary-border: #cbd5e1;
-  --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  --btn-secondary-border: rgba(255, 255, 255, 0.86);
+  --card-shadow:
+    0 40px 80px -18px rgba(15, 23, 42, 0.26),
+    0 20px 40px -12px rgba(15, 23, 42, 0.16),
+    0 8px 18px -4px rgba(14, 165, 233, 0.14),
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 0 0 rgba(100, 116, 139, 0.22);
+  --card-shadow-hover:
+    0 54px 104px -20px rgba(15, 23, 42, 0.34),
+    0 26px 52px -14px rgba(15, 23, 42, 0.20),
+    0 10px 24px -6px rgba(14, 165, 233, 0.22),
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 0 0 rgba(100, 116, 139, 0.26);
+  --nav-shadow:
+    0 16px 40px -10px rgba(15, 23, 42, 0.16),
+    0 6px 16px -6px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94);
   --ambient-display: none;
-  --scrollbar-track: #f8fafc;
-  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-track: #eef5fc;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.55);
 
   /* Pillars (Ambiti): Scuola (Blu), Aziende (Verde), Game-Design (Viola) */
   --pillar-scuola: #0284c7;
-  --pillar-scuola-bg: rgba(2, 132, 199, 0.08);
-  --pillar-scuola-border: rgba(2, 132, 199, 0.25);
+  --pillar-scuola-bg: rgba(56, 189, 248, 0.14);
+  --pillar-scuola-border: rgba(56, 189, 248, 0.34);
   --pillar-aziende: #059669;
-  --pillar-aziende-bg: rgba(5, 150, 105, 0.08);
-  --pillar-aziende-border: rgba(5, 150, 105, 0.25);
-  --pillar-gamedesign: #9333ea;
-  --pillar-gamedesign-bg: rgba(147, 51, 234, 0.08);
-  --pillar-gamedesign-border: rgba(147, 51, 234, 0.25);
+  --pillar-aziende-bg: rgba(52, 211, 153, 0.14);
+  --pillar-aziende-border: rgba(52, 211, 153, 0.34);
+  --pillar-gamedesign: #7c3aed;
+  --pillar-gamedesign-bg: rgba(167, 139, 250, 0.14);
+  --pillar-gamedesign-border: rgba(167, 139, 250, 0.34);
 }
 
-/* 1. Dark Neon */
+/* 1. Dark Neon (Bioluminescent Obsidian Glass) */
 html[data-theme="dark-neon"] {
   color-scheme: dark;
-  --bg-canvas: #090d16;
-  --bg-surface: #0d1322;
-  --bg-card: #0f172a;
-  --bg-card-hover: #1e293b;
-  --bg-card-subtle: #0b1120;
-  --nav-top-bg: #070b14;
-  --nav-bg: rgba(9, 13, 22, 0.92);
-  --nav-border: rgba(51, 65, 85, 0.6);
+  --bg-canvas: transparent;
+  --bg-body-fallback: #060a14;
+  --bg-surface: rgba(15, 23, 42, 0.52);
+  --bg-card: rgba(15, 23, 42, 0.58);
+  --bg-card-hover: rgba(30, 41, 59, 0.74);
+  --bg-card-subtle: rgba(9, 13, 24, 0.46);
+  --card-glass-gradient: linear-gradient(145deg, rgba(30, 41, 59, 0.66) 0%, rgba(15, 23, 42, 0.48) 100%);
+  --nav-top-bg: rgba(7, 11, 20, 0.56);
+  --nav-bg: rgba(9, 13, 24, 0.64);
+  --nav-border: rgba(148, 163, 184, 0.22);
+  --footer-glass-bg: rgba(9, 13, 24, 0.58);
+  --input-glass-bg: rgba(15, 23, 42, 0.66);
   --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-subtle: #64748b;
-  --text-nav-link: #cbd5e1;
-  --border-color: rgba(51, 65, 85, 0.6);
-  --border-strong: rgba(56, 189, 248, 0.3);
+  --text-muted: #cbd5e1;
+  --text-subtle: #94a3b8;
+  --text-nav-link: #e2e8f0;
+  --border-color: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(56, 189, 248, 0.44);
   --accent-primary: #38bdf8;
   --accent-secondary: #34d399;
-  --badge-bg: rgba(15, 23, 42, 0.8);
-  --badge-text: #94a3b8;
-  --badge-border: rgba(51, 65, 85, 0.8);
-  --btn-secondary-bg: #1e293b;
-  --btn-secondary-text: #e2e8f0;
-  --btn-secondary-border: rgba(51, 65, 85, 0.8);
-  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  --ambient-display: block;
+  --badge-bg: rgba(15, 23, 42, 0.66);
+  --badge-text: #bae6fd;
+  --badge-border: rgba(56, 189, 248, 0.3);
+  --btn-secondary-bg: rgba(30, 41, 59, 0.64);
+  --btn-secondary-text: #f1f5f9;
+  --btn-secondary-border: rgba(148, 163, 184, 0.32);
+  --card-shadow:
+    0 42px 86px -16px rgba(0, 0, 0, 0.78),
+    0 20px 42px -10px rgba(0, 0, 0, 0.58),
+    0 8px 24px -6px rgba(56, 189, 248, 0.16),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35);
+  --card-shadow-hover:
+    0 56px 108px -18px rgba(0, 0, 0, 0.88),
+    0 28px 54px -12px rgba(0, 0, 0, 0.66),
+    0 12px 30px -6px rgba(56, 189, 248, 0.26),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.4);
+  --nav-shadow:
+    0 18px 42px -10px rgba(0, 0, 0, 0.65),
+    0 6px 16px -6px rgba(56, 189, 248, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  --ambient-display: none;
   --scrollbar-track: #090d16;
   --scrollbar-thumb: #1e293b;
 
   /* Pillars (Ambiti): Scuola (Blu), Aziende (Verde), Game-Design (Viola) */
   --pillar-scuola: #38bdf8;
-  --pillar-scuola-bg: rgba(56, 189, 248, 0.12);
-  --pillar-scuola-border: rgba(56, 189, 248, 0.3);
+  --pillar-scuola-bg: rgba(56, 189, 248, 0.14);
+  --pillar-scuola-border: rgba(56, 189, 248, 0.34);
   --pillar-aziende: #34d399;
-  --pillar-aziende-bg: rgba(52, 211, 153, 0.12);
-  --pillar-aziende-border: rgba(52, 211, 153, 0.3);
+  --pillar-aziende-bg: rgba(52, 211, 153, 0.14);
+  --pillar-aziende-border: rgba(52, 211, 153, 0.34);
   --pillar-gamedesign: #c084fc;
-  --pillar-gamedesign-bg: rgba(192, 132, 252, 0.12);
-  --pillar-gamedesign-border: rgba(192, 132, 252, 0.3);
+  --pillar-gamedesign-bg: rgba(192, 132, 252, 0.14);
+  --pillar-gamedesign-border: rgba(192, 132, 252, 0.34);
 }
 
-/* 2. Scura Elegante (Minimal, matte, accenti oro/champagne, zero neon) */
+/* 2. Scura Elegante (Executive Smoked Graphite & Champagne Gold Glass) */
 html[data-theme="dark-elegant"] {
   color-scheme: dark;
-  --bg-canvas: #0e0f14;
-  --bg-surface: #14151d;
-  --bg-card: #161722;
-  --bg-card-hover: #1f2130;
-  --bg-card-subtle: #11121a;
-  --nav-top-bg: #0b0c11;
-  --nav-bg: rgba(14, 15, 20, 0.94);
-  --nav-border: rgba(39, 40, 52, 0.8);
+  --bg-canvas: transparent;
+  --bg-body-fallback: #0a0b10;
+  --bg-surface: rgba(22, 23, 34, 0.54);
+  --bg-card: rgba(24, 25, 36, 0.6);
+  --bg-card-hover: rgba(34, 36, 52, 0.76);
+  --bg-card-subtle: rgba(16, 17, 25, 0.48);
+  --card-glass-gradient: linear-gradient(145deg, rgba(36, 37, 52, 0.66) 0%, rgba(18, 19, 28, 0.5) 100%);
+  --nav-top-bg: rgba(11, 12, 17, 0.58);
+  --nav-bg: rgba(14, 15, 22, 0.66);
+  --nav-border: rgba(212, 175, 55, 0.22);
+  --footer-glass-bg: rgba(14, 15, 22, 0.6);
+  --input-glass-bg: rgba(22, 23, 34, 0.68);
   --text-main: #f4f4f6;
-  --text-muted: #a0a0ab;
-  --text-subtle: #71717a;
-  --text-nav-link: #d4d4d8;
-  --border-color: #272834;
-  --border-strong: #3f3f50;
+  --text-muted: #b4b4c0;
+  --text-subtle: #888896;
+  --text-nav-link: #e4e4e7;
+  --border-color: rgba(212, 175, 55, 0.2);
+  --border-strong: rgba(212, 175, 55, 0.45);
   --accent-primary: #d4af37;
   --accent-secondary: #c5a059;
-  --badge-bg: #1a1b26;
-  --badge-text: #d4af37;
-  --badge-border: rgba(212, 175, 55, 0.25);
-  --btn-secondary-bg: #1a1b26;
+  --badge-bg: rgba(26, 27, 38, 0.68);
+  --badge-text: #e2c56b;
+  --badge-border: rgba(212, 175, 55, 0.32);
+  --btn-secondary-bg: rgba(28, 29, 42, 0.66);
   --btn-secondary-text: #f4f4f6;
-  --btn-secondary-border: #3f3f50;
-  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  --btn-secondary-border: rgba(212, 175, 55, 0.3);
+  --card-shadow:
+    0 42px 86px -16px rgba(0, 0, 0, 0.82),
+    0 20px 42px -10px rgba(0, 0, 0, 0.62),
+    0 8px 24px -6px rgba(212, 175, 55, 0.12),
+    inset 0 1.5px 0 0 rgba(255, 245, 214, 0.14),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.38);
+  --card-shadow-hover:
+    0 56px 108px -18px rgba(0, 0, 0, 0.9),
+    0 28px 54px -12px rgba(0, 0, 0, 0.7),
+    0 12px 30px -6px rgba(212, 175, 55, 0.22),
+    inset 0 1.5px 0 0 rgba(255, 245, 214, 0.22),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.42);
+  --nav-shadow:
+    0 18px 42px -10px rgba(0, 0, 0, 0.7),
+    0 6px 16px -6px rgba(212, 175, 55, 0.08),
+    inset 0 1px 0 0 rgba(255, 245, 214, 0.1);
   --ambient-display: none;
   --scrollbar-track: #0e0f14;
   --scrollbar-thumb: #272834;
 
   /* Pillars (Ambiti): Scuola (Blu), Aziende (Verde), Game-Design (Viola) */
   --pillar-scuola: #60a5fa;
-  --pillar-scuola-bg: rgba(96, 165, 250, 0.1);
-  --pillar-scuola-border: rgba(96, 165, 250, 0.25);
+  --pillar-scuola-bg: rgba(96, 165, 250, 0.12);
+  --pillar-scuola-border: rgba(96, 165, 250, 0.28);
   --pillar-aziende: #34d399;
-  --pillar-aziende-bg: rgba(52, 211, 153, 0.1);
-  --pillar-aziende-border: rgba(52, 211, 153, 0.25);
+  --pillar-aziende-bg: rgba(52, 211, 153, 0.12);
+  --pillar-aziende-border: rgba(52, 211, 153, 0.28);
   --pillar-gamedesign: #c084fc;
-  --pillar-gamedesign-bg: rgba(192, 132, 252, 0.1);
-  --pillar-gamedesign-border: rgba(192, 132, 252, 0.25);
+  --pillar-gamedesign-bg: rgba(192, 132, 252, 0.12);
+  --pillar-gamedesign-border: rgba(192, 132, 252, 0.28);
 }
 
-/* 4. Chiara Vivace (Gameful Learning, accenti colorati e caldi) */
+/* 4. Chiara Vivace (Gameful Iridescent Glass) */
 html[data-theme="light-vibrant"] {
   color-scheme: light;
-  --bg-canvas: #faf8f5;
-  --bg-surface: #f3efe6;
-  --bg-card: #ffffff;
-  --bg-card-hover: #fdfcfb;
-  --bg-card-subtle: #f7f4ed;
-  --nav-top-bg: #f3efe6;
-  --nav-bg: rgba(250, 248, 245, 0.95);
-  --nav-border: rgba(233, 227, 216, 0.9);
+  --bg-canvas: transparent;
+  --bg-body-fallback: #faf6ff;
+  --bg-surface: rgba(255, 255, 255, 0.48);
+  --bg-card: rgba(255, 255, 255, 0.58);
+  --bg-card-hover: rgba(255, 255, 255, 0.8);
+  --bg-card-subtle: rgba(255, 255, 255, 0.36);
+  --card-glass-gradient: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(250, 245, 255, 0.46) 100%);
+  --nav-top-bg: rgba(255, 255, 255, 0.4);
+  --nav-bg: rgba(255, 255, 255, 0.58);
+  --nav-border: rgba(255, 255, 255, 0.84);
+  --footer-glass-bg: rgba(255, 255, 255, 0.46);
+  --input-glass-bg: rgba(255, 255, 255, 0.66);
   --text-main: #18181b;
-  --text-muted: #52525b;
-  --text-subtle: #71717a;
+  --text-muted: #3f3f46;
+  --text-subtle: #6b6b78;
   --text-nav-link: #18181b;
-  --border-color: #e9e3d8;
-  --border-strong: #d8cebf;
+  --border-color: rgba(255, 255, 255, 0.82);
+  --border-strong: rgba(124, 58, 237, 0.38);
   --accent-primary: #7c3aed;
   --accent-secondary: #db2777;
-  --badge-bg: rgba(124, 58, 237, 0.08);
+  --badge-bg: rgba(255, 255, 255, 0.66);
   --badge-text: #7c3aed;
-  --badge-border: rgba(124, 58, 237, 0.25);
-  --btn-secondary-bg: #ffffff;
+  --badge-border: rgba(167, 139, 250, 0.4);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.6);
   --btn-secondary-text: #18181b;
-  --btn-secondary-border: #d8cebf;
-  --card-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.07);
-  --ambient-display: block;
+  --btn-secondary-border: rgba(255, 255, 255, 0.88);
+  --card-shadow:
+    0 40px 80px -18px rgba(46, 16, 101, 0.22),
+    0 20px 40px -12px rgba(24, 24, 27, 0.14),
+    0 8px 18px -4px rgba(124, 58, 237, 0.16),
+    inset 0 2px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 0 0 rgba(124, 58, 237, 0.14);
+  --card-shadow-hover:
+    0 54px 104px -20px rgba(46, 16, 101, 0.3),
+    0 26px 52px -14px rgba(24, 24, 27, 0.18),
+    0 12px 26px -6px rgba(219, 39, 119, 0.2),
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 0 0 rgba(124, 58, 237, 0.22);
+  --nav-shadow:
+    0 16px 40px -10px rgba(46, 16, 101, 0.15),
+    0 6px 16px -6px rgba(24, 24, 27, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94);
+  --ambient-display: none;
   --scrollbar-track: #faf8f5;
   --scrollbar-thumb: #d8cebf;
 
   /* Pillars (Ambiti): Scuola (Blu), Aziende (Verde), Game-Design (Viola) */
   --pillar-scuola: #2563eb;
-  --pillar-scuola-bg: rgba(37, 99, 235, 0.1);
-  --pillar-scuola-border: rgba(37, 99, 235, 0.25);
+  --pillar-scuola-bg: rgba(37, 99, 235, 0.12);
+  --pillar-scuola-border: rgba(37, 99, 235, 0.28);
   --pillar-aziende: #059669;
-  --pillar-aziende-bg: rgba(5, 150, 105, 0.1);
-  --pillar-aziende-border: rgba(5, 150, 105, 0.25);
+  --pillar-aziende-bg: rgba(5, 150, 105, 0.12);
+  --pillar-aziende-border: rgba(5, 150, 105, 0.28);
   --pillar-gamedesign: #7c3aed;
-  --pillar-gamedesign-bg: rgba(124, 58, 237, 0.1);
-  --pillar-gamedesign-border: rgba(124, 58, 237, 0.25);
+  --pillar-gamedesign-bg: rgba(124, 58, 237, 0.12);
+  --pillar-gamedesign-border: rgba(124, 58, 237, 0.28);
 }
 
 /* Base HTML & Body Settings */
@@ -491,16 +567,480 @@ html[data-theme="light-vibrant"] span[class*="bg-emerald-950"] {
   display: none !important;
 }
 
+html[data-theme="glass-weightless"] .theme-logo-white,
 html[data-theme="light-clean"] .theme-logo-white,
 html[data-theme="light-vibrant"] .theme-logo-white,
 html.light .theme-logo-white {
   display: none !important;
 }
 
+html[data-theme="glass-weightless"] .theme-logo-black,
 html[data-theme="light-clean"] .theme-logo-black,
 html[data-theme="light-vibrant"] .theme-logo-black,
 html.light .theme-logo-black {
   display: block !important;
+}
+
+/* ==========================================================================
+   F) UNIFIED WEIGHTLESS GLASSMORPHISM & DEPTH ENGINE (ALL 5 THEMES)
+   ========================================================================== */
+
+html[data-theme] body {
+  background-color: var(--bg-body-fallback, #eef5fc) !important;
+  color: var(--text-main) !important;
+}
+
+/* Always display the 3-plane organic neural network backdrop across all 5 themes */
+.weightless-backdrop {
+  display: block !important;
+}
+
+/* Theme-specific atmospheric base gradients behind the neural network */
+:root .weightless-base,
+html[data-theme="light-clean"] .weightless-base {
+  background:
+    radial-gradient(120% 80% at 15% 10%, rgba(224, 242, 254, 0.95) 0%, transparent 55%),
+    radial-gradient(110% 80% at 88% 14%, rgba(237, 233, 254, 0.9) 0%, transparent 56%),
+    radial-gradient(100% 90% at 70% 72%, rgba(204, 251, 241, 0.85) 0%, transparent 58%),
+    radial-gradient(90% 80% at 18% 85%, rgba(254, 243, 199, 0.75) 0%, transparent 55%),
+    linear-gradient(145deg, #f3f8ff 0%, #f6f3ff 42%, #effcf9 76%, #fdf8f2 100%);
+}
+
+html[data-theme="light-vibrant"] .weightless-base {
+  background:
+    radial-gradient(120% 85% at 14% 12%, rgba(243, 232, 255, 0.92) 0%, transparent 56%),
+    radial-gradient(110% 80% at 86% 18%, rgba(252, 231, 243, 0.88) 0%, transparent 56%),
+    radial-gradient(100% 85% at 72% 76%, rgba(224, 231, 255, 0.82) 0%, transparent 58%),
+    radial-gradient(95% 80% at 18% 84%, rgba(254, 243, 199, 0.82) 0%, transparent 56%),
+    linear-gradient(145deg, #faf7ff 0%, #fff5fa 46%, #f5f3ff 78%, #fefaf2 100%);
+}
+
+html[data-theme="dark-neon"] .weightless-base {
+  background:
+    radial-gradient(110% 80% at 16% 14%, rgba(14, 165, 233, 0.16) 0%, transparent 56%),
+    radial-gradient(100% 80% at 84% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 56%),
+    radial-gradient(95% 85% at 62% 82%, rgba(99, 102, 241, 0.14) 0%, transparent 58%),
+    linear-gradient(150deg, #050914 0%, #091122 48%, #07131e 78%, #070b16 100%);
+}
+
+html[data-theme="dark-elegant"] .weightless-base {
+  background:
+    radial-gradient(110% 80% at 18% 14%, rgba(212, 175, 55, 0.11) 0%, transparent 56%),
+    radial-gradient(100% 80% at 85% 24%, rgba(161, 130, 66, 0.09) 0%, transparent 56%),
+    radial-gradient(95% 85% at 50% 84%, rgba(63, 63, 80, 0.16) 0%, transparent 58%),
+    linear-gradient(150deg, #090a0f 0%, #11121a 48%, #14131a 78%, #0b0c12 100%);
+}
+
+.weightless-plexus-canvas {
+  display: block;
+  will-change: transform;
+}
+
+/* Three optical depth-of-field focal gradations */
+.weightless-dof-far {
+  filter: blur(4.2px);
+  opacity: 0.68;
+}
+
+.weightless-dof-mid {
+  filter: blur(1.1px);
+  opacity: 0.86;
+}
+
+.weightless-dof-near {
+  filter: none;
+  opacity: 0.95;
+}
+
+/* Hide legacy dark ambient blurs across all themes so the 3-plane neural network stays clean */
+html[data-theme] [class*="blur-[130px]"],
+html[data-theme] [class*="blur-[110px]"],
+html[data-theme] [class*="blur-[120px]"] {
+  display: none !important;
+}
+
+/* 1. Transparent, borderless, unblurred sections on ALL 5 themes for one seamless continuous scroll */
+html[data-theme] section,
+html[data-theme] [class*="bg-[#090d16]"],
+html[data-theme] [class*="bg-[#070b14]"],
+html[data-theme] [class*="bg-[#050811]"],
+html[data-theme] [class*="bg-[#03060c]"],
+html[data-theme] [class*="from-[#090d16]"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 2. Optical Frosted Glass Surfaces across ALL 5 themes (never on <section> wrappers) */
+html[data-theme] [class*="bg-[var(--bg-card)]"]:not(section),
+html[data-theme] [class*="bg-[var(--bg-surface)]"]:not(section),
+html[data-theme] [class*="bg-[var(--bg-card-subtle)]"]:not(section),
+html[data-theme] [class*="bg-[#0d1424]"]:not(section),
+html[data-theme] [class*="bg-[#080d18]"]:not(section),
+html[data-theme] [class*="bg-slate-900"]:not(section),
+html[data-theme] [class*="bg-slate-950"]:not(section),
+html[data-theme] [class*="from-slate-900"]:not(section),
+html[data-theme] .glass-panel,
+html[data-theme] .glass-panel-glow {
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+}
+
+/* Remove section divider borders, accidental blur & shadow-clipping overflow on <section> wrappers */
+html[data-theme] section {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  overflow: visible !important;
+}
+
+/* Elevated glass cards with theme-adapted specular rim & deep floating shadow */
+html[data-theme] div[class*="rounded-2xl"][class*="bg-[var(--bg-card)]"],
+html[data-theme] div[class*="rounded-3xl"][class*="bg-[var(--bg-card)]"],
+html[data-theme] div[class*="rounded-xl"][class*="bg-[var(--bg-card)]"],
+html[data-theme] article[class*="bg-[var(--bg-card)]"],
+html[data-theme] div[class*="rounded-3xl"][class*="from-[var(--bg-card)]"],
+html[data-theme] div[class*="rounded-2xl"][class*="bg-[var(--bg-surface)]"],
+html[data-theme] div[class*="rounded-3xl"][class*="bg-[var(--bg-surface)]"],
+html[data-theme] [class*="bg-[#0d1424]"],
+html[data-theme] [class*="bg-[#080d18]"],
+html[data-theme] [class*="bg-slate-900"],
+html[data-theme] [class*="bg-slate-950"],
+html[data-theme] [class*="from-slate-900"],
+html[data-theme] .glass-panel,
+html[data-theme] .glass-panel-glow {
+  background-color: var(--bg-card) !important;
+  background-image: var(--card-glass-gradient) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* Weightless hover levitation on interactive cards — dramatic near-plane elevation (ALL 5 themes) */
+html[data-theme] div[class*="rounded-2xl"][class*="bg-[var(--bg-card)]"]:hover,
+html[data-theme] div[class*="rounded-xl"][class*="bg-[var(--bg-card)]"]:hover,
+html[data-theme] article[class*="bg-[var(--bg-card)]"]:hover {
+  background-color: var(--bg-card-hover) !important;
+  transform: translateY(-7px) scale(1.008);
+  box-shadow: var(--card-shadow-hover) !important;
+}
+
+/* Remove harsh top colored accent bar on card hover across ALL 5 themes */
+html[data-theme] .group > div[class*="top-0"][class*="bg-gradient-to-r"][class*="from-transparent"][class*="group-hover:opacity-100"] {
+  display: none !important;
+}
+
+/* Keep Masterclass & Book spotlight colored accent borders luminous with dramatic float shadow */
+html[data-theme] #masterclass-spotlight [class*="border-amber-500/40"] {
+  border-color: rgba(245, 158, 11, 0.48) !important;
+  box-shadow: var(--card-shadow-hover) !important;
+}
+
+html[data-theme] #libro-spotlight [class*="border-[var(--accent-primary)]/40"] {
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--card-shadow-hover) !important;
+}
+
+/* 3. Floating Glass Navbar & Top Utility Bar (ALL 5 themes) */
+html[data-theme] nav {
+  background: var(--nav-bg) !important;
+  backdrop-filter: blur(26px) saturate(195%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(195%) !important;
+  border-bottom: 1px solid var(--nav-border) !important;
+  box-shadow: var(--nav-shadow) !important;
+}
+
+/* Sheer Frosted Glass Footer (ALL 5 themes) */
+html[data-theme] footer {
+  background: var(--footer-glass-bg) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+/* 4. Hero Manifesto Blockquote & Frosted Badges (ALL 5 themes) */
+html[data-theme] blockquote {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border-color: var(--border-color) !important;
+  border-left-color: var(--accent-primary) !important;
+  box-shadow: var(--nav-shadow) !important;
+}
+
+html[data-theme] [class*="bg-[var(--badge-bg)]"] {
+  background-color: var(--badge-bg) !important;
+  border-color: var(--badge-border) !important;
+  backdrop-filter: blur(14px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(170%) !important;
+}
+
+html[data-theme="glass-weightless"] span[class*="bg-slate-800"],
+html[data-theme="glass-weightless"] span[class*="bg-slate-900"],
+html[data-theme="glass-weightless"] span[class*="bg-slate-950"],
+html[data-theme="glass-weightless"] span[class*="bg-emerald-950"] {
+  background-color: var(--badge-bg) !important;
+  color: var(--badge-text) !important;
+  border-color: var(--badge-border) !important;
+  backdrop-filter: blur(14px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(170%) !important;
+}
+
+/* 5. Hero luminous gradient subtitle (glass-weightless) */
+html[data-theme="glass-weightless"] [class*="from-sky-400 via-teal-300 to-emerald-400"] {
+  background-image: linear-gradient(135deg, #0369a1 0%, #0d9488 52%, #6366f1 100%) !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+}
+
+/* 6. Crisp Typography & Borders on legacy dark-coded subpages (glass-weightless) */
+html[data-theme="glass-weightless"] [class*="border-slate-800"],
+html[data-theme="glass-weightless"] [class*="border-slate-700"],
+html[data-theme="glass-weightless"] [class*="border-slate-900"],
+html[data-theme="glass-weightless"] [class*="divide-slate-800"] {
+  border-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-theme="glass-weightless"] h1,
+html[data-theme="glass-weightless"] h2,
+html[data-theme="glass-weightless"] h3,
+html[data-theme="glass-weightless"] h4,
+html[data-theme="glass-weightless"] .text-slate-100,
+html[data-theme="glass-weightless"] .text-slate-200,
+html[data-theme="glass-weightless"] .text-white {
+  color: var(--text-main) !important;
+}
+
+/* Preserve crisp white text on solid/gradient CTA buttons & active filter pills across ALL light themes */
+html[data-theme="glass-weightless"] a[class*="bg-gradient-to-"],
+html[data-theme="glass-weightless"] button[class*="bg-gradient-to-"],
+html[data-theme="glass-weightless"] a[class*="bg-gradient-to-"] *,
+html[data-theme="glass-weightless"] button[class*="bg-gradient-to-"] *,
+html[data-theme="glass-weightless"] button[class*="bg-[var(--accent-primary)]"],
+html[data-theme="glass-weightless"] a[class*="bg-[var(--accent-primary)]"],
+html[data-theme^="light-"] a[class*="bg-gradient-to-"],
+html[data-theme^="light-"] button[class*="bg-gradient-to-"],
+html[data-theme^="light-"] a[class*="bg-gradient-to-"] *,
+html[data-theme^="light-"] button[class*="bg-gradient-to-"] *,
+html[data-theme^="light-"] button[class*="bg-[var(--accent-primary)]"],
+html[data-theme^="light-"] a[class*="bg-[var(--accent-primary)]"],
+html[data-theme="glass-weightless"] [class*="bg-sky-600"].text-white,
+html[data-theme="glass-weightless"] [class*="bg-emerald-600"].text-white,
+html[data-theme="glass-weightless"] [class*="bg-teal-600"].text-white,
+html[data-theme="glass-weightless"] [class*="bg-amber-600"].text-white {
+  color: #ffffff !important;
+}
+
+html[data-theme="glass-weightless"] p,
+html[data-theme="glass-weightless"] .text-slate-300,
+html[data-theme="glass-weightless"] .text-slate-400 {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="glass-weightless"] .text-slate-500 {
+  color: var(--text-subtle) !important;
+}
+
+html[data-theme="glass-weightless"] .text-sky-400 {
+  color: #0284c7 !important;
+}
+
+/* 7. Secondary Frosted Glass Buttons (ALL 5 themes) */
+html[data-theme] a[class*="bg-[var(--btn-secondary-bg)]"],
+html[data-theme] button[class*="bg-[var(--btn-secondary-bg)]"],
+html[data-theme="glass-weightless"] a[class*="bg-slate-800"],
+html[data-theme="glass-weightless"] a[class*="bg-slate-850"],
+html[data-theme="glass-weightless"] a[class*="bg-slate-900"],
+html[data-theme="glass-weightless"] button[class*="bg-slate-800"],
+html[data-theme="glass-weightless"] button[class*="bg-slate-850"],
+html[data-theme="glass-weightless"] button[class*="bg-slate-900"] {
+  background-color: var(--btn-secondary-bg) !important;
+  color: var(--btn-secondary-text) !important;
+  border-color: var(--btn-secondary-border) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  box-shadow: var(--nav-shadow) !important;
+}
+
+/* 8. Frosted Glass Inputs, Textareas & Selects (ALL 5 themes) */
+html[data-theme] input,
+html[data-theme] textarea,
+html[data-theme] select {
+  background-color: var(--input-glass-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+  backdrop-filter: blur(14px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(170%) !important;
+}
+
+html[data-theme="glass-weightless"] input::placeholder,
+html[data-theme="glass-weightless"] textarea::placeholder {
+  color: var(--text-subtle) !important;
+}
+
+/* 9. Table headers & rows */
+html[data-theme="glass-weightless"] tr[class*="bg-[#080d18]"],
+html[data-theme="glass-weightless"] thead[class*="bg-[#080d18]"] {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* 10. Protect dark photo overlay captions across ALL themes */
+html[data-theme] .relative.rounded-3xl [class*="bg-slate-900/90"],
+html[data-theme] .relative.rounded-3xl [class*="bg-slate-950/80"] {
+  background-color: rgba(15, 23, 42, 0.74) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(16px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(170%) !important;
+}
+html[data-theme] .relative.rounded-3xl [class*="bg-slate-900/90"] *,
+html[data-theme] .relative.rounded-3xl [class*="bg-slate-950/80"] * {
+  color: #f8fafc !important;
+}
+
+/* Protect Book cover frame on light themes */
+html[data-theme^="light-"] #libro-spotlight .bg-slate-950 {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  background-image: none !important;
+}
+
+/* ==========================================================================
+   G) LIVE TARGET-THEME PREVIEW BUTTONS (ThemeSwitcher)
+   Always styled with the TARGET theme, immune to the currently active theme.
+   ========================================================================== */
+html[data-theme] button.theme-preview-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+
+html[data-theme] button.theme-preview-card:hover {
+  transform: translateY(-1px) scale(1.01);
+}
+
+/* 1. Target Preview: chiaro (light-clean — Weightless Porcelain Glass) */
+html[data-theme] button.theme-preview-card[data-preview-theme="light-clean"] {
+  background:
+    radial-gradient(120% 100% at 10% 0%, rgba(224, 242, 254, 0.96) 0%, transparent 58%),
+    radial-gradient(110% 100% at 95% 20%, rgba(237, 233, 254, 0.92) 0%, transparent 60%),
+    radial-gradient(90% 90% at 75% 100%, rgba(204, 251, 241, 0.88) 0%, transparent 60%),
+    linear-gradient(135deg, #f4f9ff 0%, #f7f4ff 52%, #effcf9 100%) !important;
+  border-color: rgba(14, 165, 233, 0.34) !important;
+  box-shadow:
+    0 6px 18px -6px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-clean"][data-active="true"] {
+  border-color: #0284c7 !important;
+  box-shadow:
+    0 0 0 2px rgba(2, 132, 199, 0.28),
+    0 8px 22px -6px rgba(2, 132, 199, 0.28) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-clean"] .theme-preview-icon {
+  background: rgba(255, 255, 255, 0.82) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-clean"] .theme-preview-title {
+  color: #0f172a !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-clean"] .theme-preview-tagline {
+  color: #334155 !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-clean"] .theme-preview-check {
+  color: #0284c7 !important;
+}
+
+/* 2. Target Preview: neon (dark-neon — Midnight Cyber Bioluminescence) */
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-neon"] {
+  background:
+    radial-gradient(110% 100% at 12% 10%, rgba(14, 165, 233, 0.28) 0%, transparent 58%),
+    radial-gradient(95% 100% at 90% 90%, rgba(16, 185, 129, 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, #070d1c 0%, #0d182e 55%, #081726 100%) !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(56, 189, 248, 0.28) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-neon"][data-active="true"] {
+  border-color: #38bdf8 !important;
+  box-shadow:
+    0 0 0 2px rgba(56, 189, 248, 0.35),
+    0 10px 24px -6px rgba(14, 165, 233, 0.36) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-neon"] .theme-preview-icon {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-neon"] .theme-preview-title {
+  color: #38bdf8 !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-neon"] .theme-preview-tagline {
+  color: #cbd5e1 !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-neon"] .theme-preview-check {
+  color: #34d399 !important;
+}
+
+/* 3. Target Preview: scuro (dark-elegant — Executive Smoked Graphite & Gold) */
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-elegant"] {
+  background:
+    radial-gradient(110% 100% at 14% 12%, rgba(212, 175, 55, 0.22) 0%, transparent 58%),
+    radial-gradient(95% 100% at 88% 88%, rgba(161, 130, 66, 0.16) 0%, transparent 60%),
+    linear-gradient(135deg, #0d0e14 0%, #171822 55%, #13131b 100%) !important;
+  border-color: rgba(212, 175, 55, 0.38) !important;
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 245, 214, 0.18) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-elegant"][data-active="true"] {
+  border-color: #d4af37 !important;
+  box-shadow:
+    0 0 0 2px rgba(212, 175, 55, 0.34),
+    0 10px 24px -6px rgba(212, 175, 55, 0.28) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-elegant"] .theme-preview-icon {
+  background: rgba(26, 27, 38, 0.9) !important;
+  border-color: rgba(212, 175, 55, 0.42) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-elegant"] .theme-preview-title {
+  color: #e6c768 !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-elegant"] .theme-preview-tagline {
+  color: #d4d4dc !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="dark-elegant"] .theme-preview-check {
+  color: #d4af37 !important;
+}
+
+/* 4. Target Preview: vivace (light-vibrant — Gameful Iridescent Lavender & Rose) */
+html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] {
+  background:
+    radial-gradient(115% 100% at 10% 0%, rgba(243, 232, 255, 0.96) 0%, transparent 58%),
+    radial-gradient(110% 100% at 92% 22%, rgba(252, 231, 243, 0.94) 0%, transparent 60%),
+    radial-gradient(95% 95% at 75% 100%, rgba(254, 243, 199, 0.85) 0%, transparent 60%),
+    linear-gradient(135deg, #faf5ff 0%, #fff1f7 52%, #fef9ee 100%) !important;
+  border-color: rgba(124, 58, 237, 0.34) !important;
+  box-shadow:
+    0 6px 18px -6px rgba(124, 58, 237, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"][data-active="true"] {
+  border-color: #7c3aed !important;
+  box-shadow:
+    0 0 0 2px rgba(124, 58, 237, 0.28),
+    0 8px 22px -6px rgba(219, 39, 119, 0.24) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] .theme-preview-icon {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(167, 139, 250, 0.45) !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] .theme-preview-title {
+  color: #7c3aed !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] .theme-preview-tagline {
+  color: #4c1d95 !important;
+}
+html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] .theme-preview-check {
+  color: #db2777 !important;
 }
 
 

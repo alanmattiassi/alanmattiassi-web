@@ -16,7 +16,7 @@ export default function HeroSection() {
       case "dark-elegant":
         return "text-slate-950 font-bold bg-gradient-to-r from-[#d4af37] to-[#b38f28] shadow-lg shadow-amber-950/40 hover:from-[#e2d4a8] hover:to-[#d4af37]";
       case "light-clean":
-        return "text-white font-semibold bg-gradient-to-r from-sky-600 to-teal-600 shadow-lg shadow-sky-600/25 hover:from-sky-500 hover:to-teal-500";
+        return "text-white font-semibold bg-gradient-to-r from-sky-500/90 via-cyan-500/90 to-teal-500/90 border border-white/60 backdrop-blur-md shadow-[0_12px_30px_-8px_rgba(14,165,233,0.45),inset_0_1px_0_rgba(255,255,255,0.55)] hover:from-sky-400 hover:to-teal-400 hover:shadow-[0_16px_36px_-8px_rgba(14,165,233,0.55)]";
       case "light-vibrant":
         return "text-white font-semibold bg-gradient-to-r from-purple-600 to-pink-600 shadow-lg shadow-purple-600/25 hover:from-purple-500 hover:to-pink-500";
       case "dark-neon":

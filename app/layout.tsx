@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import VisualInspector from "@/components/VisualInspector";
+import WeightlessBackdrop from "@/components/WeightlessBackdrop";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
@@ -77,8 +78,11 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
+                  var params = new URLSearchParams(window.location.search);
+                  var urlTheme = params.get('theme');
                   var saved = localStorage.getItem('am_theme');
-                  var theme = saved || 'light-clean';
+                  var raw = urlTheme || saved || 'light-clean';
+                  var theme = raw === 'glass-weightless' ? 'light-clean' : raw;
                   document.documentElement.setAttribute('data-theme', theme);
                   if (theme.startsWith('dark')) {
                     document.documentElement.classList.add('dark');
@@ -95,6 +99,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
         <ThemeProvider>
+          <WeightlessBackdrop />
           <LanguageProvider>
             <Navbar />
             <main className="flex-grow">{children}</main>
