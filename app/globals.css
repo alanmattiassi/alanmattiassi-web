@@ -1050,10 +1050,14 @@ html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] .
    hides extra full-screen CSS-blurred canvases, and streamlines cast shadows.
    ========================================================================== */
 @media (hover: none) and (pointer: coarse) {
-  /* Single-canvas mode: hide the 2 extra CSS-blurred canvas layers */
-  .weightless-dof-far,
+  /* Mobile true 2-plane optical DOF: keep static pre-rendered blurred far canvas + crisp near canvas; hide mid */
   .weightless-dof-mid {
     display: none !important;
+  }
+
+  .weightless-dof-far {
+    filter: blur(3.2px);
+    opacity: 0.72;
   }
 
   /* Streamlined 2-layer floating shadows (keeps strong elevation with far lower raster cost) */
