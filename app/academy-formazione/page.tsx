@@ -107,7 +107,7 @@ export default function AcademyPage() {
             Capire e Progettare Ambienti, Scelte e Apprendimento Profondo
           </p>
           <div className="text-xs font-medium text-slate-300">
-            Direttore Scientifico &amp; Docente: <strong className="text-white">Alan Mattiassi, PhD</strong> &bull; Friuli (gennaio/febbraio 2027)
+            Direttore Scientifico &amp; Docente: <strong className="text-white">Alan Mattiassi, PhD</strong> &bull; Friuli (23–24 Gennaio 2027)
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">
             Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi.
@@ -118,7 +118,7 @@ export default function AcademyPage() {
               href="/masterclass-psicologia-del-gioco"
               className="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
             >
-              <span>Dettagli programma e iscrizioni (Più del 50% confermato) &rarr;</span>
+              <span>Dettagli programma e iscrizioni (Edizione confermata • Ultimi 6 posti) &rarr;</span>
             </Link>
           </div>
         </div>

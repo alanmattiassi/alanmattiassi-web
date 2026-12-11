@@ -98,7 +98,7 @@ export default function MasterclassPriorityForm() {
             )}
             {formData.choice.includes("2ª Edizione") && (
               <>
-                Grazie per la segnalazione. Riceverai la prelazione con tariffa agevolata Early Bird (490€) prima di qualunque annuncio pubblico appena apriremo le iscrizioni per la{" "}
+                Grazie per la segnalazione. Riceverai l&apos;accesso prioritario prima di qualunque annuncio pubblico appena apriremo le iscrizioni per la{" "}
                 <strong className="text-amber-600 dark:text-amber-400 font-semibold">2ª Edizione</strong>.
               </>
             )}
@@ -115,15 +115,15 @@ export default function MasterclassPriorityForm() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-semibold">
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
               <Ticket className="w-3.5 h-3.5" />
-              <span>DATA CONFERMATA: 23–24 GENNAIO 2027 &bull; PIÙ DEL 50% DELL'AULA CONFERMATO</span>
+              <span>EDIZIONE CONFERMATA: 23–24 GENNAIO 2027 &bull; ULTIMI 6 POSTI PUBBLICI</span>
             </div>
             <h3 className="text-2xl font-extrabold text-[var(--text-main)]">
               Partecipa alla Masterclass in Psicologia del Gioco
             </h3>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              La quota Early Bird a 490€ è esaurita. Più del 50% dell'aula è già confermato. Puoi perfezionare la tua iscrizione per uno dei posti residui in aula a Quota Ordinaria (750€), richiedere un pacchetto team aziendale B2B, oppure manifestare interesse per la 2ª Edizione a tariffa agevolata.
+              L&apos;edizione di gennaio è ufficialmente confermata e partirà in ogni caso. Puoi prenotare uno degli ultimi 6 posti aperti al pubblico (Quota Ordinaria 750€, esente IVA), richiedere un pacchetto aziendale B2B con fattura entro il 31 dicembre 2026, oppure segnalare interesse per la 2ª Edizione.
             </p>
           </div>
 
@@ -191,17 +191,17 @@ export default function MasterclassPriorityForm() {
               {[
                 {
                   label: "Iscriviti alla Masterclass (Quota Ordinaria 750€)",
-                  desc: "Partecipa al weekend del 23–24 Gennaio 2027 in Friuli (max 18 iscritti, la classe parte con 12).",
+                  desc: "Edizione confermata il 23–24 Gennaio 2027 in Friuli (ultimi 6 posti aperti al pubblico, max 18 totali). Fatturabile anche entro il 31/12/2026.",
                   val: "Iscrizione alla Masterclass (750€)",
                 },
                 {
-                  label: "Richiesta B2B / Azienda (pacchetti team o soluzioni su misura)",
-                  desc: "Iscrizione agevolata per 2 o più colleghi dello stesso team, fatturazione aziendale o pacchetti su misura.",
+                  label: "Richiesta B2B / Azienda (pacchetti team o fatturazione su budget 2026)",
+                  desc: "Iscrizione agevolata per 2 o più colleghi dello stesso team, fattura immediata entro il 31 dicembre 2026 (esente IVA) o soluzioni su misura.",
                   val: "Richiesta B2B / Azienda (pacchetti team o soluzioni su misura)",
                 },
                 {
-                  label: "Non posso a Gennaio: inseriscimi in lista per la 2ª Edizione (tariffa agevolata)",
-                  desc: "Riceverai l'accesso prioritario con tariffa agevolata (490€) quando apriremo le prossime aule.",
+                  label: "Non posso a Gennaio: inseriscimi in lista per la 2ª Edizione",
+                  desc: "Riceverai l'avviso in anteprima e l'accesso prioritario quando apriremo le prossime aule.",
                   val: "Non posso a Gennaio: lista 2ª Edizione",
                 },
               ].map((item) => {

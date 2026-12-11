@@ -66,9 +66,9 @@ export default function MasterclassCheckoutView() {
 
       {/* Header */}
       <div className="text-center space-y-4">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider">
-          <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-          <span>ISCRIZIONI PUBBLICHE APERTE • PIÙ DEL 50% DELL'AULA CONFERMATO</span>
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span>EDIZIONE CONFERMATA • ULTIMI 6 POSTI APERTI AL PUBBLICO</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-main)] tracking-tight leading-tight">
@@ -101,14 +101,14 @@ export default function MasterclassCheckoutView() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-color)] pb-6">
           <div className="space-y-1.5">
             <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3 h-3" />
-              <span>Tariffa Agevolata Riservata</span>
+              <CheckCircle2 className="w-3 h-3" />
+              <span>Edizione Confermata • Si parte al 100%</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
               Quota Ordinaria (Iscrizione Ufficiale)
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
-              Prezzo finito omnicomprensivo, esente IVA. Nessun costo nascosto.
+              Prezzo finito omnicomprensivo, esente IVA. Fatturazione disponibile anche entro il 31 dicembre 2026 per aziende e P.IVA.
             </p>
           </div>
 
@@ -116,20 +116,20 @@ export default function MasterclassCheckoutView() {
             <div className="text-4xl sm:text-5xl font-black text-[var(--text-main)] tracking-tight">
               750€
             </div>
-            <div className="text-xs text-amber-700 dark:text-amber-400 font-semibold">
-              Early Bird (490€) esaurita in prelazione
+            <div className="text-xs text-[var(--text-subtle)]">
+              Prezzo finito, esente IVA
             </div>
           </div>
         </div>
 
-        {/* Vincolo Cap 8 posti */}
-        <div className="flex items-start space-x-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-[var(--text-muted)] leading-relaxed">
-          <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+        {/* Vincolo disponibilità */}
+        <div className="flex items-start space-x-3 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-[var(--text-muted)] leading-relaxed">
+          <AlertCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
           <div>
             <strong className="text-[var(--text-main)] font-semibold">
-              Disponibilità limitata: più del 50% dell&apos;aula è già confermato.
+              Edizione confermata &bull; Ultimi 6 posti aperti al pubblico.
             </strong>{" "}
-            Per garantire la massima cura didattica nel laboratorio di co-design (max 18 iscritti), i posti residui sono assegnati in{" "}
+            Per garantire la massima cura didattica nel laboratorio di co-design (max 18 iscritti totali), i posti residui sono assegnati in{" "}
             <strong className="text-[var(--text-main)] font-semibold">ordine rigorosamente cronologico di conferma/ricevuta</strong>.
           </div>
         </div>

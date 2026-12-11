@@ -61,9 +61,9 @@ export default function MasterclassPage() {
     <div className="py-12 sm:py-20 space-y-24 bg-[var(--bg-canvas)] transition-colors">
       {/* 1. Hero Section */}
       <section className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-6">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider">
-          <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-          <span>ISCRIZIONI PUBBLICHE APERTE &bull; PIÙ DEL 50% DELL'AULA CONFERMATO</span>
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span>EDIZIONE CONFERMATA &bull; ULTIMI 6 POSTI APERTI AL PUBBLICO</span>
         </div>
 
         <div className="space-y-3 sm:space-y-4">
@@ -83,10 +83,10 @@ export default function MasterclassPage() {
         </p>
 
         {/* Presale Status & Pricing Box */}
-        <div className="inline-flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-amber-500/40 max-w-2xl mx-auto text-center space-y-3 shadow-lg">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-            <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            <span>Iscrizioni Aperte • Quota Ordinaria</span>
+        <div className="inline-flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-emerald-500/40 max-w-2xl mx-auto text-center space-y-3 shadow-lg">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>Edizione Confermata • Si parte al 100%</span>
           </div>
 
           <div className="flex items-baseline justify-center space-x-3 pt-0.5">
@@ -94,16 +94,16 @@ export default function MasterclassPage() {
               750€
             </span>
             <span className="text-xs uppercase font-bold text-[var(--text-muted)]">
-              Quota Ordinaria
+              Quota Ordinaria (Esente IVA)
             </span>
           </div>
 
-          <p className="text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400">
-            Posti a tariffa Early Bird (490€) esauriti.
+          <p className="text-xs sm:text-sm font-semibold text-[var(--text-main)]">
+            Ultimi 6 posti aperti al pubblico &bull; Fatturazione disponibile entro il 31 dicembre 2026 per aziende e P.IVA.
           </p>
 
           <p className="text-xs text-[var(--text-muted)] leading-relaxed max-w-lg">
-            I posti a tariffa agevolata sono andati esauriti durante la prelazione. Più del 50% dell'aula è già confermato: restano disponibili i posti residui a Quota Ordinaria (750€) fino a capienza massima (18 iscritti).
+            La Masterclass è ufficialmente confermata e partirà in ogni caso il 23–24 Gennaio 2027 (max 18 iscritti totali). Stiamo definendo la sede definitiva tra le location più interessanti dell&apos;area Udine/Pordenone, comodamente raggiungibili anche in treno.
           </p>
         </div>
 
@@ -125,9 +125,9 @@ export default function MasterclassPage() {
             <Users className="w-4 h-4 text-rose-500 dark:text-rose-400" />
             <span>Massimo 18 partecipanti</span>
           </span>
-          <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
-            <span>Si parte con 12 iscrizioni</span>
+          <span className="inline-flex items-center space-x-1.5 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/30 font-semibold text-emerald-700 dark:text-emerald-300">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <span>Edizione confermata</span>
           </span>
           <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
             <Utensils className="w-4 h-4 text-teal-500 dark:text-teal-400" />
@@ -214,7 +214,7 @@ export default function MasterclassPage() {
         </div>
 
         {/* Questa formazione NON è il classico corso */}
-        <div className="text-center space-y-4 max-w-2xl mx-auto pt-2">
+        <div className="text-center space-y-5 max-w-2xl mx-auto pt-10 sm:pt-14 pb-2">
           <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)] text-center">
             Questa formazione <span className="text-rose-500 dark:text-rose-400 font-black">NON</span> è il classico corso:
           </h2>
@@ -566,53 +566,58 @@ export default function MasterclassPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left max-w-2xl mx-auto">
-            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-emerald-500/40 relative">
-              <div className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-xs uppercase shadow-sm">
-                Esaurita in Prelazione
-              </div>
-              <div className="text-xs uppercase font-bold text-emerald-600 dark:text-emerald-400 mb-1">Quota Early Bird</div>
-              <div className="text-4xl font-extrabold text-[var(--text-main)]">490€</div>
-              <p className="text-xs text-[var(--text-muted)] mt-3 leading-relaxed">
-                Riservata agli iscritti alla Priority List in prelazione 48h. Include l&apos;accesso ai due giorni intensivi, laboratorio di co-design e catering completo (2 pranzi + coffee break continui).
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-amber-500/40 relative">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left max-w-3xl mx-auto">
+            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-amber-500/40 relative flex flex-col justify-between">
               <div className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-xs uppercase shadow-sm">
-                Disponibile Ora • Posti Limitati
+                Ultimi 6 Posti Pubblici
               </div>
-              <div className="text-xs uppercase font-bold text-amber-700 dark:text-amber-400 mb-1">Quota Ordinaria</div>
-              <div className="text-4xl font-extrabold text-[var(--text-main)]">750€</div>
-              <p className="text-xs text-[var(--text-muted)] mt-3 leading-relaxed">
-                Tariffa standard per i posti residui fino al limite massimo di 18 persone. Include due giorni, laboratorio e 2 pranzi inclusi.
+              <div>
+                <div className="text-xs uppercase font-bold text-amber-700 dark:text-amber-400 mb-1">Iscrizione Singola</div>
+                <div className="flex items-baseline space-x-2">
+                  <div className="text-4xl font-extrabold text-[var(--text-main)]">750€</div>
+                  <span className="text-xs font-semibold text-[var(--text-subtle)]">esente IVA</span>
+                </div>
+                <p className="text-xs text-[var(--text-muted)] mt-3 leading-relaxed">
+                  Edizione ufficialmente confermata (max 18 partecipanti totali). Include le due giornate intensive, laboratorio di co-design con supervisione 1-a-1, materiali operativi e catering completo (2 pranzi + coffee break continui).
+                </p>
+              </div>
+              <p className="text-[11px] text-[var(--text-subtle)] mt-4 pt-3 border-t border-[var(--border-color)]">
+                Prezzo finito omnicomprensivo, senza costi nascosti.
               </p>
             </div>
-          </div>
 
-          {/* Accordion B2B / Sponsor / Partnership */}
-          <details className="group mt-6 max-w-2xl mx-auto rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-all text-left overflow-hidden">
-            <summary className="flex items-center justify-between p-4 sm:px-5 cursor-pointer list-none select-none text-sky-600 dark:text-sky-400 hover:opacity-80 [&::-webkit-details-marker]:hidden">
-              <div className="flex items-center space-x-2.5 font-semibold text-xs sm:text-sm">
-                <Building2 className="w-4 h-4 shrink-0" />
-                <span>Sei un&apos;azienda, un polo di innovazione o un team L&amp;D?</span>
+            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-sky-500/40 relative flex flex-col justify-between">
+              <div className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-bold text-xs uppercase shadow-sm">
+                Budget Formazione 2026
               </div>
-              <ChevronDown className="w-4 h-4 shrink-0 text-[var(--text-muted)] group-open:rotate-180 transition-transform duration-200" />
-            </summary>
-            <div className="px-5 pb-5 pt-2 space-y-3 border-t border-[var(--border-color)] text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              <p>
-                Sono disponibili <strong>pacchetti team B2B dedicati</strong> (iscrizione agevolata per 2 o più colleghi con fatturazione aziendale) e un numero limitato di <strong>slot di Partnership &amp; Sponsorship</strong> per legare il vostro brand all&apos;evento, finanziare borse di studio per talenti e portare una sfida reale del vostro contesto nel laboratorio di co-design della domenica.
-              </p>
               <div>
+                <div className="text-xs uppercase font-bold text-sky-600 dark:text-sky-400 mb-1">Aziende, Team &amp; P.IVA</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-[var(--text-main)] leading-tight pt-1">
+                  Fattura entro il 31/12
+                </div>
+                <p className="text-xs text-[var(--text-muted)] mt-3 leading-relaxed">
+                  Possibilità di emettere <strong>fattura immediata su esercizio 2026</strong> (esente IVA) per partecipare a gennaio 2027. Disponibili inoltre <strong>pacchetti team dedicati</strong> per 2 o più colleghi e slot di Partnership aziendale.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-[var(--border-color)]">
                 <a
-                  href="mailto:alan.mattiassi@gmail.com?subject=Partnership%20Aziendale%20Masterclass"
-                  className="inline-flex items-center space-x-1.5 font-semibold text-sky-600 dark:text-sky-400 hover:underline underline-offset-4 transition-colors"
+                  href="mailto:alan.mattiassi@gmail.com?subject=Iscrizione%20Aziendale%20%2F%20Budget%202026%20-%20Masterclass%20Psicologia%20del%20Gioco"
+                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline underline-offset-4 transition-colors"
                 >
-                  <span>Richiedi i dettagli per aziende e partnership &rarr;</span>
+                  <span>Richiedi fatturazione 2026 o pacchetto team &rarr;</span>
                 </a>
               </div>
             </div>
-          </details>
+          </div>
+
+          {/* Nota Location & Conferma */}
+          <div className="mt-6 max-w-3xl mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 sm:p-5 text-left text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed flex items-start space-x-3">
+            <MapPin className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <div>
+              <strong className="text-[var(--text-main)]">Masterclass confermata al 100% &amp; scelta della sede:</strong>{" "}
+              l&apos;aula di Gennaio 2027 è già confermata e sostenibile, quindi puoi organizzare il tuo viaggio in totale tranquillità. Siamo in fase di definizione tra le location più curate dell&apos;area Udine/Pordenone (facilmente raggiungibili anche in treno) e comunicheremo l&apos;indirizzo esatto e le convenzioni alberghiere direttamente agli iscritti.
+            </div>
+          </div>
         </div>
       </section>
 

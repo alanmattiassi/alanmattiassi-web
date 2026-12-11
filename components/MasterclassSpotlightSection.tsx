@@ -41,14 +41,14 @@ export default function MasterclassSpotlightSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content (8 cols) */}
             <div className="lg:col-span-8 space-y-6 text-left">
-              {/* Eyebrow badge: Prelazione e data apertura pubblica */}
+              {/* Eyebrow badge: Edizione confermata */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-                  <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                <span className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span>
                     {isEn
-                      ? "PUBLIC REGISTRATION OPEN • OVER 50% OF SEATS CONFIRMED"
-                      : "ISCRIZIONI PUBBLICHE APERTE • PIÙ DEL 50% DELL'AULA CONFERMATO"}
+                      ? "CONFIRMED EDITION • LAST 6 PUBLIC SEATS AVAILABLE"
+                      : "EDIZIONE CONFERMATA • ULTIMI 6 POSTI APERTI AL PUBBLICO"}
                   </span>
                 </span>
               </div>
@@ -69,12 +69,12 @@ export default function MasterclassSpotlightSection() {
                   {isEn ? (
                     <>
                       From the workings of the playing mind to the design of game-based activities for training, corporate, and educational settings.
-                      An intensive weekend with a strictly capped cohort (max 18 attendees, minimum quorum 12) to master the psychological mechanisms of play applied to your real professional context.
+                      An officially confirmed intensive weekend with a strictly capped cohort (max 18 attendees) to master the psychological mechanisms of play applied to your real professional context.
                     </>
                   ) : (
                     <>
                       Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi.
-                      Un fine settimana intensivo a numero chiuso (max 18 iscritti, la classe parte con 12) per padroneggiare i meccanismi psicologici del gioco applicato al tuo contesto professionale.
+                      Un fine settimana intensivo ufficialmente confermato e a numero chiuso (max 18 iscritti) per padroneggiare i meccanismi psicologici del gioco applicato al tuo contesto professionale.
                     </>
                   )}
                 </p>
@@ -143,9 +143,9 @@ export default function MasterclassSpotlightSection() {
                   <Users className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
                   <span>{isEn ? "Max 18 attendees" : "Massimo 18 partecipanti"}</span>
                 </span>
-                <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
+                <span className="inline-flex items-center space-x-1.5 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/30 font-semibold text-emerald-700 dark:text-emerald-300">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>{isEn ? "Starts with 12 signups" : "Si parte con 12 iscrizioni"}</span>
+                  <span>{isEn ? "Confirmed edition" : "Edizione confermata"}</span>
                 </span>
                 <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
                   <Utensils className="w-3.5 h-3.5 text-teal-500 dark:text-teal-400" />
@@ -192,16 +192,16 @@ export default function MasterclassSpotlightSection() {
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400 pt-1">
+                  <p className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 pt-1">
                     {isEn
-                      ? "Early bird quota (490€) fully booked by Priority List."
-                      : "Posti a tariffa Early Bird (490€) esauriti."}
+                      ? "Confirmed edition • Last 6 public seats."
+                      : "Edizione confermata • Ultimi 6 posti pubblici."}
                   </p>
 
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                     {isEn
-                      ? "Over 50% of seats are already confirmed. Remaining seats open publicly at standard fee (max 18 attendees)."
-                      : "Più del 50% dell'aula è già confermato. Posti residui limitati a numero chiuso (max 18 iscritti)."}
+                      ? "The cohort is officially confirmed and runs 100%. Invoice available within Dec 31, 2026 for corporate training budgets."
+                      : "La Masterclass è confermata e parte in ogni caso. Possibilità di fatturazione entro il 31/12/2026 per aziende e P.IVA."}
                   </p>
                 </div>
 
@@ -220,7 +220,7 @@ export default function MasterclassSpotlightSection() {
                   </div>
                   <div className="flex items-start space-x-2">
                     <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                    <span>{isEn ? "Availability: Over 50% of seats confirmed (max 18)" : "Disponibilità: Più del 50% dell'aula confermato (max 18)"}</span>
+                    <span>{isEn ? "Availability: Last 6 public seats (max 18)" : "Disponibilità: Ultimi 6 posti pubblici (max 18)"}</span>
                   </div>
                 </div>
 
