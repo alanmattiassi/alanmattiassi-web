@@ -83,10 +83,10 @@ export default function MasterclassPage() {
         </p>
 
         {/* Presale Status & Pricing Box */}
-        <div className="inline-flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-amber-500/40 max-w-2xl mx-auto text-center space-y-3 shadow-lg">
+        <div className="inline-flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-amber-500/40 max-w-2xl mx-auto text-center space-y-3.5 shadow-lg">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
             <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            <span>Edizione Ufficialmente Confermata</span>
+            <span>Edizione in partenza</span>
           </div>
 
           <div className="flex items-baseline justify-center space-x-3 pt-0.5">
@@ -98,12 +98,20 @@ export default function MasterclassPage() {
             </span>
           </div>
 
-          <p className="text-xs sm:text-sm font-semibold text-[var(--text-main)]">
-            Ultimi 6 posti aperti al pubblico &bull; Fatturazione disponibile entro il 31 dicembre 2026 per aziende e P.IVA.
+          <p className="text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-300">
+            Ultimi 6 posti aperti al pubblico
           </p>
 
+          {/* Highlight Fatturazione 2026 */}
+          <div className="w-full max-w-xl mx-auto px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-200 flex items-center justify-center gap-2 shadow-sm">
+            <Building2 className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+            <span>
+              <strong>Budget 2026 (Aziende &amp; P.IVA):</strong> fatturazione disponibile entro il 31 dicembre 2026
+            </span>
+          </div>
+
           <p className="text-xs text-[var(--text-muted)] leading-relaxed max-w-lg">
-            La Masterclass è ufficialmente confermata e partirà in ogni caso il 23–24 Gennaio 2027 (max 18 iscritti totali). Stiamo definendo la sede definitiva tra le location più interessanti dell&apos;area Udine/Pordenone, comodamente raggiungibili anche in treno.
+            La Masterclass è ufficialmente confermata e partirà il 23–24 Gennaio 2027 (max 18 iscritti totali). Stiamo definendo la sede definitiva tra le location più interessanti dell&apos;area Udine/Pordenone, comodamente raggiungibili anche in treno.
           </p>
         </div>
 

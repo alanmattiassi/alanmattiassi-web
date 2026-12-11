@@ -102,13 +102,13 @@ export default function MasterclassCheckoutView() {
           <div className="space-y-1.5">
             <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
               <CheckCircle2 className="w-3 h-3" />
-              <span>Edizione Ufficialmente Confermata</span>
+              <span>Edizione in partenza</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
               Quota Ordinaria (Iscrizione Ufficiale)
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
-              Prezzo finito omnicomprensivo, esente IVA. Fatturazione disponibile anche entro il 31 dicembre 2026 per aziende e P.IVA.
+              Prezzo finito omnicomprensivo, esente IVA. Nessun costo nascosto.
             </p>
           </div>
 
@@ -119,6 +119,15 @@ export default function MasterclassCheckoutView() {
             <div className="text-xs text-[var(--text-subtle)]">
               Prezzo finito, esente IVA
             </div>
+          </div>
+        </div>
+
+        {/* Highlight Fatturazione 2026 */}
+        <div className="flex items-start space-x-3 p-4 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">
+          <Building className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <div>
+            <strong>Budget 2026 (Aziende &amp; P.IVA):</strong> è possibile richiedere la{" "}
+            <strong>fatturazione immediata entro il 31 dicembre 2026</strong> (esente IVA) per partecipare al weekend del 23–24 gennaio 2027.
           </div>
         </div>
 
