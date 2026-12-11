@@ -66,8 +66,8 @@ export default function MasterclassCheckoutView() {
 
       {/* Header */}
       <div className="text-center space-y-4">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
+          <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
           <span>EDIZIONE CONFERMATA • ULTIMI 6 POSTI APERTI AL PUBBLICO</span>
         </div>
 
@@ -100,9 +100,9 @@ export default function MasterclassCheckoutView() {
       <div className="rounded-3xl bg-[var(--bg-card)] border-2 border-amber-500/40 p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-color)] pb-6">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
               <CheckCircle2 className="w-3 h-3" />
-              <span>Edizione Confermata • Si parte al 100%</span>
+              <span>Edizione Ufficialmente Confermata</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
               Quota Ordinaria (Iscrizione Ufficiale)
@@ -123,8 +123,8 @@ export default function MasterclassCheckoutView() {
         </div>
 
         {/* Vincolo disponibilità */}
-        <div className="flex items-start space-x-3 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-[var(--text-muted)] leading-relaxed">
-          <AlertCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+        <div className="flex items-start space-x-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-[var(--text-muted)] leading-relaxed">
+          <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div>
             <strong className="text-[var(--text-main)] font-semibold">
               Edizione confermata &bull; Ultimi 6 posti aperti al pubblico.

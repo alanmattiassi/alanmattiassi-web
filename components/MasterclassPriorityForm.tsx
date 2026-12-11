@@ -115,7 +115,7 @@ export default function MasterclassPriorityForm() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-semibold">
               <Ticket className="w-3.5 h-3.5" />
               <span>EDIZIONE CONFERMATA: 23–24 GENNAIO 2027 &bull; ULTIMI 6 POSTI PUBBLICI</span>
             </div>

@@ -43,8 +43,8 @@ export default function MasterclassSpotlightSection() {
             <div className="lg:col-span-8 space-y-6 text-left">
               {/* Eyebrow badge: Edizione confermata */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                   <span>
                     {isEn
                       ? "CONFIRMED EDITION • LAST 6 PUBLIC SEATS AVAILABLE"
@@ -143,8 +143,8 @@ export default function MasterclassSpotlightSection() {
                   <Users className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
                   <span>{isEn ? "Max 18 attendees" : "Massimo 18 partecipanti"}</span>
                 </span>
-                <span className="inline-flex items-center space-x-1.5 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/30 font-semibold text-emerald-700 dark:text-emerald-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span className="inline-flex items-center space-x-1.5 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/30 font-semibold text-amber-700 dark:text-amber-400">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                   <span>{isEn ? "Confirmed edition" : "Edizione confermata"}</span>
                 </span>
                 <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
@@ -192,7 +192,7 @@ export default function MasterclassSpotlightSection() {
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 pt-1">
+                  <p className="text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400 pt-1">
                     {isEn
                       ? "Confirmed edition • Last 6 public seats."
                       : "Edizione confermata • Ultimi 6 posti pubblici."}
@@ -200,8 +200,8 @@ export default function MasterclassSpotlightSection() {
 
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                     {isEn
-                      ? "The cohort is officially confirmed and runs 100%. Invoice available within Dec 31, 2026 for corporate training budgets."
-                      : "La Masterclass è confermata e parte in ogni caso. Possibilità di fatturazione entro il 31/12/2026 per aziende e P.IVA."}
+                      ? "The edition is officially confirmed. Invoice available within Dec 31, 2026 for corporate training budgets."
+                      : "L'edizione è ufficialmente confermata. Possibilità di fatturazione entro il 31/12/2026 per aziende e P.IVA."}
                   </p>
                 </div>
 

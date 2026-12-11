@@ -61,8 +61,8 @@ export default function MasterclassPage() {
     <div className="py-12 sm:py-20 space-y-24 bg-[var(--bg-canvas)] transition-colors">
       {/* 1. Hero Section */}
       <section className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-6">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
+          <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
           <span>EDIZIONE CONFERMATA &bull; ULTIMI 6 POSTI APERTI AL PUBBLICO</span>
         </div>
 
@@ -83,10 +83,10 @@ export default function MasterclassPage() {
         </p>
 
         {/* Presale Status & Pricing Box */}
-        <div className="inline-flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-emerald-500/40 max-w-2xl mx-auto text-center space-y-3 shadow-lg">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>Edizione Confermata • Si parte al 100%</span>
+        <div className="inline-flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-amber-500/40 max-w-2xl mx-auto text-center space-y-3 shadow-lg">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
+            <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+            <span>Edizione Ufficialmente Confermata</span>
           </div>
 
           <div className="flex items-baseline justify-center space-x-3 pt-0.5">
@@ -125,8 +125,8 @@ export default function MasterclassPage() {
             <Users className="w-4 h-4 text-rose-500 dark:text-rose-400" />
             <span>Massimo 18 partecipanti</span>
           </span>
-          <span className="inline-flex items-center space-x-1.5 bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/30 font-semibold text-emerald-700 dark:text-emerald-300">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <span className="inline-flex items-center space-x-1.5 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/30 font-semibold text-amber-700 dark:text-amber-400">
+            <CheckCircle2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />
             <span>Edizione confermata</span>
           </span>
           <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
@@ -611,11 +611,11 @@ export default function MasterclassPage() {
           </div>
 
           {/* Nota Location & Conferma */}
-          <div className="mt-6 max-w-3xl mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 sm:p-5 text-left text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed flex items-start space-x-3">
-            <MapPin className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <div className="mt-6 max-w-3xl mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 sm:p-5 text-left text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed flex items-start space-x-3">
+            <MapPin className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div>
-              <strong className="text-[var(--text-main)]">Masterclass confermata al 100% &amp; scelta della sede:</strong>{" "}
-              l&apos;aula di Gennaio 2027 è già confermata e sostenibile, quindi puoi organizzare il tuo viaggio in totale tranquillità. Siamo in fase di definizione tra le location più curate dell&apos;area Udine/Pordenone (facilmente raggiungibili anche in treno) e comunicheremo l&apos;indirizzo esatto e le convenzioni alberghiere direttamente agli iscritti.
+              <strong className="text-[var(--text-main)]">Edizione confermata &amp; scelta della sede:</strong>{" "}
+              l&apos;aula di Gennaio 2027 è ufficialmente confermata, consentendoti di pianificare viaggio e soggiorno con piena serenità. Stiamo definendo la sede definitiva tra le location più curate dell&apos;area Udine/Pordenone (facilmente raggiungibili anche in treno) e comunicheremo l&apos;indirizzo esatto e le convenzioni alberghiere direttamente agli iscritti.
             </div>
           </div>
         </div>
