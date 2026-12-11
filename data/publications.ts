@@ -72,6 +72,19 @@ export const publications: Publication[] = [
     "area_tematica": "Psicologia Cognitiva & Grandi Campioni Globali (PSA)"
   },
   {
+    "id": "PUB-2025-BGRM",
+    "anno": 2025,
+    "autori": "Mattiassi, A. D. A.",
+    "titolo": "Psicologia del gioco applicata al design dei giochi da tavolo",
+    "sede_editoriale": "Board Game Research Meeting 2024 – Atti del convegno (RCASB – Research Culture And Science Books series)",
+    "volume_issue_pp": "ISBN: 978-88-99513-27-6, pp. 18-26",
+    "doi_link": "https://doi.org/10.23738/RCASB.014",
+    "publisher_url": "https://www.rcasb.eu/index.php/RCASB/catalog/book/14",
+    "tipologia": "Conference Proceedings (Open Access)",
+    "area_tematica": "Psicologia del Gioco & Design dei Giochi da Tavolo",
+    "in_anteprima": true
+  },
+  {
     "id": "PUB-02",
     "anno": 2025,
     "autori": "Kowal, M., Sorokowski, P., Gjoneska, B., Pisanski, K., Pfuhl, G., Aguilar, L., ... Mattiassi, A.D.A, …, & Zumárraga-Espinosa, M.",
