@@ -29,11 +29,11 @@ import MasterclassPriorityForm from "@/components/MasterclassPriorityForm";
 export const metadata: Metadata = {
   title: "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo | Alan Mattiassi, PhD",
   description:
-    "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Weekend intensivo 23–24 Gennaio 2027 in Friuli (max 18 iscritti) con Alan Mattiassi, PhD. Posti residui disponibili a Quota Ordinaria (750€).",
+    "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Weekend intensivo 23–24 Gennaio 2027 in Friuli (max 18 iscritti) con Alan Mattiassi, PhD. Edizione confermata, ultimi 6 posti aperti al pubblico (750€).",
   openGraph: {
     title: "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo",
     description:
-      "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Weekend intensivo 23–24 Gennaio 2027 con Alan Mattiassi, PhD. Posti residui disponibili a Quota Ordinaria (750€).",
+      "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Weekend intensivo 23–24 Gennaio 2027 con Alan Mattiassi, PhD. Edizione confermata, ultimi 6 posti aperti al pubblico (750€).",
     url: "https://alanmattiassi.com/masterclass-psicologia-del-gioco",
     siteName: "Alan Mattiassi, PhD",
     locale: "it_IT",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo",
     description:
-      "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Quota Ordinaria a 750€.",
+      "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Edizione confermata (750€).",
     images: ["/images/profiloam.jpg"],
   },
 };
@@ -94,7 +94,7 @@ export default function MasterclassPage() {
               750€
             </span>
             <span className="text-xs uppercase font-bold text-[var(--text-muted)]">
-              Quota Ordinaria (Esente IVA)
+              Esente IVA
             </span>
           </div>
 

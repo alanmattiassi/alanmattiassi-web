@@ -105,7 +105,7 @@ export default function MasterclassCheckoutView() {
               <span>Edizione in partenza</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
-              Quota Ordinaria (Iscrizione Ufficiale)
+              Quota di Iscrizione
             </h2>
             <p className="text-xs text-[var(--text-muted)]">
               Prezzo finito omnicomprensivo, esente IVA. Nessun costo nascosto.

@@ -86,7 +86,7 @@ export default function MasterclassPriorityForm() {
             {formData.choice === "Iscrizione alla Masterclass (750€)" && (
               <>
                 Abbiamo registrato la tua iscrizione per il{" "}
-                <strong className="text-[var(--text-main)] font-semibold">23–24 Gennaio 2027 a Quota Ordinaria (750€)</strong>.
+                <strong className="text-[var(--text-main)] font-semibold">23–24 Gennaio 2027 (750€)</strong>.
                 Riceverai a breve un&apos;email personale con la conferma del posto e le istruzioni operative.
               </>
             )}
@@ -123,7 +123,7 @@ export default function MasterclassPriorityForm() {
               Partecipa alla Masterclass in Psicologia del Gioco
             </h3>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              L&apos;edizione di gennaio è ufficialmente confermata e partirà in ogni caso. Puoi prenotare uno degli ultimi 6 posti aperti al pubblico (Quota Ordinaria 750€, esente IVA), richiedere un pacchetto aziendale B2B con fattura entro il 31 dicembre 2026, oppure segnalare interesse per la 2ª Edizione.
+              L&apos;edizione di gennaio è ufficialmente confermata. Puoi prenotare uno degli ultimi 6 posti aperti al pubblico (750€, esente IVA), richiedere un pacchetto aziendale B2B con fattura entro il 31 dicembre 2026, oppure segnalare interesse per la 2ª Edizione.
             </p>
           </div>
 
@@ -190,7 +190,7 @@ export default function MasterclassPriorityForm() {
             <div className="space-y-2 text-xs sm:text-sm text-[var(--text-muted)]">
               {[
                 {
-                  label: "Iscriviti alla Masterclass (Quota Ordinaria 750€)",
+                  label: "Iscriviti alla Masterclass (750€)",
                   desc: "Edizione confermata il 23–24 Gennaio 2027 in Friuli (ultimi 6 posti aperti al pubblico, max 18 totali). Fatturabile anche entro il 31/12/2026.",
                   val: "Iscrizione alla Masterclass (750€)",
                 },
