@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<base href="/zanca/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Valore del Gioco — Dott. Alan Mattiassi | Sacile 16 Dicembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+:root {
+  /* Flyer-harmonized editorial palette */
+  --bg: #F5F2EA;
+  --bg-card: #FFFFFF;
+  --bg-tint: #EAE5D9;
+  --forest: #1C6845;
+  --forest-dark: #12462E;
+  --sage: #A7C3BB;
+  --sage-soft: #DCEAE5;
+  --ink: #171B18;
+  --ink-muted: #525B55;
+  --analog: #B85428;
+  --analog-soft: #F7E5DC;
+  --rpg: #6E3FA3;
+  --rpg-soft: #EFE6FA;
+  --video: #1F4E6C;
+  --video-soft: #DFEDF5;
+  --dark-surface: #121815;
+  --dark-panel: rgba(18, 24, 21, 0.88);
+  --border: rgba(23, 27, 24, 0.11);
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* Responsive typography (clamp) */
+  --title-size: clamp(2rem, 5.2vw, 4.4rem);
+  --h2-size: clamp(1.5rem, 3.6vw, 3rem);
+  --h3-size: clamp(1.05rem, 2vw, 1.55rem);
+  --body-size: clamp(0.9rem, 1.35vw, 1.2rem);
+  --small-size: clamp(0.72rem, 0.95vw, 0.9rem);
+
+  --slide-padding: clamp(1.25rem, 3.8vw, 3.5rem);
+  --content-gap: clamp(0.8rem, 2vw, 2rem);
+  --element-gap: clamp(0.45rem, 1vw, 1rem);
+  --dock-height: 54px;
+}
+
+/* ===========================================
+   SLIDE ENGINE (100vh LOCKED, ZERO OVERFLOW)
+   =========================================== */
+#deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--slide-padding);
+  padding-bottom: calc(var(--dock-height) + clamp(0.8rem, 2vh, 1.6rem));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.992);
+  transition: opacity 0.36s cubic-bezier(.22,1,.36,1), transform 0.36s cubic-bezier(.22,1,.36,1), visibility 0s linear 0.36s;
+  background: var(--bg);
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.38s cubic-bezier(.22,1,.36,1), transform 0.38s cubic-bezier(.22,1,.36,1), visibility 0s linear 0s;
+  z-index: 2;
+}
+
+/* Subtle paper grain & warm ambient glow */
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(167, 195, 187, 0.32), transparent 44%),
+    radial-gradient(circle at 10% 90%, rgba(28, 104, 69, 0.08), transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide > * { position: relative; z-index: 1; }
+
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  overflow: hidden;
+  gap: var(--content-gap);
+}
+
+/* Dark visual slide variant */
+.slide.slide-dark {
+  background: var(--dark-surface);
+  color: #F4F5F2;
+  padding: 0;
+  padding-bottom: var(--dock-height);
+}
+.slide.slide-dark::before { display: none; }
+
+/* ===========================================
+   HEADER / MODULE TAGS & BADGES
+   =========================================== */
+.slide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(0.5rem, 1.5vh, 1.2rem);
+  flex-shrink: 0;
+}
+
+.mod-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  font-size: var(--small-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--sage-soft);
+  color: var(--forest-dark);
+  border: 1px solid rgba(28, 104, 69, 0.2);
+}
+
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: var(--small-size);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.type-analog { background: var(--analog-soft); color: var(--analog); border: 1px solid rgba(184,84,40,0.28); }
+.type-rpg    { background: var(--rpg-soft); color: var(--rpg); border: 1px solid rgba(110,63,163,0.28); }
+.type-video  { background: var(--video-soft); color: var(--video); border: 1px solid rgba(31,78,108,0.28); }
+.type-hybrid { background: #FDF0D5; color: #8A5200; border: 1px solid rgba(138,82,0,0.28); }
+
+/* ===========================================
+   SLIDE 1: COVER
+   =========================================== */
+.cover-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  max-height: 100%;
+}
+
+.cover-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--small-size);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forest);
+  background: var(--sage-soft);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.8vw, 5.8rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--forest);
+  margin-bottom: clamp(0.8rem, 2vh, 1.4rem);
+}
+
+.cover-sub {
+  font-size: clamp(1.05rem, 1.9vw, 1.55rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+  max-width: 34ch;
+  margin-bottom: clamp(1.2rem, 3vh, 2.2rem);
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.4rem;
+  padding-top: clamp(0.8rem, 2vh, 1.3rem);
+  border-top: 2px solid rgba(28, 104, 69, 0.22);
+  font-size: var(--small-size);
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.cover-meta strong { color: var(--ink); }
+
+.cover-collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+  height: min(68vh, 520px);
+}
+.cover-collage img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(18, 36, 26, 0.14);
+  border: 3px solid #fff;
+}
+.cover-collage img:nth-child(2) { transform: translateY(10px); }
+.cover-collage img:nth-child(3) { transform: translateY(-6px); }
+
+/* ===========================================
+   SLIDE 2: INTERACTIVE VISUAL HUB
+   =========================================== */
+.hub-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(0.8rem, 2vh, 1.6rem);
+}
+.hub-header h2 {
+  font-family: var(--font-display);
+  font-size: var(--h2-size);
+  color: var(--forest-dark);
+  line-height: 1.05;
+}
+.hub-header p {
+  font-size: var(--body-size);
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.hub-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(0.65rem, 1.4vw, 1.15rem);
+  min-height: 0;
+}
+
+.hub-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(0.9rem, 1.6vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+.hub-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--forest);
+  box-shadow: 0 16px 32px rgba(28, 104, 69, 0.14);
+}
+.hub-card.hub-gallery-card {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.hub-card.hub-gallery-card .hub-num,
+.hub-card.hub-gallery-card .hub-sub { color: rgba(255,255,255,0.82); }
+.hub-card.hub-gallery-card .hub-title { color: #fff; }
+
+.hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hub-num {
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  font-weight: 700;
+  color: var(--forest);
+  background: var(--sage-soft);
+  padding: 0.22rem 0.6rem;
+  border-radius: 8px;
+}
+.hub-gallery-card .hub-num {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+.hub-visited {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid rgba(28,104,69,0.28);
+}
+.hub-card.is-visited .hub-visited {
+  background: var(--forest);
+  border-color: var(--forest);
+}
+.hub-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.65vw, 1.42rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-top: 0.5rem;
+}
+.hub-sub {
+  font-size: clamp(0.75rem, 1vw, 0.92rem);
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-top: 0.35rem;
+  line-height: 1.3;
+}
+.hub-games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+.hub-games span {
+  font-size: clamp(0.66rem, 0.82vw, 0.78rem);
+  font-weight: 700;
+  padding: 0.18rem 0.52rem;
+  border-radius: 6px;
+  background: var(--bg-tint);
+  color: var(--ink);
+}
+.hub-gallery-card .hub-games span {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+/* ===========================================
+   CONCEPT SLIDES (BIG STATEMENT + 3 KEY POINTS)
+   =========================================== */
+.concept-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.2rem, 3.2vh, 2.6rem);
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.concept-statement {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 22ch;
+}
+.concept-statement em {
+  font-style: normal;
+  color: var(--forest);
+}
+
+.kp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.85rem, 1.8vw, 1.6rem);
+}
+
+.kp-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--forest);
+  border-radius: 18px;
+  padding: clamp(1.1rem, 2.2vw, 1.9rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: 0 10px 24px rgba(18, 36, 26, 0.05);
+}
+.kp-num {
+  font-family: var(--font-mono);
+  font-size: var(--small-size);
+  font-weight: 700;
+  color: var(--forest);
+}
+.kp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.9vw, 1.65rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.18;
+}
+.kp-desc {
+  font-size: var(--body-size);
+  color: var(--ink-muted);
+  line-height: 1.38;
+  font-weight: 500;
+}
+
+/* ===========================================
+   CASE STUDY SLIDES (VISUAL-DOMINANT SPLIT)
+   =========================================== */
+.case-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.52fr 0.88fr;
+  height: 100%;
+  min-height: 0;
+}
+
+.case-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0A0E0C;
+}
+.case-media img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(.22,1,.36,1);
+}
+.slide.active .case-media img {
+  transform: scale(1.02);
+}
+.case-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 78%, rgba(18, 24, 21, 0.65) 100%);
+  pointer-events: none;
+}
+
+/* Dual 9:16 diptych for vertical DIVENTI video frames */
+.case-diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #0A0E0C;
+  height: 100%;
+  width: 100%;
+}
+.case-diptych img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ===========================================
+   FINAL ECOSYSTEM SLIDE (5 CARDS, 100vh FIT)
+   =========================================== */
+.eco-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(0.75rem, 1.8vh, 1.4rem);
+  flex-shrink: 0;
+}
+.eco-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  font-weight: 900;
+  color: var(--forest-dark);
+  line-height: 1.05;
+}
+.eco-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 1.15fr 0.85fr;
+  gap: clamp(0.65rem, 1.3vw, 1.1rem);
+}
+.eco-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(0.85rem, 1.5vw, 1.3rem);
+  display: flex;
+  gap: clamp(0.75rem, 1.3vw, 1.15rem);
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(18, 36, 26, 0.05);
+}
+.eco-span-3 { grid-column: span 3; }
+.eco-span-2 { grid-column: span 2; }
+.eco-card.eco-featured {
+  background: linear-gradient(135deg, #164F35 0%, #103A27 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.eco-card.eco-featured .eco-kicker { color: var(--sage); }
+.eco-card.eco-featured .eco-title { color: #fff; }
+.eco-card.eco-featured .eco-sub { color: rgba(255,255,255,0.84); }
+.eco-card.eco-featured .eco-meta { color: var(--sage); }
+
+.eco-thumb {
+  height: 100%;
+  max-height: min(26vh, 210px);
+  width: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+.eco-qr {
+  width: clamp(86px, 11vw, 132px);
+  height: clamp(86px, 11vw, 132px);
+  background: #fff;
+  padding: 6px;
+  border-radius: 12px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.eco-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+.eco-kicker {
+  font-family: var(--font-mono);
+  font-size: clamp(0.64rem, 0.8vw, 0.76rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--forest);
+}
+.eco-title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.55vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.eco-sub {
+  font-size: clamp(0.76rem, 0.98vw, 0.92rem);
+  color: var(--ink-muted);
+  line-height: 1.3;
+  font-weight: 500;
+}
+.eco-meta {
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 0.9vw, 0.86rem);
+  font-weight: 700;
+  color: var(--forest-dark);
+  margin-top: 0.2rem;
+}
+
+.case-panel {
+  background: var(--dark-surface);
+  color: #F4F5F2;
+  padding: clamp(1.4rem, 3vw, 2.8rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.9rem, 2.2vh, 1.7rem);
+  overflow: hidden;
+}
+
+.case-mod-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 0.85vw, 0.82rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 700;
+}
+
+.case-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.04;
+  color: #FFFFFF;
+}
+
+.case-subtitle {
+  font-size: var(--small-size);
+  color: #B4C0B9;
+  font-weight: 600;
+}
+
+.case-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 1.5vh, 1.15rem);
+  margin-top: 0.25rem;
+}
+.case-points li {
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3.5px solid var(--sage);
+  padding: clamp(0.65rem, 1.3vh, 1rem) clamp(0.85rem, 1.4vw, 1.2rem);
+  border-radius: 0 12px 12px 0;
+}
+.case-points li strong {
+  display: block;
+  font-size: clamp(0.95rem, 1.35vw, 1.22rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 0.15rem;
+}
+.case-points li span {
+  display: block;
+  font-size: clamp(0.78rem, 1.05vw, 0.98rem);
+  color: #C7D1CB;
+  line-height: 1.32;
+}
+
+.case-prompt {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  font-size: clamp(0.78rem, 1vw, 0.94rem);
+  color: var(--sage);
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ===========================================
+   CLOSING SLIDE
+   =========================================== */
+.closing-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(1rem, 2.4vh, 2rem);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.closing-quote {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  font-weight: 900;
+  color: var(--forest);
+  line-height: 1.05;
+}
+.closing-sub {
+  font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+  color: var(--ink-muted);
+  font-weight: 500;
+  max-width: 38ch;
+}
+.closing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.closing-chip {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  font-size: var(--body-size);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ===========================================
+   BOTTOM PRESENTER DOCK (SUBTLE, ALWAYS READY)
+   =========================================== */
+#dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--dock-height);
+  background: rgba(245, 242, 234, 0.92);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(0.8rem, 2vw, 1.8rem);
+  z-index: 40;
+  gap: 0.75rem;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+body.on-dark #dock {
+  background: rgba(14, 19, 16, 0.92);
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: #F4F5F2;
+}
+
+.dock-left, .dock-center, .dock-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dock-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.4rem 0.78rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.18s ease;
+}
+body.on-dark .dock-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #EEF2EF;
+}
+.dock-btn:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+.dock-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.75;
+  padding: 0.06rem 0.32rem;
+  border-radius: 4px;
+  background: rgba(0,0,0,0.08);
+}
+body.on-dark .dock-btn kbd {
+  background: rgba(255,255,255,0.14);
+}
+
+.dock-status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 0 0.4rem;
+}
+body.on-dark .dock-status { color: #B4C0B9; }
+
+/* ===========================================
+   OVERLAYS: MODULE MAP (M) & CASE GALLERY (G)
+   =========================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 21, 18, 0.88);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.2rem, 3vw, 2.6rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+  color: #F4F5F2;
+  overflow-y: auto;
+}
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.24s ease, visibility 0s linear 0s;
+}
+
+.overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  flex-wrap: wrap;
+}
+.overlay-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+}
+.overlay-close {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.overlay-close:hover { background: var(--forest); border-color: var(--forest); }
+
+/* Module Map Grid */
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.map-mod {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.map-mod-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--sage);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.map-slide-btn {
+  text-align: left;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid transparent;
+  color: #EAEFEA;
+  padding: 0.48rem 0.7rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: all 0.16s ease;
+}
+.map-slide-btn:hover {
+  background: var(--forest);
+  color: #fff;
+}
+.map-slide-btn.is-current {
+  border-color: var(--sage);
+  background: rgba(28, 104, 69, 0.55);
+}
+.map-slide-btn.is-visited::after {
+  content: "●";
+  color: var(--sage);
+  font-size: 0.7rem;
+}
+
+/* Case Study Gallery Grid */
+.gallery-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #E7ECE8;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 1rem;
+}
+.gallery-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  text-align: left;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sage);
+}
+.gallery-card img {
+  width: 100%;
+  height: 124px;
+  max-height: none;
+  object-fit: cover;
+  display: block;
+}
+.gallery-card-body {
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.gallery-card-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sage);
+}
+.gallery-card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.gallery-card-theme {
+  font-size: 0.76rem;
+  color: #B7C2BC;
+}
+
+/* ===========================================
+   BLACKOUT SCREEN (B)
+   =========================================== */
+#blackout {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #0D1410;
+  color: rgba(167, 195, 187, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  cursor: pointer;
+}
+#blackout.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+#blackout strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
+  font-weight: 700;
+  color: rgba(245, 242, 234, 0.25);
+}
+#blackout span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* ===========================================
+   RESPONSIVE BREAKPOINTS
+   =========================================== */
+@media (max-height: 700px) {
+  :root {
+    --slide-padding: clamp(0.85rem, 2.8vw, 2rem);
+    --content-gap: clamp(0.5rem, 1.5vw, 1.1rem);
+  }
+}
+@media (max-width: 960px) {
+  .cover-grid, .case-layout { grid-template-columns: 1fr; }
+  .cover-collage { display: none; }
+  .case-media { height: 46vh; }
+  .hub-grid { grid-template-columns: repeat(2, 1fr); }
+  .kp-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.12s !important; }
+}
+</style>
+</head>
+<body>
+
+<main id="deck">
+
+  <!-- =========================================================
+       SLIDE 0: COVER
+       ========================================================= -->
+  <section class="slide active" data-mod="0" data-mod-name="Intro & Hub" data-title="Copertina — Il Valore del Gioco">
+    <div class="cover-grid">
+      <div>
+        <div class="cover-kicker">Mercoledì 16 Dicembre 2026 · Sacile</div>
+        <h1 class="cover-title">IL VALORE<br>DEL GIOCO</h1>
+        <p class="cover-sub">Conferenza sul valore socio-educativo del gioco di ruolo, da tavolo e digitale.</p>
+        <div class="cover-meta">
+          <span><strong>Dott. Alan Mattiassi</strong> · Psicologo del gioco, ricercatore, formatore</span>
+          <span><strong>Centro Giovani Zanca</strong> · Educatori, insegnanti, genitori</span>
+        </div>
+      </div>
+      <div class="cover-collage" aria-hidden="true">
+        <img src="images/catan.jpg" alt="Catan">
+        <img src="images/diventi_table.jpg" alt="Sessione D&amp;D DIVENTI">
+        <img src="images/minecraft.jpg" alt="Minecraft a scuola">
+        <img src="images/pandemic.jpg" alt="Pandemic">
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SLIDE 1: HUB INTERATTIVO ("DOVE ANDIAMO?")
+       ========================================================= -->
+  <section class="slide" data-mod="0" data-mod-name="Intro & Hub" data-title="Hub — Scegli il Percorso">
+    <div class="hub-header">
+      <div>
+        <div class="mod-pill">Mappa Aperta · Navigazione a Braccio</div>
+        <h2 style="margin-top:0.5rem;">Da dove partiamo oggi?</h2>
+      </div>
+      <p>Clicca un modulo (o premi <strong>1–7</strong>) · <strong>G</strong> per i 15 Casi Studio</p>
+    </div>
+
+    <div class="hub-grid">
+      <button class="hub-card" data-jump-mod="1">
+        <div class="hub-top"><span class="hub-num">MOD 1</span><span class="hub-visited"></span></div>
+        <div>
+          <div class="hub-title">Che cos'è davvero il gioco?</div>
+          <div class="hub-sub">Evoluzione, obiettivi lusori, spazio sicuro</div>
+          <div class="hub-games"><span>Scacchi</span><span>Portal 2</span></div>
+        </div>
+      </button>
+
+      <button class="hub-card" data-jump-mod="2">
+        <div class="hub-top"><span class="hub-num">MOD 2</span><span class="hub-visited"></span></div>
+        <div>
+          <div class="hub-title">Tavolo &amp; Laboratorio Sociale</div>
+          <div class="hub-sub">Cooperazione, conflitto, negoziazione</div>
+          <div class="hub-games"><span>Pandemic</span><span>Catan</span><span>Ticket to Ride</span></div>
+        </div>
+      </button>
+
+      <button class="hub-card" data-jump-mod="3">
+        <div class="hub-top"><span class="hub-num">MOD 3</span><span class="hub-visited"></span></div>
+        <div>
+          <div class="hub-title">Identità &amp; Gioco di Ruolo</div>
+          <div class="hub-sub">Maschera protetta, narrazione, corpo</div>
+          <div class="hub-games"><span>D&amp;D</span><span>LARP</span></div>
+        </div>
+      </button>
+
+      <button class="hub-card" data-jump-mod="4">
+        <div class="hub-top"><span class="hub-num">MOD 4</span><span class="hub-visited"></span></div>
+        <div>
+          <div class="hub-title">Agenzia &amp; Mondi Aperti</div>
+          <div class="hub-sub">Creatività, cooperazione, autonomia</div>
+          <div class="hub-games"><span>Minecraft</span><span>Stardew Valley</span><span>It Takes Two</span></div>
+        </div>
+      </button>
+
+      <button class="hub-card" data-jump-mod="5">
+        <div class="hub-top"><span class="hub-num">MOD 5</span><span class="hub-visited"></span></div>
+        <div>
+          <div class="hub-title">Errore, Fatica &amp; Flusso</div>
+          <div class="hub-sub">Perché amano faticare nei giochi</div>
+          <div class="hub-games"><span>Celeste</span><span>Elden Ring</span></div>
+        </div>
+      </button>
+
+      <button class="hub-card" data-jump-mod="6">
+        <div class="hub-top"><span class="hub-num">MOD 6</span><span class="hub-visited"></span></div>
+        <div>
+          <div class="hub-title">Scelte Morali &amp; Empatia</div>
+          <div class="hub-sub">Dilemmi etici e sistemi complessi</div>
+          <div class="hub-games"><span>Papers, Please</span><span>Life is Strange</span><span>This War of Mine</span></div>
+        </div>
+      </button>
+
+      <button class="hub-card" data-jump-mod="7">
+        <div class="hub-top"><span class="hub-num">MOD 7</span><span class="hub-visited"></span></div>
+        <div>
+          <div class="hub-title">Il Ruolo dell'Adulto</div>
+          <div class="hub-sub">Mediazione, co-play e Debriefing</div>
+          <div class="hub-games"><span>Genitori</span><span>Insegnanti</span><span>Educatori</span></div>
+        </div>
+      </button>
+
+      <button class="hub-card hub-gallery-card" id="hubOpenGallery">
+        <div class="hub-top"><span class="hub-num">TASTO G</span></div>
+        <div>
+          <div class="hub-title">Galleria Casi Studio</div>
+          <div class="hub-sub">Salta subito a uno dei 15 giochi reali</div>
+          <div class="hub-games"><span>6 Analogici / GdR</span><span>9 Videogiochi</span></div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULO 1: CHE COSA È DAVVERO IL GIOCO?
+       ========================================================= -->
+  <section class="slide" data-mod="1" data-mod-name="1 · Cos'è il Gioco" data-title="M1 · La palestra della realtà">
+    <div class="slide-top">
+      <span class="mod-pill">Modulo 1 · Cos'è davvero il gioco</span>
+    </div>
+    <div class="concept-wrap">
+      <h2 class="concept-statement">Il gioco non è l'opposto della realtà.<br>È la sua <em>palestra protetta</em>.</h2>
+      <div class="kp-grid">
+        <div class="kp-card">
+          <span class="kp-num">01</span>
+          <div class="kp-title">Errore a basso costo</div>
+          <div class="kp-desc">Biologicamente, giocare serve a sbagliare senza rischi vitali.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">02</span>
+          <div class="kp-title">Obiettivi lusori</div>
+          <div class="kp-desc">Accettare volontariamente ostacoli non necessari per il piacere di superarli.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">03</span>
+          <div class="kp-title">Spazio di sperimentazione</div>
+          <div class="kp-desc">Regole condivise che rendono sicuro provare strategie e ruoli nuovi.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 1: SCACCHI -->
+  <section class="slide slide-dark" data-mod="1" data-mod-name="1 · Cos'è il Gioco" data-title="Caso · Scacchi" data-case="true" data-cat="analog" data-img="images/scacchi.jpg" data-theme="Pianificazione e regole condivise">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/scacchi.jpg" alt="Ragazzi che giocano a scacchi"></div>
+      <div class="case-panel">
+        <div>
+          <span class="type-badge type-analog">Gioco da Tavolo</span>
+        </div>
+        <div>
+          <div class="case-mod-label">Modulo 1 · Cos'è il gioco</div>
+          <h2 class="case-title">Scacchi</h2>
+          <div class="case-subtitle">Informazione perfetta · Strategia astratta</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Inibizione dell'impulso</strong><span>Fermarsi a simulare prima di agire.</span></li>
+          <li><strong>Regole minime, profondità enorme</strong><span>Il vincolo non uccide la libertà: la genera.</span></li>
+          <li><strong>Rito sociale universale</strong><span>Un linguaggio comune oltre età e cultura.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 2: PORTAL 2 -->
+  <section class="slide slide-dark" data-mod="1" data-mod-name="1 · Cos'è il Gioco" data-title="Caso · Portal 2" data-case="true" data-cat="video" data-img="images/portal2.jpg" data-theme="Apprendimento per scoperta">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/portal2.jpg" alt="Portal 2"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-video">Videogioco</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 1 · Cos'è il gioco</div>
+          <h2 class="case-title">Portal 2</h2>
+          <div class="case-subtitle">Puzzle spaziale · Valve</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Onboarding invisibile</strong><span>Insegna meccaniche complesse senza spiegazioni frontali.</span></li>
+          <li><strong>Imparare per ipotesi</strong><span>Provo, osservo il risultato, correggo il modello mentale.</span></li>
+          <li><strong>Pensiero laterale</strong><span>Riscrivere le regole dello spazio per trovare soluzioni.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULO 2: COOPERAZIONE, CONFLITTO & REGOLE (BOARD GAMES)
+       ========================================================= -->
+  <section class="slide" data-mod="2" data-mod-name="2 · Tavolo Sociale" data-title="M2 · Il tavolo come laboratorio">
+    <div class="slide-top">
+      <span class="mod-pill">Modulo 2 · Giochi da Tavolo</span>
+    </div>
+    <div class="concept-wrap">
+      <h2 class="concept-statement">Attorno a un tavolo si allena<br>la <em>convivenza reale</em>.</h2>
+      <div class="kp-grid">
+        <div class="kp-card">
+          <span class="kp-num">01</span>
+          <div class="kp-title">Regole negoziate</div>
+          <div class="kp-desc">Nessun computer fa da arbitro: il gruppo custodisce il patto.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">02</span>
+          <div class="kp-title">Gestione della sconfitta</div>
+          <div class="kp-desc">Frustrazione contenuta in un tempo finito e relazionale.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">03</span>
+          <div class="kp-title">Corpi e sguardi</div>
+          <div class="kp-desc">Lettura emotiva dell'altro, turni, attesa e diplomazia.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 3: PANDEMIC -->
+  <section class="slide slide-dark" data-mod="2" data-mod-name="2 · Tavolo Sociale" data-title="Caso · Pandemic" data-case="true" data-cat="analog" data-img="images/pandemic.jpg" data-theme="Cooperazione pura e ruoli asimmetrici">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/pandemic.jpg" alt="Pandemic board game"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-analog">Gioco da Tavolo Cooperativo</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 2 · Laboratorio sociale</div>
+          <h2 class="case-title">Pandemic</h2>
+          <div class="case-subtitle">Tutti contro il sistema · Matt Leacock</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Interdipendenza reale</strong><span>Si vince o si perde solo come squadra.</span></li>
+          <li><strong>Ruoli asimmetrici</strong><span>Ogni giocatore ha un talento unico: valorizza le differenze.</span></li>
+          <li><strong>Dinamica educativa chiave</strong><span>Osservare (e riequilibrare) il leader dominante (<em>Alpha Player</em>).</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 4: CATAN -->
+  <section class="slide slide-dark" data-mod="2" data-mod-name="2 · Tavolo Sociale" data-title="Caso · Catan" data-case="true" data-cat="analog" data-img="images/catan.jpg" data-theme="Negoziazione, scarsità e alleanze">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/catan.jpg" alt="Catan board game"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-analog">Gioco da Tavolo</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 2 · Laboratorio sociale</div>
+          <h2 class="case-title">Catan</h2>
+          <div class="case-subtitle">Scambio, risorse e diplomazia · Klaus Teuber</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Negoziazione attiva</strong><span>Nessuno basta a sé stesso: devi convincere e scambiare.</span></li>
+          <li><strong>Caso + Strategia</strong><span>Accettare l'imprevisto dei dadi senza perdere la rotta.</span></li>
+          <li><strong>Conflitto sano</strong><span>Competere con intensità restando alleati al tavolo.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 5: TICKET TO RIDE -->
+  <section class="slide slide-dark" data-mod="2" data-mod-name="2 · Tavolo Sociale" data-title="Caso · Ticket to Ride" data-case="true" data-cat="analog" data-img="images/ticket_to_ride.jpg" data-theme="Gioco intergenerazionale e pianificazione">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/ticket_to_ride.jpg" alt="Ticket to Ride"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-analog">Gioco da Tavolo Family</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 2 · Laboratorio sociale</div>
+          <h2 class="case-title">Ticket to Ride</h2>
+          <div class="case-subtitle">Ponte tra generazioni · Alan R. Moon</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Accessibilità immediata</strong><span>Regole in 3 minuti: bambini, ragazzi e adulti alla pari.</span></li>
+          <li><strong>Piano A e Piano B</strong><span>Riadattare il proprio obiettivo quando l'altro occupa la tratta.</span></li>
+          <li><strong>Tensione gentile</strong><span>Interazione indiretta che evita lo scontro frontale.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULO 3: IDENTITÀ, EMPATIA & NARRAZIONE (GdR & LARP)
+       ========================================================= -->
+  <section class="slide" data-mod="3" data-mod-name="3 · Gioco di Ruolo" data-title="M3 · Indossare un altro sguardo">
+    <div class="slide-top">
+      <span class="mod-pill">Modulo 3 · Gioco di Ruolo &amp; LARP</span>
+    </div>
+    <div class="concept-wrap">
+      <h2 class="concept-statement">Indossare un personaggio per<br><em>scoprire parti di sé</em>.</h2>
+      <div class="kp-grid">
+        <div class="kp-card">
+          <span class="kp-num">01</span>
+          <div class="kp-title">Distanza protetta</div>
+          <div class="kp-desc">"È il mio personaggio a scegliere": riduce la paura del giudizio.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">02</span>
+          <div class="kp-title">Co-creazione</div>
+          <div class="kp-desc">La storia non è scritta prima: nasce dall'ascolto reciproco.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">03</span>
+          <div class="kp-title">Empatia in prima persona</div>
+          <div class="kp-desc">Allenare prospettive diverse dalla propria in un contesto sicuro.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 6: DUNGEONS & DRAGONS (CON SCREENSHOT VIDEO DIVENTI) -->
+  <section class="slide slide-dark" data-mod="3" data-mod-name="3 · Gioco di Ruolo" data-title="Caso · Dungeons &amp; Dragons (DIVENTI)" data-case="true" data-cat="analog" data-img="images/diventi_table.jpg" data-theme="Problem solving narrativo e identità di gruppo">
+    <div class="case-layout">
+      <div class="case-media">
+        <div class="case-diptych">
+          <img src="images/diventi_table.jpg" alt="Sessione Dungeons &amp; Dragons — Progetto DIVENTI">
+          <img src="images/diventi_minis.jpg" alt="Miniature e mappa sul tavolo — Progetto DIVENTI">
+        </div>
+      </div>
+      <div class="case-panel">
+        <div><span class="type-badge type-rpg">Gioco di Ruolo · Progetto DIVENTI</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 3 · Identità &amp; Narrazione</div>
+          <h2 class="case-title">Dungeons &amp; Dragons</h2>
+          <div class="case-subtitle">Gioco di ruolo da tavolo (TTRPG) · Castello di Ragogna</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Problem solving aperto</strong><span>Nessuna soluzione pre-programmata: conta l'ingegno del gruppo.</span></li>
+          <li><strong>Voce ai più timidi</strong><span>Il personaggio offre un trampolino per esporsi in sicurezza.</span></li>
+          <li><strong>Responsabilità condivisa</strong><span>Ogni scelta trasforma il mondo per tutti gli altri.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 7: LARP -->
+  <section class="slide slide-dark" data-mod="3" data-mod-name="3 · Gioco di Ruolo" data-title="Caso · LARP / Edu-LARP" data-case="true" data-cat="analog" data-img="images/larp.jpg" data-theme="Apprendimento incarnato ed emozioni dal vivo">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/larp.jpg" alt="Gioco di ruolo dal vivo nel bosco"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-rpg">Gioco di Ruolo dal Vivo</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 3 · Identità &amp; Narrazione</div>
+          <h2 class="case-title">LARP &amp; Edu-LARP</h2>
+          <div class="case-subtitle">Live Action Role-Playing</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Apprendimento incarnato</strong><span>Corpo, voce, spazio: l'esperienza resta impressa in profondità.</span></li>
+          <li><strong>Regole di sicurezza</strong><span><em>Safety tools</em> espliciti per proteggere sempre la persona.</span></li>
+          <li><strong>Il valore del Debriefing</strong><span>Uscire dal ruolo per trasformare il vissuto in consapevolezza.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULO 4: AGENZIA, CREATIVITÀ & MONDI APERTI
+       ========================================================= -->
+  <section class="slide" data-mod="4" data-mod-name="4 · Mondi Aperti" data-title="M4 · Quando il giocatore è autore">
+    <div class="slide-top">
+      <span class="mod-pill">Modulo 4 · Videogiochi &amp; Agenzia</span>
+    </div>
+    <div class="concept-wrap">
+      <h2 class="concept-statement">Non consumatori passivi,<br>ma <em>autori di mondi</em>.</h2>
+      <div class="kp-grid">
+        <div class="kp-card">
+          <span class="kp-num">01</span>
+          <div class="kp-title">Motivazione intrinseca</div>
+          <div class="kp-desc">Autonomia, competenza e relazione: i tre motori dell'impegno.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">02</span>
+          <div class="kp-title">Progettazione condivisa</div>
+          <div class="kp-desc">Pianificare, dividersi i compiti e costruire insieme tra pari.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">03</span>
+          <div class="kp-title">Ponte analogico-digitale</div>
+          <div class="kp-desc">Le competenze sociali non cambiano natura davanti a uno schermo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 8: MINECRAFT -->
+  <section class="slide slide-dark" data-mod="4" data-mod-name="4 · Mondi Aperti" data-title="Caso · Minecraft" data-case="true" data-cat="video" data-img="images/minecraft.jpg" data-theme="Creatività spaziale e didattica attiva">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/minecraft.jpg" alt="Studenti che giocano a Minecraft a scuola"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-video">Videogioco Sandbox</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 4 · Agenzia &amp; Creatività</div>
+          <h2 class="case-title">Minecraft</h2>
+          <div class="case-subtitle">Il LEGO infinito · Mojang</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Nessun obiettivo imposto</strong><span>I ragazzi si danno progetti complessi in autonomia.</span></li>
+          <li><strong>Pensiero spaziale e logica</strong><span>Geometria, risorse, circuiti (Redstone) e storia ricostruita.</span></li>
+          <li><strong>Spazio di incontro</strong><span>Uno dei luoghi sociali più usati da preadolescenti e scuole.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 9: STARDEW VALLEY -->
+  <section class="slide slide-dark" data-mod="4" data-mod-name="4 · Mondi Aperti" data-title="Caso · Stardew Valley" data-case="true" data-cat="video" data-img="images/stardew_valley.jpg" data-theme="Slow play, cura e ritmi sostenibili">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/stardew_valley.jpg" alt="Stardew Valley"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-video">Videogioco Simulativo</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 4 · Agenzia &amp; Creatività</div>
+          <h2 class="case-title">Stardew Valley</h2>
+          <div class="case-subtitle">Cura, comunità e ritmo lento · ConcernedApe</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Oltre lo stereotipo</strong><span>Non tutti i videogiochi sono frenetici o competitivi.</span></li>
+          <li><strong>Gestione del tempo</strong><span>Stagioni, semina, pazienza e pianificazione quotidiana.</span></li>
+          <li><strong>Regolazione emotiva</strong><span>Spazio di decompressione, routine e senso di comunità.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 10: IT TAKES TWO -->
+  <section class="slide slide-dark" data-mod="4" data-mod-name="4 · Mondi Aperti" data-title="Caso · It Takes Two" data-case="true" data-cat="video" data-img="images/it_takes_two.jpg" data-theme="Cooperazione obbligatoria e dialogo">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/it_takes_two.jpg" alt="It Takes Two"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-video">Videogioco Co-Op</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 4 · Agenzia &amp; Creatività</div>
+          <h2 class="case-title">It Takes Two</h2>
+          <div class="case-subtitle">Solo in due · Hazelight Studios</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Impossibile giocare da soli</strong><span>Meccaniche asimmetriche che obbligano a sincronizzarsi.</span></li>
+          <li><strong>Comunicazione continua</strong><span>Senza parlarsi e ascoltarsi non si supera l'ostacolo.</span></li>
+          <li><strong>Co-play genitore–figlio</strong><span>Uno strumento straordinario per giocare <em>insieme</em> sul divano.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULO 5: ERRORE, FATICA & RESILIENZA (FLOW)
+       ========================================================= -->
+  <section class="slide" data-mod="5" data-mod-name="5 · Errore &amp; Flusso" data-title="M5 · Perché amano faticare">
+    <div class="slide-top">
+      <span class="mod-pill">Modulo 5 · Errore, Fatica &amp; Flusso</span>
+    </div>
+    <div class="concept-wrap">
+      <h2 class="concept-statement">I ragazzi non fuggono la fatica.<br>Fuggono la fatica <em>senza senso</em>.</h2>
+      <div class="kp-grid">
+        <div class="kp-card">
+          <span class="kp-num">01</span>
+          <div class="kp-title">Zona di Flusso</div>
+          <div class="kp-desc">Sfida calibrata sulle abilità: né noia, né panico.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">02</span>
+          <div class="kp-title">Feedback immediato</div>
+          <div class="kp-desc">Capire subito perché ho sbagliato e poterci riprovare ora.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">03</span>
+          <div class="kp-title">Errore = Informazione</div>
+          <div class="kp-desc">Nel gioco l'errore non è un'etichetta sulla persona, è un dato.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 11: CELESTE -->
+  <section class="slide slide-dark" data-mod="5" data-mod-name="5 · Errore &amp; Flusso" data-title="Caso · Celeste" data-case="true" data-cat="video" data-img="images/celeste.jpg" data-theme="Errore senza stigma e accessibilità">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/celeste.jpg" alt="Celeste"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-video">Videogioco Indie</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 5 · Errore &amp; Resilienza</div>
+          <h2 class="case-title">Celeste</h2>
+          <div class="case-subtitle">Scalare la montagna · Maddy Makes Games</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>"Sii fiero dei tuoi tentativi"</strong><span>Fallire 100 volte è parte esplicita e celebrata del percorso.</span></li>
+          <li><strong>Attrito zero</strong><span>Ripartenza in meno di 1 secondo: la frustrazione diventa slancio.</span></li>
+          <li><strong>Assist Mode</strong><span>Personalizzare la difficoltà senza giudizio: lezione di inclusione.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 12: ELDEN RING -->
+  <section class="slide slide-dark" data-mod="5" data-mod-name="5 · Errore &amp; Flusso" data-title="Caso · Elden Ring" data-case="true" data-cat="video" data-img="images/elden_ring.jpg" data-theme="Pazienza, osservazione e maestria">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/elden_ring.jpg" alt="Elden Ring"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-video">Videogioco Action RPG</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 5 · Errore &amp; Resilienza</div>
+          <h2 class="case-title">Elden Ring</h2>
+          <div class="case-subtitle">Maestria per osservazione · FromSoftware</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Autoregolazione</strong><span>Premia la calma e lo studio dei pattern, punisce la fretta.</span></li>
+          <li><strong>Senso di autoefficacia</strong><span>Superare un ostacolo enorme costruisce fiducia reale.</span></li>
+          <li><strong>Mutuo aiuto asincrono</strong><span>Messaggi lasciati a terra da sconosciuti per aiutarsi a vicenda.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULO 6: SCELTE MORALI & EMPATIA SISTEMICA
+       ========================================================= -->
+  <section class="slide" data-mod="6" data-mod-name="6 · Etica &amp; Empatia" data-title="M6 · Allenare il giudizio">
+    <div class="slide-top">
+      <span class="mod-pill">Modulo 6 · Scelte Morali &amp; Sistemi</span>
+    </div>
+    <div class="concept-wrap">
+      <h2 class="concept-statement">Non leggere un dilemma.<br><em>Viverne il peso</em> in prima persona.</h2>
+      <div class="kp-grid">
+        <div class="kp-card">
+          <span class="kp-num">01</span>
+          <div class="kp-title">Zone grigie</div>
+          <div class="kp-desc">Dilemmi senza risposta facile che stimolano il pensiero critico.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">02</span>
+          <div class="kp-title">Empatia attiva</div>
+          <div class="kp-desc">Decidere con le proprie mani fa sentire la responsabilità della scelta.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">03</span>
+          <div class="kp-title">Capire i sistemi</div>
+          <div class="kp-desc">Vedere dall'interno come le regole spingono i comportamenti umani.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 13: PAPERS, PLEASE -->
+  <section class="slide slide-dark" data-mod="6" data-mod-name="6 · Etica &amp; Empatia" data-title="Caso · Papers, Please" data-case="true" data-cat="video" data-img="images/papers_please.jpg" data-theme="Burocrazia, obbedienza e coscienza">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/papers_please.jpg" alt="Papers Please"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-video">Videogioco Narrativo</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 6 · Scelte Morali</div>
+          <h2 class="case-title">Papers, Please</h2>
+          <div class="case-subtitle">Ispettore di frontiera · Lucas Pope</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Regola vs. Umanità</strong><span>Seguire gli ordini per sfamare la famiglia o aiutare chi fugge?</span></li>
+          <li><strong>Carico cognitivo</strong><span>Quando la fretta e la pressione ci rendono ciechi alle persone.</span></li>
+          <li><strong>Educazione civica viva</strong><span>Genera dibattiti potentissimi con adolescenti e adulti.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 14: LIFE IS STRANGE -->
+  <section class="slide slide-dark" data-mod="6" data-mod-name="6 · Etica &amp; Empatia" data-title="Caso · Life is Strange" data-case="true" data-cat="video" data-img="images/life_is_strange.jpg" data-theme="Scelte adolescenziali, amicizia e conseguenze">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/life_is_strange.jpg" alt="Life is Strange"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-video">Avventura Narrativa</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 6 · Scelte Morali</div>
+          <h2 class="case-title">Life is Strange</h2>
+          <div class="case-subtitle">Scelte e conseguenze tra adolescenti · Dontnod</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Il peso delle piccole scelte</strong><span>Anche gesti quotidiani tra compagni cambiano le relazioni.</span></li>
+          <li><strong>Effetto farfalla</strong><span>Riavvolgere il tempo non elimina i dilemmi: li rende più evidenti.</span></li>
+          <li><strong>Temi vicini ai ragazzi</strong><span>Amicizia, bullismo, identità e richiesta d'aiuto in un'aula scolastica.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 15: THIS WAR OF MINE -->
+  <section class="slide slide-dark" data-mod="6" data-mod-name="6 · Etica &amp; Empatia" data-title="Caso · This War of Mine" data-case="true" data-cat="hybrid" data-img="images/this_war_of_mine.jpg" data-theme="Videogioco + Gioco da Tavolo: empatia civile">
+    <div class="case-layout">
+      <div class="case-media"><img src="images/this_war_of_mine.jpg" alt="This War of Mine"></div>
+      <div class="case-panel">
+        <div><span class="type-badge type-hybrid">Videogioco &amp; Board Game</span></div>
+        <div>
+          <div class="case-mod-label">Modulo 6 · Scelte Morali</div>
+          <h2 class="case-title">This War of Mine</h2>
+          <div class="case-subtitle">Sopravvivere da civili · 11 bit studios</div>
+        </div>
+        <ul class="case-points">
+          <li><strong>Cambio di prospettiva</strong><span>In guerra non sei un soldato: sei un civile che protegge casa.</span></li>
+          <li><strong>Ponte tra media</strong><span>Esiste sia in digitale sia come gioco da tavolo cooperativo.</span></li>
+          <li><strong>Riconoscimento scolastico</strong><span>Primo videogioco inserito nei programmi scolastici in Polonia.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULO 7: IL RUOLO DELL'ADULTO & DEBRIEFING
+       ========================================================= -->
+  <section class="slide" data-mod="7" data-mod-name="7 · Ruolo dell'Adulto" data-title="M7 · Dal controllo alla mediazione">
+    <div class="slide-top">
+      <span class="mod-pill">Modulo 7 · Educatori, Insegnanti, Genitori</span>
+    </div>
+    <div class="concept-wrap">
+      <h2 class="concept-statement">Non <em>"quanto"</em> giocano,<br>ma <em>come</em>, <em>cosa</em> e <em>con chi</em>.</h2>
+      <div class="kp-grid">
+        <div class="kp-card">
+          <span class="kp-num">01</span>
+          <div class="kp-title">Curiosità, non sospetto</div>
+          <div class="kp-desc">Chiedere "mi fai vedere come funziona?" apre porte chiuse.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">02</span>
+          <div class="kp-title">Giocare insieme</div>
+          <div class="kp-desc">Sedersi al tavolo (o accanto allo schermo) trasforma la relazione.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">03</span>
+          <div class="kp-title">L'adulto resta centrale</div>
+          <div class="kp-desc">Il gioco non sostituisce l'educatore: gli offre un linguaggio potente.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 24: DEBRIEFING -->
+  <section class="slide" data-mod="7" data-mod-name="7 · Ruolo dell'Adulto" data-title="M7 · Il Debriefing">
+    <div class="slide-top">
+      <span class="mod-pill">Modulo 7 · Lo Strumento Chiave</span>
+    </div>
+    <div class="concept-wrap">
+      <h2 class="concept-statement">Il <em>Debriefing</em>: il ponte<br>dal gioco alla vita reale.</h2>
+      <div class="kp-grid">
+        <div class="kp-card">
+          <span class="kp-num">FASE 1 · FATTI</span>
+          <div class="kp-title">Che cosa è successo?</div>
+          <div class="kp-desc">Ricostruire le scelte, gli snodi e le dinamiche del gruppo.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">FASE 2 · EMOZIONI</span>
+          <div class="kp-title">Come ti sei sentito?</div>
+          <div class="kp-desc">Dare parola a frustrazione, gioia, tensione e collaborazione.</div>
+        </div>
+        <div class="kp-card">
+          <span class="kp-num">FASE 3 · TRANSFER</span>
+          <div class="kp-title">Dove lo rivedi fuori?</div>
+          <div class="kp-desc">Collegare l'esperienza di gioco alla scuola, casa e relazioni.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 25: CHIUSURA -->
+  <section class="slide" data-mod="7" data-mod-name="7 · Ruolo dell'Adulto" data-title="Chiusura &amp; Dialogo">
+    <div class="closing-center">
+      <span class="mod-pill">Grazie · Spazio Aperto</span>
+      <h2 class="closing-quote">Il gioco è una cosa seria.</h2>
+      <p class="closing-sub">Domande, esperienze dal vostro quotidiano, titoli che volete esplorare insieme.</p>
+      <div class="closing-chips">
+        <span class="closing-chip">Dott. Alan Mattiassi</span>
+        <span class="closing-chip">alanmattiassi.com</span>
+        <span class="closing-chip">Centro Giovani Zanca · Sacile</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 26: PROGETTI, LIBRO, MASTERCLASS & CONTATTI -->
+  <section class="slide" data-mod="7" data-mod-name="7 · Ruolo dell'Adulto" data-title="Risorse · Libro, DIVENTI, Masterclass">
+    <div class="eco-header">
+      <div>
+        <span class="mod-pill">Per Approfondire &amp; Restare in Contatto</span>
+        <h2 style="margin-top:0.45rem;">Libri, progetti e formazione</h2>
+      </div>
+      <span class="dock-status" style="font-size:0.85rem;">Dott. Alan Mattiassi · Psicologo del Gioco</span>
+    </div>
+
+    <div class="eco-grid">
+      <!-- 1. LIBRO HOGREFE -->
+      <div class="eco-card eco-span-3">
+        <img class="eco-thumb" src="images/hogrefe_cover.jpg" alt="Copertina Psicologia del gioco — Hogrefe Editore">
+        <div class="eco-body">
+          <span class="eco-kicker">Manuale · Hogrefe Editore</span>
+          <div class="eco-title">Psicologia del gioco</div>
+          <div class="eco-sub"><em>Fondamenti teorici e applicazioni</em> — a cura di Alan Mattiassi (2026)</div>
+          <div class="eco-meta">ISBN 979-12-81075-46-7</div>
+        </div>
+      </div>
+
+      <!-- 2. MASTERCLASS -->
+      <div class="eco-card eco-span-3 eco-featured">
+        <div class="eco-body">
+          <span class="eco-kicker">Formazione in Presenza · 23–24 Gennaio 2027</span>
+          <div class="eco-title">Masterclass in Psicologia del Gioco</div>
+          <div class="eco-sub"><em>Capire e Progettare Ambienti, Scelte e Apprendimento Profondo</em></div>
+          <div class="eco-meta">2 giornate intere · Friuli · Max 18 partecipanti</div>
+        </div>
+        <img class="eco-qr" src="images/qr_masterclass.png" alt="QR Code Masterclass in Psicologia del Gioco">
+      </div>
+
+      <!-- 3. DIVENTI -->
+      <div class="eco-card eco-span-2">
+        <img class="eco-thumb" src="images/diventi_banner.jpg" alt="Progetto DIVENTI" style="max-height:min(20vh,155px);">
+        <div class="eco-body">
+          <span class="eco-kicker">Progetto GdR</span>
+          <div class="eco-title">DIVENTI</div>
+          <div class="eco-sub">Gioco di ruolo multitavolo per scuole, ragazzi e territori.</div>
+        </div>
+      </div>
+
+      <!-- 4. SITO WEB -->
+      <div class="eco-card eco-span-2">
+        <div class="eco-body">
+          <span class="eco-kicker">Sito Ufficiale</span>
+          <div class="eco-title">alanmattiassi.com</div>
+          <div class="eco-sub">Articoli, ricerca scientifica, framework e percorsi formativi.</div>
+          <div class="eco-meta">alan.mattiassi@gmail.com</div>
+        </div>
+      </div>
+
+      <!-- 5. CANALE YOUTUBE -->
+      <div class="eco-card eco-span-2">
+        <div class="eco-body">
+          <span class="eco-kicker">Canale YouTube</span>
+          <div class="eco-title">Game Insights</div>
+          <div class="eco-sub">Video divulgativi su psicologia del gioco, game design e apprendimento.</div>
+          <div class="eco-meta">youtube.com/@gameinsightsAM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     PRESENTER BOTTOM DOCK
+     ========================================================= -->
+<nav id="dock" aria-label="Controlli presentazione">
+  <div class="dock-left">
+    <button class="dock-btn" id="btnHub" title="Torna all'Hub (H)">Hub <kbd>H</kbd></button>
+    <button class="dock-btn" id="btnMap" title="Apri Mappa Moduli (M)">Mappa <kbd>M</kbd></button>
+    <button class="dock-btn" id="btnGallery" title="Galleria 15 Casi Studio (G)">Casi Studio <kbd>G</kbd></button>
+  </div>
+
+  <div class="dock-center">
+    <button class="dock-btn" id="btnPrev" title="Precedente (←)">←</button>
+    <span class="dock-status" id="dockCounter">1 / 25</span>
+    <button class="dock-btn" id="btnNext" title="Successiva (→)">→</button>
+  </div>
+
+  <div class="dock-right">
+    <button class="dock-btn" id="btnTimer" title="Avvia / Reset Timer">00:00</button>
+    <button class="dock-btn" id="btnBlackout" title="Oscura schermo (B)">Pausa <kbd>B</kbd></button>
+    <button class="dock-btn" id="btnFull" title="Schermo intero (F)">Full <kbd>F</kbd></button>
+  </div>
+</nav>
+
+<!-- =========================================================
+     OVERLAY 1: MAPPA MODULI (M)
+     ========================================================= -->
+<div class="overlay" id="mapOverlay" role="dialog" aria-label="Mappa dei Moduli">
+  <div class="overlay-head">
+    <h3>Mappa dei Moduli — Salta dove vuoi</h3>
+    <button class="overlay-close" data-close>Chiudi (ESC)</button>
+  </div>
+  <div class="map-grid" id="mapGrid"></div>
+</div>
+
+<!-- =========================================================
+     OVERLAY 2: GALLERIA CASI STUDIO (G)
+     ========================================================= -->
+<div class="overlay" id="galleryOverlay" role="dialog" aria-label="Galleria Casi Studio">
+  <div class="overlay-head">
+    <h3>Galleria Casi Studio (15 Giochi)</h3>
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">Tutti (15)</button>
+      <button class="filter-btn" data-filter="analog">Analogici &amp; GdR (6)</button>
+      <button class="filter-btn" data-filter="video">Videogiochi (9)</button>
+    </div>
+    <button class="overlay-close" data-close>Chiudi (ESC)</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</div>
+
+<!-- =========================================================
+     BLACKOUT PAUSE SCREEN (B)
+     ========================================================= -->
+<div id="blackout" title="Clicca o premi B per riprendere">
+  <strong>IL VALORE DEL GIOCO</strong>
+  <span>Premi B o clicca per tornare alle slide</span>
+</div>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dockCounter = document.getElementById('dockCounter');
+  const mapOverlay = document.getElementById('mapOverlay');
+  const galleryOverlay = document.getElementById('galleryOverlay');
+  const blackout = document.getElementById('blackout');
+  const mapGrid = document.getElementById('mapGrid');
+  const galleryGrid = document.getElementById('galleryGrid');
+  const btnTimer = document.getElementById('btnTimer');
+
+  let current = 0;
+  const visited = new Set([0]);
+
+  function goTo(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= slides.length) idx = slides.length - 1;
+    slides[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    visited.add(current);
+    updateUI();
+  }
+
+  function jumpToModule(modNum) {
+    const idx = slides.findIndex(s => Number(s.dataset.mod) === Number(modNum));
+    if (idx !== -1) {
+      closeOverlays();
+      goTo(idx);
+    }
+  }
+
+  function updateUI() {
+    const s = slides[current];
+    const modName = s.dataset.modName || '';
+    dockCounter.textContent = `${current + 1} / ${slides.length} · ${modName}`;
+    document.body.classList.toggle('on-dark', s.classList.contains('slide-dark'));
+
+    // Update Hub visited dots
+    document.querySelectorAll('.hub-card[data-jump-mod]').forEach(card => {
+      const m = Number(card.dataset.jumpMod);
+      const anyVisited = slides.some((sl, i) => Number(sl.dataset.mod) === m && visited.has(i));
+      card.classList.toggle('is-visited', anyVisited);
+    });
+
+    if (mapOverlay.classList.contains('open')) renderMap();
+  }
+
+  function renderMap() {
+    const groups = new Map();
+    slides.forEach((s, i) => {
+      const m = s.dataset.mod;
+      const name = s.dataset.modName;
+      if (!groups.has(m)) groups.set(m, { name, items: [] });
+      groups.get(m).items.push({ index: i, title: s.dataset.title });
+    });
+
+    mapGrid.innerHTML = '';
+    groups.forEach((g, m) => {
+      const box = document.createElement('div');
+      box.className = 'map-mod';
+      box.innerHTML = `<div class="map-mod-title"><span>${g.name}</span>${m !== '0' ? `<kbd style="font-family:var(--font-mono);font-size:.72rem;opacity:.7">Tasto ${m}</kbd>` : ''}</div>`;
+      g.items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'map-slide-btn' + (item.index === current ? ' is-current' : '') + (visited.has(item.index) ? ' is-visited' : '');
+        btn.textContent = item.title;
+        btn.onclick = () => { closeOverlays(); goTo(item.index); };
+        box.appendChild(btn);
+      });
+      mapGrid.appendChild(box);
+    });
+  }
+
+  let activeFilter = 'all';
+  function renderGallery() {
+    galleryGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      if (s.dataset.case !== 'true') return;
+      const cat = s.dataset.cat; // analog | video | hybrid
+      if (activeFilter === 'analog' && cat !== 'analog' && cat !== 'hybrid') return;
+      if (activeFilter === 'video' && cat !== 'video' && cat !== 'hybrid') return;
+
+      const card = document.createElement('button');
+      card.className = 'gallery-card';
+      const title = s.querySelector('.case-title')?.textContent || s.dataset.title;
+      const badge = s.querySelector('.type-badge')?.textContent || '';
+      card.innerHTML = `
+        <img src="${s.dataset.img}" alt="${title}" loading="lazy">
+        <div class="gallery-card-body">
+          <span class="gallery-card-tag">${badge}</span>
+          <span class="gallery-card-title">${title}</span>
+          <span class="gallery-card-theme">${s.dataset.theme || ''}</span>
+        </div>
+      `;
+      card.onclick = () => { closeOverlays(); goTo(i); };
+      galleryGrid.appendChild(card);
+    });
+  }
+
+  function closeOverlays() {
+    mapOverlay.classList.remove('open');
+    galleryOverlay.classList.remove('open');
+  }
+
+  function toggleOverlay(el, renderFn) {
+    const wasOpen = el.classList.contains('open');
+    closeOverlays();
+    if (!wasOpen) {
+      renderFn();
+      el.classList.add('open');
+    }
+  }
+
+  // Dock & Hub bindings
+  document.getElementById('btnPrev').onclick = () => goTo(current - 1);
+  document.getElementById('btnNext').onclick = () => goTo(current + 1);
+  document.getElementById('btnHub').onclick = () => { closeOverlays(); goTo(1); };
+  document.getElementById('btnMap').onclick = () => toggleOverlay(mapOverlay, renderMap);
+  document.getElementById('btnGallery').onclick = () => toggleOverlay(galleryOverlay, renderGallery);
+  document.getElementById('hubOpenGallery').onclick = () => toggleOverlay(galleryOverlay, renderGallery);
+  document.getElementById('btnBlackout').onclick = () => blackout.classList.toggle('open');
+  blackout.onclick = () => blackout.classList.remove('open');
+  document.getElementById('btnFull').onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  };
+
+  document.querySelectorAll('.hub-card[data-jump-mod]').forEach(btn => {
+    btn.onclick = () => jumpToModule(btn.dataset.jumpMod);
+  });
+
+  document.querySelectorAll('[data-close]').forEach(btn => btn.onclick = closeOverlays);
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderGallery();
+    };
+  });
+
+  // Stage Timer (click to start/pause, double-click to reset)
+  let timerSec = 0, timerInt = null;
+  function fmt(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+  btnTimer.onclick = () => {
+    if (timerInt) { clearInterval(timerInt); timerInt = null; }
+    else { timerInt = setInterval(() => { timerSec++; btnTimer.textContent = fmt(timerSec); }, 1000); }
+  };
+  btnTimer.ondblclick = () => {
+    clearInterval(timerInt); timerInt = null; timerSec = 0; btnTimer.textContent = '00:00';
+  };
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeOverlays();
+      blackout.classList.remove('open');
+      return;
+    }
+    const k = e.key.toLowerCase();
+    if (k === 'b') { blackout.classList.toggle('open'); return; }
+    if (blackout.classList.contains('open')) return;
+
+    if (k === 'm') { toggleOverlay(mapOverlay, renderMap); return; }
+    if (k === 'g') { toggleOverlay(galleryOverlay, renderGallery); return; }
+    if (k === 'h') { closeOverlays(); goTo(1); return; }
+    if (k === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+      return;
+    }
+    if (/^[1-7]$/.test(k)) { jumpToModule(Number(k)); return; }
+
+    if (mapOverlay.classList.contains('open') || galleryOverlay.classList.contains('open')) return;
+
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(slides.length - 1);
+    }
+  });
+
+  // Touch swipe support (tablet / touch screen)
+  let touchX = 0;
+  window.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+  window.addEventListener('touchend', e => {
+    if (mapOverlay.classList.contains('open') || galleryOverlay.classList.contains('open')) return;
+    const dx = e.changedTouches[0].screenX - touchX;
+    if (Math.abs(dx) > 55) goTo(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  updateUI();
+})();
+</script>
+</body>
+</html>

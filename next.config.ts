@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
         source: "/ddal0901",
         destination: "/ddal0901/index.html",
       },
+      {
+        source: "/zanca",
+        destination: "/zanca/index.html",
+      },
     ];
   },
 };
