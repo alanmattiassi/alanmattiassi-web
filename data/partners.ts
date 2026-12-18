@@ -67,6 +67,18 @@ export const partners: Partner[] = [
     "description": "Progettazione formativa, percorsi di sviluppo professionale e apprendimento permanente"
   },
   {
+    "name": "Fondazione Casa di Carità Arti e Mestieri",
+    "category": "Education & Scuole",
+    "logo": "/images/casa-di-carita.jpg",
+    "description": "Formazione professionale, didattica innovativa e percorsi educativi per giovani e adulti"
+  },
+  {
+    "name": "Fondazione Salesiani per la Formazione Professionale Italia Nord Est – impresa sociale",
+    "category": "Education & Scuole",
+    "logo": "/images/salesiani-fp-nordest.png",
+    "description": "Formazione professionale, aggiornamento docenti e metodologie ludiche nell'istruzione tecnica"
+  },
+  {
     "name": "Redrim",
     "category": "Aziende & Consulenza",
     "logo": "/images/redrim.png",
@@ -109,6 +121,18 @@ export const partners: Partner[] = [
     "description": "Soluzioni digitali e consulenza strategica per il settore medtech e sanitario"
   },
   {
+    "name": "Midolini Group",
+    "category": "Aziende & Consulenza",
+    "logo": "/images/midolini-group.png",
+    "description": "Formazione aziendale, dinamiche di gruppo e consulenza sui processi decisionali"
+  },
+  {
+    "name": "The Business Game",
+    "category": "Aziende & Consulenza",
+    "logo": "/images/logo_thebusinessgame.jpg",
+    "description": "Business games, simulazioni manageriali e formazione esperienziale per imprese"
+  },
+  {
     "name": "Tambù",
     "category": "Game Industry",
     "logo": "/images/tambu.jpg",
@@ -131,6 +155,12 @@ export const partners: Partner[] = [
     "category": "Sanità & Health",
     "logo": "/images/ausl-parma.jpeg",
     "description": "Interventi formativi e benessere organizzativo"
+  },
+  {
+    "name": "ASP ITIS",
+    "category": "Sanità & Health",
+    "logo": "/images/asp-itis.png",
+    "description": "Azienda Pubblica di Servizi alla Persona ITIS – benessere, cura e progetti socio-sanitari"
   },
   {
     "name": "Cooperativa Itaca Soc.coop.soc.onlus",
@@ -175,6 +205,12 @@ export const partners: Partner[] = [
     "description": "Progetti di sensibilizzazione e gamification associativa"
   },
   {
+    "name": "Corsia d'Emergenza APS",
+    "category": "Enti & Terzo Settore",
+    "logo": "/images/corsia-di-emergenza.png",
+    "description": "Progetti culturali, aggregazione territoriale e promozione sociale attraverso il gioco in Friuli"
+  },
+  {
     "name": "Comune di Spilimbergo",
     "category": "Istituzioni Pubbliche",
     "logo": "/images/comune-spilimbergo.png",
@@ -185,5 +221,11 @@ export const partners: Partner[] = [
     "category": "Istituzioni Pubbliche",
     "logo": "/images/comune-pn.jpeg",
     "description": "Progetto Pordenone Città Futura e progettazione partecipata"
+  },
+  {
+    "name": "Comune di Zoppola",
+    "category": "Istituzioni Pubbliche",
+    "logo": "/images/comune-zoppola.png",
+    "description": "Iniziative di co-progettazione territoriale, comunità e promozione culturale in provincia di Pordenone"
   }
 ];
