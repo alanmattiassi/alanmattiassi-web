@@ -13,6 +13,18 @@ export interface PressItem {
 
 export const pressItems: PressItem[] = [
   {
+    id: "PRESS-17",
+    data: "2026-12-17",
+    anno: 2026,
+    titolo: "Trieste, quando il gioco aiuta a lavorare insieme: dall'Università nasce ON GAMES",
+    testata: "Trieste Cafe",
+    url: "https://www.triestecafe.it/cronaca/trieste-quando-il-gioco-aiuta-a-lavorare-insieme-dalluniversita-nasce-on-games-2026-12-17",
+    estratto: "Nasce al Laboratorio Lavoro & Organizzazioni dell'Università di Trieste il metodo ON GAMES (Diana Carbone, Alan D. A. Mattiassi e Francesco Marcatto) per progettare e valutare la formazione basata sul gioco nei luoghi di lavoro, supportato da due studi longitudinali tra Trieste e Udine.",
+    tipologia: "articolo",
+    tag: "Game-Based Learning",
+    highlight: true,
+  },
+  {
     id: "PRESS-01",
     data: "2026-09-15",
     anno: 2026,
