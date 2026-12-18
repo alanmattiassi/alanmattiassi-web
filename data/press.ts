@@ -129,6 +129,17 @@ export const pressItems: PressItem[] = [
     tag: "Applied Games",
   },
   {
+    id: "PRESS-16",
+    data: "2025-04-03",
+    anno: 2025,
+    titolo: "Grows, progetto di ricerca: formazione game-based per il benessere organizzativo",
+    testata: "ASP ITIS Trieste",
+    url: "https://www.itis.it/it-it/linea-diretta-/avvisi/2025/notizie/grows-progetto-di-ricerca-347861-1-e4debb3a2780976e48b9da3737e8cfb1",
+    estratto: "Avviato all'ASP ITIS il Progetto GROWS (Game-based Resources for Organizational Wellbeing and Satisfaction) in collaborazione con il Dipartimento di Scienze della Vita dell'Università di Trieste: intervento formativo game-based tenuto da Alan Mattiassi per il benessere lavorativo del personale.",
+    tipologia: "articolo",
+    tag: "Benessere Organizzativo",
+  },
+  {
     id: "PRESS-11",
     data: "2024-11-10",
     anno: 2024,
