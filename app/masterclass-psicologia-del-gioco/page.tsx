@@ -3,10 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import {
   Brain,
-  Sparkles,
-  Target,
   Compass,
-  Layers,
   Users,
   CheckCircle2,
   Clock,
@@ -15,198 +12,464 @@ import {
   Utensils,
   BookOpen,
   ArrowRight,
-  ShieldAlert,
   HelpCircle,
-  Award,
   X,
   Building2,
-  ChevronDown,
-  Lock,
-  Ticket,
+  PlayCircle,
+  Sparkles,
+  Layers,
+  Eye,
+  MessageSquare,
 } from "lucide-react";
 import MasterclassPriorityForm from "@/components/MasterclassPriorityForm";
+import MasterclassVideoShowcase from "@/components/MasterclassVideoShowcase";
 
 export const metadata: Metadata = {
-  title: "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo | Alan Mattiassi, PhD",
+  title:
+    "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo | Alan Mattiassi, PhD",
   description:
-    "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Weekend intensivo 23–24 Gennaio 2027 in Friuli (max 18 iscritti) con Alan Mattiassi, PhD. Edizione confermata, ultimi 6 posti aperti al pubblico (750€).",
+    "Perché il cervello accetta sfide difficili in un gioco ma resiste in aula o in azienda? Due giornate in presenza (23–24 Gennaio 2027, Friuli) per capire la psicologia del gioco e progettare esperienze su basi scientifiche con Alan Mattiassi, PhD.",
   openGraph: {
-    title: "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo",
+    title:
+      "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo",
     description:
-      "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Weekend intensivo 23–24 Gennaio 2027 con Alan Mattiassi, PhD. Edizione confermata, ultimi 6 posti aperti al pubblico (750€).",
+      "Dal funzionamento della mente che gioca al laboratorio di co-design sui tuoi progetti reali. Weekend 23–24 Gennaio 2027 in Friuli con Alan Mattiassi, PhD.",
     url: "https://alanmattiassi.com/masterclass-psicologia-del-gioco",
     siteName: "Alan Mattiassi, PhD",
     locale: "it_IT",
     type: "website",
     images: [
       {
-        url: "/images/profiloam.jpg",
-        width: 1200,
-        height: 630,
+        url: "/videos/masterclass/intervista_csv_masterclass.jpg",
+        width: 720,
+        height: 1280,
         alt: "Masterclass in Psicologia del Gioco – Alan Mattiassi, PhD",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo",
+    title:
+      "Masterclass in Psicologia del Gioco – Capire e Progettare Ambienti, Scelte e Apprendimento Profondo",
     description:
-      "Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi, aziendali ed educativi. Edizione confermata (750€).",
-    images: ["/images/profiloam.jpg"],
+      "Capire la mente che gioca e progettare esperienze che generano scelte reali e apprendimento profondo. 23–24 Gennaio 2027 in Friuli.",
+    images: ["/videos/masterclass/intervista_csv_masterclass.jpg"],
   },
 };
 
 export default function MasterclassPage() {
   return (
-    <div className="py-12 sm:py-20 space-y-24 bg-[var(--bg-canvas)] transition-colors">
-      {/* 1. Hero Section */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-6">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-          <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-          <span>EDIZIONE CONFERMATA &bull; ULTIMI 6 POSTI APERTI AL PUBBLICO</span>
+    <div className="py-12 sm:py-20 space-y-24 sm:space-y-28 bg-[var(--bg-canvas)] transition-colors">
+      {/* 1. Editorial Hero Section — Curiosity First, Zero Sales Pressure */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-8 text-center space-y-7">
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-xs font-semibold tracking-wide">
+          <Sparkles className="w-3.5 h-3.5 text-sky-500 dark:text-sky-400" />
+          <span>23–24 Gennaio 2027 &bull; Friuli &bull; Due giornate in presenza</span>
         </div>
 
-        <div className="space-y-3 sm:space-y-4">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[var(--text-main)] tracking-tight leading-[1.08]">
+        <div className="space-y-4">
+          <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-black text-[var(--text-main)] tracking-tight leading-[1.06]">
             Masterclass in <br />
             Psicologia del Gioco
           </h1>
-          <p className="text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 dark:from-sky-400 dark:via-teal-300 dark:to-emerald-400 max-w-4xl mx-auto leading-snug">
+          <p className="text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 dark:from-sky-400 dark:via-teal-300 dark:to-emerald-400 max-w-3xl mx-auto leading-snug">
             Capire e Progettare Ambienti, Scelte e Apprendimento Profondo
           </p>
         </div>
 
-        <p className="text-[var(--text-muted)] text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
-          Dal funzionamento della mente che gioca alla progettazione di attività game-based per contesti formativi,
-          aziendali ed educativi. Un fine settimana intensivo a numero chiuso per padroneggiare i meccanismi
-          psicologici del gioco applicato al tuo contesto.
+        <p className="text-[var(--text-muted)] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Perché una persona accetta volentieri regole arbitrarie, ostacoli difficili e fallimenti ripetuti
+          dentro un gioco, mentre alza le difese non appena lo stesso tema entra in aula o in azienda?
+          <span className="block mt-3 text-[var(--text-main)] font-medium">
+            Due giornate per entrare nei meccanismi della mente che gioca — e trasformare questa comprensione
+            in un metodo rigoroso di progettazione.
+          </span>
         </p>
 
-        {/* Presale Status & Pricing Box */}
-        <div className="inline-flex flex-col items-center justify-center p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-amber-500/40 max-w-2xl mx-auto text-center space-y-3.5 shadow-lg">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-            <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            <span>Edizione in partenza</span>
-          </div>
-
-          <div className="flex items-baseline justify-center space-x-3 pt-0.5">
-            <span className="text-4xl sm:text-5xl font-black text-[var(--text-main)] tracking-tight">
-              750€
-            </span>
-            <span className="text-xs uppercase font-bold text-[var(--text-muted)]">
-              Esente IVA
-            </span>
-          </div>
-
-          <p className="text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-300">
-            Ultimi 6 posti aperti al pubblico
-          </p>
-
-          {/* Highlight Fatturazione 2026 */}
-          <div className="w-full max-w-xl mx-auto px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-200 flex items-center justify-center gap-2 shadow-sm">
-            <Building2 className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-            <span>
-              <strong>Budget 2026 (Aziende &amp; P.IVA):</strong> fatturazione disponibile entro il 31 dicembre 2026
-            </span>
-          </div>
-
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed max-w-lg">
-            La Masterclass è ufficialmente confermata e partirà il 23–24 Gennaio 2027 (max 18 iscritti totali). Stiamo definendo la sede definitiva tra le location più interessanti dell&apos;area Udine/Pordenone, comodamente raggiungibili anche in treno.
-          </p>
-        </div>
-
-        {/* Feature Badges Strip */}
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 text-xs sm:text-sm text-[var(--text-muted)] font-medium">
-          <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
-            <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>Friuli (Udine/Pordenone)</span>
-          </span>
-          <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-amber-500/40 font-semibold text-[var(--text-main)]">
-            <Calendar className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <span>23–24 Gennaio 2027</span>
-          </span>
-          <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
-            <Clock className="w-4 h-4 text-sky-500 dark:text-sky-400" />
-            <span>Sabato e domenica</span>
-          </span>
-          <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
-            <Users className="w-4 h-4 text-rose-500 dark:text-rose-400" />
-            <span>Massimo 18 partecipanti</span>
-          </span>
-          <span className="inline-flex items-center space-x-1.5 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/30 font-semibold text-amber-700 dark:text-amber-400">
-            <CheckCircle2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <span>Edizione confermata</span>
-          </span>
-          <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
-            <Utensils className="w-4 h-4 text-teal-500 dark:text-teal-400" />
-            <span>2 Pranzi inclusi</span>
-          </span>
-          <span className="inline-flex items-center space-x-1.5 bg-[var(--bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--border-color)]">
-            <BookOpen className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
-            <span>Materiale didattico incluso</span>
-          </span>
-        </div>
-
-        {/* Hero CTAs */}
-        <div className="pt-4 flex flex-wrap justify-center gap-4">
+        {/* Curiosity-driven CTAs */}
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
           <a
-            href="#iscrizione"
-            className="inline-flex items-center space-x-2 px-6 py-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 shadow-xl shadow-amber-500/25 hover:scale-105 active:scale-95 transition-all"
+            href="#voci-dal-campo"
+            className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 shadow-lg shadow-sky-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
           >
-            <Ticket className="w-4 h-4 mr-1 text-white shrink-0" />
-            <span>Iscriviti alla Masterclass (750€) →</span>
+            <PlayCircle className="w-4 h-4 shrink-0" />
+            <span>Guarda l&apos;intervista dal campo</span>
           </a>
           <a
             href="#programma"
-            className="inline-flex items-center space-x-2 px-5 py-4 rounded-xl font-medium text-sm text-[var(--text-main)] bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-all"
+            className="inline-flex items-center space-x-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-[var(--text-main)] bg-[var(--bg-surface)] border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-all"
           >
-            <Compass className="w-4 h-4 mr-1 text-amber-600 dark:text-amber-400 shrink-0" />
-            <span>Esplora il Programma ↓</span>
+            <Compass className="w-4 h-4 text-sky-500 shrink-0" />
+            <span>Esplora temi e metodo ↓</span>
           </a>
         </div>
 
-        <p className="text-xs text-[var(--text-subtle)]">
-          A cura di <strong>Alan Mattiassi, PhD</strong> — Psicologo del gioco &bull;{" "}
-          <em>psicologo, ricercatore, formatore, divulgatore</em>. Curatore del volume{" "}
-          <strong className="text-[var(--text-muted)]">&ldquo;Psicologia del Gioco&rdquo;</strong> (Hogrefe Editore).
-        </p>
+        <div className="pt-1 flex flex-col items-center space-y-2 text-xs text-[var(--text-subtle)]">
+          <p>
+            A cura di <strong className="text-[var(--text-muted)]">Alan Mattiassi, PhD</strong> — Psicologo del gioco,
+            ricercatore, formatore e curatore del volume{" "}
+            <Link
+              href="/libro-psicologia-del-gioco"
+              className="text-[var(--text-muted)] underline underline-offset-2 hover:text-sky-500 transition-colors"
+            >
+              &ldquo;Psicologia del Gioco&rdquo; (Hogrefe)
+            </Link>
+            .
+          </p>
+          <a
+            href="#dettagli-pratici"
+            className="text-sky-600 dark:text-sky-400 hover:underline underline-offset-4 font-medium"
+          >
+            Vai direttamente a dettagli pratici, quota e iscrizione &rarr;
+          </a>
+        </div>
       </section>
 
-      {/* 2. Authority & Context Banner */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-8 space-y-8">
-        <div className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 text-left">
-          <div className="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-400/30 text-sky-400 flex items-center justify-center shrink-0">
-            <BookOpen className="w-7 h-7" />
+      {/* 2. Intellectual Hook: 3 Questions Gamification Can't Answer */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-8 space-y-10">
+        <div className="text-center space-y-3 max-w-3xl mx-auto">
+          <div className="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
+            PERCHÉ IL GIOCO FUNZIONA DAVVERO
           </div>
-          <div className="space-y-2.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-            <div className="font-bold text-[var(--text-main)] text-base flex items-center space-x-2">
-              <span>La Prima Formazione Integrata con il Manuale &ldquo;Psicologia del Gioco&rdquo; (Hogrefe)</span>
-            </div>
-            <p>
-              Questa Masterclass nasce in stretta sinergia con la pubblicazione della{" "}
-              <Link
-                href="/framework-psicologia-del-gioco"
-                className="text-sky-600 dark:text-sky-400 font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity"
-              >
-                teoria unificante della psicologia del gioco
-              </Link>{" "}
-              (pubblicata su <em>Canadian Journal of Experimental Psychology / APA</em>) e con l&apos;uscita del{" "}
-              <Link
-                href="/libro-psicologia-del-gioco"
-                className="text-sky-600 dark:text-sky-400 font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity"
-              >
-                volume di riferimento collettivo
-              </Link>{" "}
-              edito da <strong>Hogrefe</strong>. L&apos;obiettivo è{" "}
-              <strong>trasferire la capacità di progettare architetture mentali ed esperienziali basate su evidenze scientifiche</strong>.
-            </p>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-main)] tracking-tight">
+            Tre domande a cui la &ldquo;gamification&rdquo; non sa rispondere
+          </h2>
+          <p className="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
+            Molti provano a portare il gioco nella formazione, nel lavoro o nella didattica.
+            Quasi tutti si fermano in superficie — punti, quiz, classifiche — senza chiedersi cosa
+            accade davvero nella testa di chi decide di giocare.
+          </p>
+        </div>
 
-            <div className="pt-1 flex flex-wrap items-center gap-3 text-xs font-semibold">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 sm:p-7 space-y-3.5 hover:border-sky-500/40 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-500 flex items-center justify-center">
+              <HelpCircle className="w-5 h-5" />
+            </div>
+            <h3 className="text-lg font-bold text-[var(--text-main)] leading-snug">
+              Perché aggiungere punti e classifiche spesso spegne la motivazione?
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              Quando un compito noioso viene ricoperto di badge, il cervello legge il controllo — non la
+              libertà. La differenza tra un&apos;attività subita e un vero{" "}
+              <strong className="text-[var(--text-main)]">atteggiamento lusorio</strong> sta nell&apos;agency:
+              scegliere di affrontare un ostacolo perché ha senso per sé.
+            </p>
+          </article>
+
+          <article className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 sm:p-7 space-y-3.5 hover:border-teal-500/40 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-500 flex items-center justify-center">
+              <Brain className="w-5 h-5" />
+            </div>
+            <h3 className="text-lg font-bold text-[var(--text-main)] leading-snug">
+              Perché un errore nel gioco insegna più di un&apos;ora di spiegazione?
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              Fuori dal gioco sbagliare minaccia la nostra identità. Dentro un setting ben progettato
+              (<em>safe failure</em> e confine Sé/Ruolo), l&apos;errore perde il costo emotivo e diventa
+              informazione pura: le persone esplorano, testano strategie e rivedono i propri modelli mentali.
+            </p>
+          </article>
+
+          <article className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 sm:p-7 space-y-3.5 hover:border-emerald-500/40 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-500 flex items-center justify-center">
+              <Eye className="w-5 h-5" />
+            </div>
+            <h3 className="text-lg font-bold text-[var(--text-main)] leading-snug">
+              Cosa sta insegnando il tuo gioco — anche contro le tue intenzioni?
+            </h3>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              Ogni regola premia un comportamento e ne scoraggia un altro (<em>retorica procedurale</em>).
+              Senza leggere questi messaggi nascosti e senza un debriefing strutturato, un gioco può
+              trasmettere l&apos;esatto opposto di ciò che volevi insegnare.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* 3. Real Voices from the Field: Interactive CSV Interview Video Clips */}
+      <section id="voci-dal-campo" className="max-w-5xl mx-auto px-4 sm:px-8 space-y-8 scroll-mt-24">
+        <div className="space-y-3 max-w-3xl">
+          <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+            VOCI DAL CAMPO &ndash; IL METODO DI PROGETTAZIONE (DOMENICA)
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-main)] tracking-tight">
+            Cosa succede quando smetti di improvvisare la progettazione di un gioco
+          </h2>
+          <p className="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
+            Prima di raccontarti il programma, ascolta chi ha attraversato questo stesso metodo su un
+            progetto reale. In questa intervista il team del <strong>CSV</strong> racconta il percorso di
+            formazione e co-design: partivano da un bisogno concreto e da livelli di esperienza nel gioco
+            completamente diversi — da zero a esperti.
+          </p>
+        </div>
+
+        <MasterclassVideoShowcase />
+      </section>
+
+      {/* 4. The 2-Day Architecture — Reframed Around Discovery & Practice */}
+      <section id="programma" className="max-w-5xl mx-auto px-4 sm:px-8 space-y-12 scroll-mt-24">
+        <div className="text-center space-y-3 max-w-3xl mx-auto">
+          <div className="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
+            L&apos;ARCHITETTURA DEL WEEKEND
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-main)] tracking-tight">
+            Due giornate intere: dalla mente che gioca al tuo prototipo
+          </h2>
+          <p className="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
+            Il sabato costruiamo gli occhiali scientifici per leggere ciò che accade mentre si gioca.
+            La domenica li indossiamo per progettare, smontare e mettere alla prova i progetti reali dei partecipanti.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          {/* Day 1: Saturday */}
+          <div className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-7 sm:p-9 space-y-6 flex flex-col justify-between border-t-4 border-t-sky-500">
+            <div className="space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-3 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs font-bold uppercase tracking-wider">
+                  Sabato 23 Gennaio &bull; 09:30 – 18:30
+                </span>
+                <span className="text-xs text-[var(--text-subtle)] font-medium">Full Day</span>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-bold text-[var(--text-main)]">
+                  Capire la Mente che Gioca
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                  Non una carrellata di slide, ma un percorso esperienziale per vedere in azione i
+                  meccanismi psicologici, neurocognitivi e decisionali del gioco.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] space-y-1.5">
+                  <div className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    1. Perché giochiamo e perché l&apos;errore funziona
+                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                    Evoluzione del gioco e <em>safe failure</em>,{" "}
+                    <strong className="text-[var(--text-main)]">obiettivi lusori</strong> e{" "}
+                    <strong className="text-[var(--text-main)]">atteggiamento lusorio</strong>, le 4 dimensioni
+                    del <em>Gameful State</em> e il confine protetto tra Sé e Ruolo.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] space-y-1.5">
+                  <div className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    2. Cervello, motivazione e scelte
+                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                    Neurobiologia del gioco, dopamina e curiosità; cooperazione vs. competizione;{" "}
+                    <strong className="text-[var(--text-main)]">agency vs. controllo</strong>; profili
+                    motivazionali validati (oltre gli stereotipi).
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] space-y-1.5">
+                  <div className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    3. Funzioni esecutive e decodifica ai raggi X
+                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                    Carico cognitivo, decision-making, bias ed ergonomia cognitiva tra analogico, digitale e aula.
+                    Decodifica ecologica di casi reali,{" "}
+                    <strong className="text-[var(--text-main)]">retorica procedurale</strong> e messaggi parassiti.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] space-y-1.5">
+                  <div className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    4. Dal gioco al cambiamento reale
+                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                    Psicologia ed epistemologia del debriefing: come trasformare ciò che è emerso
+                    al tavolo in consapevolezza trasferibile nel lavoro quotidiano.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[var(--border-color)] text-xs text-[var(--text-subtle)] flex items-center space-x-2">
+              <Utensils className="w-4 h-4 text-sky-500" />
+              <span>Pranzo e coffee break continui inclusi.</span>
+            </div>
+          </div>
+
+          {/* Day 2: Sunday */}
+          <div className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-7 sm:p-9 space-y-6 flex flex-col justify-between border-t-4 border-t-emerald-500">
+            <div className="space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                  Domenica 24 Gennaio &bull; 09:00 – 16:30 / 17:00
+                </span>
+                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
+                  Laboratorio
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-bold text-[var(--text-main)]">
+                  Progettare con il Metodo in 6 Fasi
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5 leading-relaxed">
+                  <em>Design Before Game</em>: esattamente la metodologia raccontata nei video qui sopra,
+                  applicata dal vivo ai progetti portati dai partecipanti con supervisione 1-a-1.
+                </p>
+              </div>
+
+              <ol className="space-y-3 text-xs sm:text-sm text-[var(--text-muted)]">
+                {[
+                  {
+                    n: "1",
+                    title: "Analisi del contesto:",
+                    desc: "vincoli forti, barriere reali e limiti strutturali prima di pensare alle meccaniche.",
+                  },
+                  {
+                    n: "2",
+                    title: "Obiettivo & Baseline:",
+                    desc: "definire indicatori osservabili di cambiamento, non intenzioni vaghe.",
+                  },
+                  {
+                    n: "3",
+                    title: "Processo di cambiamento:",
+                    desc: "come evolvono i modelli mentali («quello che so non basta»).",
+                  },
+                  {
+                    n: "4",
+                    title: "Feedback & Core Game Loop:",
+                    desc: "incentivi coerenti, cicli decisionali e nested loops.",
+                  },
+                  {
+                    n: "5",
+                    title: "Il gioco intero:",
+                    desc: "gli 8 pattern di feedback, obiettivo lusorio e prospettiva alterata.",
+                  },
+                  {
+                    n: "6",
+                    title: "Debriefing & Valutazione:",
+                    desc: "conduzione, lettura delle mosse e verifica dell'apprendimento.",
+                  },
+                ].map((step) => (
+                  <li key={step.n} className="flex items-start space-x-3">
+                    <span className="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {step.n}
+                    </span>
+                    <span className="leading-relaxed">
+                      <strong className="text-[var(--text-main)]">{step.title}</strong> {step.desc}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/25 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed flex items-start gap-2.5">
+                <Layers className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-[var(--text-main)]">Co-Design, Playtesting incrociato e Supervisione 1-a-1:</strong>{" "}
+                  puoi portare un workshop, un&apos;attività formativa, un prototipo o un&apos;idea ancora
+                  embrionale e lavorarci direttamente con il supporto di Alan Mattiassi.
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[var(--border-color)] text-xs text-[var(--text-subtle)] flex items-center justify-between">
+              <span className="flex items-center space-x-2">
+                <Utensils className="w-4 h-4 text-emerald-500" />
+                <span>Pranzo e coffee break inclusi.</span>
+              </span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                Chiusura ore 16:30 / 17:00
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Scientific Roots & Clear Expectations (What this is NOT) */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-8 space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left: What this is NOT (5 cols) */}
+          <div className="lg:col-span-5 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 sm:p-8 space-y-5 flex flex-col justify-center">
+            <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
+              Cosa <span className="text-rose-500 dark:text-rose-400 font-black">NON</span> è questo corso
+            </h2>
+            <ul className="space-y-3 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+              <li className="flex items-start space-x-2.5">
+                <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0 mt-0.5">
+                  <X className="w-3 h-3 stroke-[2.5]" />
+                </span>
+                <span>
+                  <strong className="text-[var(--text-main)]">Non è solo teoria:</strong> si analizzano casi
+                  reali, si gioca in modo critico e si progetta sul campo.
+                </span>
+              </li>
+              <li className="flex items-start space-x-2.5">
+                <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0 mt-0.5">
+                  <X className="w-3 h-3 stroke-[2.5]" />
+                </span>
+                <span>
+                  <strong className="text-[var(--text-main)]">Non è gamification cosmetica:</strong> niente
+                  ricette preconfezionate a punti e classifiche.
+                </span>
+              </li>
+              <li className="flex items-start space-x-2.5">
+                <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0 mt-0.5">
+                  <X className="w-3 h-3 stroke-[2.5]" />
+                </span>
+                <span>
+                  <strong className="text-[var(--text-main)]">Non è per chi vuole «solo far divertire»:</strong>{" "}
+                  è il primo preconcetto che smonteremo insieme.
+                </span>
+              </li>
+              <li className="flex items-start space-x-2.5">
+                <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0 mt-0.5">
+                  <X className="w-3 h-3 stroke-[2.5]" />
+                </span>
+                <span>
+                  <strong className="text-[var(--text-main)]">Non richiede di essere «esperti di giochi»:</strong>{" "}
+                  come raccontano i partecipanti del CSV, il metodo funziona sia per chi parte da zero sia per
+                  chi gioca da sempre.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Right: Scientific Foundation (7 cols) */}
+          <div className="lg:col-span-7 rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
+              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                <BookOpen className="w-4 h-4" />
+                <span>Le basi scientifiche del percorso</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-main)] leading-snug">
+                La prima formazione integrata con il volume &ldquo;Psicologia del Gioco&rdquo; (Hogrefe)
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                Questa Masterclass nasce in diretta continuità con la pubblicazione della{" "}
+                <Link
+                  href="/framework-psicologia-del-gioco"
+                  className="text-sky-600 dark:text-sky-400 font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity"
+                >
+                  teoria unificante della psicologia del gioco
+                </Link>{" "}
+                (<em>Canadian Journal of Experimental Psychology / APA</em>) e con il{" "}
+                <Link
+                  href="/libro-psicologia-del-gioco"
+                  className="text-sky-600 dark:text-sky-400 font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity"
+                >
+                  volume collettivo di riferimento
+                </Link>{" "}
+                edito da <strong>Hogrefe</strong>. Ogni strumento che useremo in aula poggia su evidenze
+                empiriche e ricerca sul campo — tradotte in pratica operativa.
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-[var(--border-color)] flex flex-wrap items-center gap-4 text-xs font-semibold">
               <Link
                 href="/libro-psicologia-del-gioco"
                 className="inline-flex items-center space-x-1.5 text-sky-600 dark:text-sky-400 hover:underline"
               >
-                <span>Scheda del Libro &ldquo;Psicologia del Gioco&rdquo;</span>
+                <span>Scopri il volume &ldquo;Psicologia del Gioco&rdquo;</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <span className="text-[var(--text-subtle)]">&bull;</span>
@@ -214,423 +477,190 @@ export default function MasterclassPage() {
                 href="/framework-psicologia-del-gioco"
                 className="inline-flex items-center space-x-1.5 text-sky-600 dark:text-sky-400 hover:underline"
               >
-                <span>Il Paper sul Framework Teorico</span>
+                <span>Leggi il framework teorico</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
         </div>
-
-        {/* Questa formazione NON è il classico corso */}
-        <div className="text-center space-y-5 max-w-2xl mx-auto pt-10 sm:pt-14 pb-2">
-          <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)] text-center">
-            Questa formazione <span className="text-rose-500 dark:text-rose-400 font-black">NON</span> è il classico corso:
-          </h2>
-
-          <ul className="inline-flex flex-col space-y-2.5 sm:space-y-3 text-sm sm:text-base leading-relaxed text-[var(--text-muted)] text-left">
-            <li className="flex items-start space-x-3">
-              <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-500 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
-                <X className="w-3.5 h-3.5 stroke-[2.5]" />
-              </span>
-              <span>
-                <strong className="text-[var(--text-main)] font-bold">NON è solo nozionistica:</strong>{" "}
-                ci saranno molti momenti applicativi
-              </span>
-            </li>
-
-            <li className="flex items-start space-x-3">
-              <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-500 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
-                <X className="w-3.5 h-3.5 stroke-[2.5]" />
-              </span>
-              <span>
-                <strong className="text-[var(--text-main)] font-bold">NON si limita ad una banale gamification:</strong>{" "}
-                andremo ben oltre
-              </span>
-            </li>
-
-            <li className="flex items-start space-x-3">
-              <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-500 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
-                <X className="w-3.5 h-3.5 stroke-[2.5]" />
-              </span>
-              <span>
-                <strong className="text-[var(--text-main)] font-bold">NON è per chi vuole solo far divertire:</strong>{" "}
-                questo sarà il primo preconcetto che scardineremo
-              </span>
-            </li>
-
-            <li className="flex items-start space-x-3">
-              <span className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-500 dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
-                <X className="w-3.5 h-3.5 stroke-[2.5]" />
-              </span>
-              <span>
-                <strong className="text-[var(--text-main)] font-bold">NON è superficiale:</strong>{" "}
-                ci addentreremo in profondità nella psicologia dell&apos;esperienza gameful
-              </span>
-            </li>
-          </ul>
-        </div>
       </section>
 
-      {/* 3. The Core Challenge: Beyond Superficial Gamification */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-8 space-y-8">
-        <div className="text-center space-y-2 max-w-3xl mx-auto">
-          <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">
-            IL NODO METODOLOGICO
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-main)]">
-            Oltre l&apos;illusione della &ldquo;Gamification a Punti e Badge&rdquo;
-          </h2>
-          <p className="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
-            In azienda, in aula o in consulenza, molti tentano di usare il gioco. Pochi riescono a produrre
-            una reale trasformazione nei comportamenti o nei processi decisionali. Ecco dove si annidano i fallimenti più frequenti:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center font-bold">
-              01
-            </div>
-            <h3 className="text-lg font-bold text-[var(--text-main)]">L&apos;Inganno dei Punti</h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Aggiungere una classifica a un compito noioso non lo rende significativo. L&apos;ingaggio estrinseco
-              svanisce in fretta. La vera motivazione poggia sulla soddisfazione di bisogni innati:
-              autonomia, competenza e senso di padronanza.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold">
-              02
-            </div>
-            <h3 className="text-lg font-bold text-[var(--text-main)]">Il Costo dell&apos;Intuito</h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Progettare giochi o workshop basandosi solo su cosa &ldquo;sembra divertente&rdquo; crea carichi cognitivi
-              sbilanciati, fallimenti non protetti e messaggi parassiti che danneggiano il clima di gruppo o gli obiettivi formativi.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/30 text-sky-400 flex items-center justify-center font-bold">
-              03
-            </div>
-            <h3 className="text-lg font-bold text-[var(--text-main)]">L&apos;Assenza di Debriefing</h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              L&apos;apprendimento non si genera nell&apos;attività in sé, ma nella rielaborazione successiva. Senza
-              un&apos;architettura epistemologica di debriefing e retorica procedurale, il gioco resta una parentesi ricreativa senza impatto.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. The 2-Day Architecture */}
-      <section id="programma" className="max-w-5xl mx-auto px-4 sm:px-8 space-y-12">
-        <div className="text-center space-y-2 max-w-3xl mx-auto">
-          <div className="text-xs font-bold text-sky-400 uppercase tracking-wider">
-            IL PROGRAMMA DEL WEEKEND
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-main)]">
-            Due Giornate Intensive
-          </h2>
-          <p className="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
-            Un percorso intensivo strutturato per accompagnarti dalla comprensione profonda dei meccanismi mentali
-            fino all&apos;applicazione pratica supervisionata sui tuoi progetti professionali.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-          {/* Day 1: Saturday */}
-          <div className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-8 sm:p-10 space-y-6 flex flex-col justify-between border-t-4 border-t-sky-400">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 text-xs font-bold uppercase tracking-wider">
-                  SABATO &bull; 09:30 - 18:30
-                </span>
-                <span className="text-xs text-[var(--text-subtle)]">Full Day Immersivo</span>
-              </div>
-
-              <h3 className="text-2xl font-bold text-[var(--text-main)]">
-                Capire la Mente che Gioca
-              </h3>
-
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[var(--text-muted)]">
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Oltre la gamification superficiale</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Evoluzione del gioco &amp; <em>Safe Failure</em></span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-[var(--text-main)]">Obiettivi lusori</strong> &amp;{" "}
-                    <strong className="text-[var(--text-main)]">Atteggiamento lusorio</strong>
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>
-                    Il modello del <strong className="text-[var(--text-main)]"><em>Gameful State</em></strong> (4 dimensioni)
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Confine Sé / Ruolo &amp; setting protetto</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Neurobiologia del gioco, dopamina &amp; curiosità</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Cooperazione vs. competizione nel cervello</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-[var(--text-main)]">Agency vs. Controllo</strong> &amp; motivazione profonda
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Profili motivazionali validati (oltre gli stereotipi)</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Funzioni esecutive &amp; carico cognitivo</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Decision-making, bias &amp; pensiero strategico</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Ergonomia cognitiva: analogico, digitale e aula</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Decodifica ecologica di casi reali</span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-[var(--text-main)]">Retorica procedurale</strong> &amp; messaggi parassiti
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <span>Psicologia del debriefing &amp; trasferimento</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="pt-4 border-t border-[var(--border-color)] text-xs text-[var(--text-subtle)] flex items-center space-x-2">
-              <Utensils className="w-4 h-4 text-sky-400" />
-              <span>Pranzo e coffee break continui inclusi.</span>
-            </div>
-          </div>
-
-          {/* Day 2: Sunday */}
-          <div className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-8 sm:p-10 space-y-6 flex flex-col justify-between border-t-4 border-t-emerald-400">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-                  DOMENICA &bull; 09:00 - 16:30 / 17:00
-                </span>
-                <span className="text-xs text-emerald-400 font-semibold">Laboratorio Applicato</span>
-              </div>
-
-              <h3 className="text-2xl font-bold text-[var(--text-main)]">
-                Progettare con il Metodo in 6 Fasi
-              </h3>
-
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                <em>Design Before Game</em>: un&apos;intera giornata applicativa sui progetti reali dei partecipanti con la supervisione 1-a-1 di Alan Mattiassi.
-              </p>
-
-              <ul className="space-y-3 text-xs sm:text-sm text-[var(--text-muted)]">
-                <li className="flex items-start space-x-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    1
-                  </span>
-                  <span>
-                    <strong className="text-[var(--text-main)]">Analisi del contesto:</strong> vincoli forti, barriere e limiti strutturali
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    2
-                  </span>
-                  <span>
-                    <strong className="text-[var(--text-main)]">Obiettivo &amp; Baseline:</strong> indicatori osservabili di cambiamento
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    3
-                  </span>
-                  <span>
-                    <strong className="text-[var(--text-main)]">Processo di cambiamento:</strong> evoluzione dei modelli mentali (<em>&ldquo;Quello che so non basta&rdquo;</em>)
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    4
-                  </span>
-                  <span>
-                    <strong className="text-[var(--text-main)]">Feedback &amp; Core Game Loop:</strong> incentivi, coerenza e <em>nested loops</em>
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    5
-                  </span>
-                  <span>
-                    <strong className="text-[var(--text-main)]">Il gioco intero:</strong> gli 8 pattern di feedback, <strong className="text-[var(--text-main)]">obiettivo lusorio</strong> e prospettiva alterata
-                  </span>
-                </li>
-                <li className="flex items-start space-x-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    6
-                  </span>
-                  <span>
-                    <strong className="text-[var(--text-main)]">Debriefing &amp; Valutazione:</strong> modalità di conduzione ed evidenze di apprendimento
-                  </span>
-                </li>
-              </ul>
-
-              <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-emerald-500/25 text-xs sm:text-sm text-[var(--text-muted)]">
-                <strong className="text-[var(--text-main)]">Co-Design, Playtesting incrociato &amp; Supervisione 1-a-1</strong> sui progetti reali portati dai partecipanti.
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-[var(--border-color)] text-xs text-[var(--text-subtle)] flex items-center justify-between">
-              <span className="flex items-center space-x-2">
-                <Utensils className="w-4 h-4 text-emerald-400" />
-                <span>Pranzo e coffee break inclusi.</span>
-              </span>
-              <span className="text-emerald-400 font-semibold">Chiusura ore 16:30</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Target Audience */}
+      {/* 6. Target Audience — Framed Through Real Questions */}
       <section className="max-w-5xl mx-auto px-4 sm:px-8 space-y-8">
         <div className="text-center space-y-2 max-w-2xl mx-auto">
-          <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
-            A CHI SI RIVOLGE
+          <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+            CHI TROVERAI IN AULA
           </div>
-          <h2 className="text-3xl font-extrabold text-[var(--text-main)]">
-            Progettata per Professionisti che Lavorano con le Persone
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-main)]">
+            Quattro sguardi professionali attorno allo stesso tavolo
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             {
-              title: "Formatori & HR Specialist",
-              desc: "Per progettare workshop esperienziali d'impatto e padroneggiare debriefing capaci di incidere sui comportamenti organizzativi.",
+              title: "Formatori & HR",
+              question: "«Come trasformo un'attività d'aula in un cambiamento osservabile?»",
+              desc: "Per progettare workshop esperienziali solidi e debriefing che incidono davvero sui comportamenti organizzativi.",
             },
             {
               title: "Game Designer & Creator",
-              desc: "Per capire a fondo come i giocatori prendono decisioni, bilanciare l'incertezza e superare l'intuito con modelli cognitivi convalidati.",
+              question: "«Perché i giocatori non fanno mai quello che avevo previsto?»",
+              desc: "Per leggere i processi decisionali reali, bilanciare carico cognitivo e incertezza e superare il solo intuito.",
             },
             {
               title: "Consulenti & Coach",
-              desc: "Per diagnosticare dinamiche di leadership, gestione del conflitto e stili decisionali manageriali senza filtri sociali.",
+              question: "«Come faccio emergere dinamiche di leadership senza filtri sociali?»",
+              desc: "Per usare il setting ludico come specchio fedele di conflitti, delega e stili decisionali nei team.",
             },
             {
-              title: "Psicologi & Clinici",
-              desc: "Per comprendere le potenzialità del gioco come setting protetto e regolatore emotivo nel rigoroso rispetto dei confini deontologici.",
+              title: "Psicologi & Educatori",
+              question: "«Come uso il gioco come spazio protetto con rigore metodologico?»",
+              desc: "Per integrare le potenzialità cognitive ed emotive del gioco nel pieno rispetto dei confini professionali.",
             },
           ].map((card, i) => (
             <div
               key={i}
-              className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-5 space-y-2.5 hover:border-[var(--border-strong)] transition-all"
+              className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] p-5 space-y-3 hover:border-[var(--border-strong)] transition-all flex flex-col justify-between"
             >
-              <h4 className="font-bold text-[var(--text-main)] text-sm sm:text-base">{card.title}</h4>
-              <p className="text-xs text-[var(--text-muted)] leading-relaxed">{card.desc}</p>
+              <div className="space-y-2.5">
+                <h4 className="font-bold text-[var(--text-main)] text-sm sm:text-base">{card.title}</h4>
+                <p className="text-xs italic text-sky-600 dark:text-sky-400 leading-snug">
+                  {card.question}
+                </p>
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">{card.desc}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 6. Pricing & Transparent Model */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-8">
-        <div className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-8 sm:p-12 text-center space-y-8 shadow-xl">
-          <div className="space-y-2 max-w-xl mx-auto">
-            <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-bold tracking-wider uppercase border border-emerald-500/30">
-              TARIFFE SOSTENIBILI
-            </span>
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-main)]">
-              Investimento Trasparente
-            </h3>
+      {/* 7. Practical Details & Transparent Fee — Calm, Informative, No Hype */}
+      <section id="dettagli-pratici" className="max-w-4xl mx-auto px-4 sm:px-8 scroll-mt-24">
+        <div className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-color)] p-7 sm:p-11 space-y-8 shadow-lg">
+          <div className="text-center space-y-2 max-w-xl mx-auto">
+            <div className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              DETTAGLI PRATICI &amp; PARTECIPAZIONE
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-main)]">
+              Quando, dove e come partecipare
+            </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Un modello sostenibile pensato per permettere anche a chi viaggia da fuori regione di contenere
-              la spesa complessiva (corso, viaggio e soggiorno).
+              L&apos;edizione di gennaio 2027 è ufficialmente confermata. Il gruppo è volutamente piccolo
+              (massimo 18 persone) per garantire lavoro pratico e supervisione individuale sui progetti.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left max-w-3xl mx-auto">
-            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-amber-500/40 relative flex flex-col justify-between">
-              <div className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-xs uppercase shadow-sm">
-                Ultimi 6 Posti Pubblici
-              </div>
+          {/* Clean logistical grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+            <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-start gap-3">
+              <Calendar className="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs uppercase font-bold text-amber-700 dark:text-amber-400 mb-1">Iscrizione Singola</div>
-                <div className="flex items-baseline space-x-2">
-                  <div className="text-4xl font-extrabold text-[var(--text-main)]">750€</div>
+                <div className="font-bold text-[var(--text-main)]">23–24 Gennaio 2027</div>
+                <div className="text-xs text-[var(--text-muted)]">Sabato e Domenica (full-day)</div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-start gap-3">
+              <MapPin className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold text-[var(--text-main)]">Friuli (Udine / Pordenone)</div>
+                <div className="text-xs text-[var(--text-muted)]">Sede raggiungibile anche in treno</div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-start gap-3">
+              <Users className="w-4 h-4 text-teal-500 shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold text-[var(--text-main)]">Max 18 partecipanti</div>
+                <div className="text-xs text-[var(--text-muted)]">Ultimi 6 posti aperti al pubblico</div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-start gap-3">
+              <Utensils className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold text-[var(--text-main)]">2 pranzi e coffee break</div>
+                <div className="text-xs text-[var(--text-muted)]">Inclusi nella quota</div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-start gap-3">
+              <BookOpen className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold text-[var(--text-main)]">Materiali e supervisione</div>
+                <div className="text-xs text-[var(--text-muted)]">Dispense + co-design 1-a-1</div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold text-[var(--text-main)]">Edizione confermata</div>
+                <div className="text-xs text-[var(--text-muted)]">Puoi organizzare il viaggio con certezza</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Transparent Fee + B2B Box */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex flex-col justify-between space-y-3">
+              <div>
+                <div className="text-xs uppercase font-bold tracking-wider text-[var(--text-subtle)]">
+                  Quota di partecipazione
+                </div>
+                <div className="flex items-baseline space-x-2 mt-1">
+                  <span className="text-3xl sm:text-4xl font-black text-[var(--text-main)]">750€</span>
                   <span className="text-xs font-semibold text-[var(--text-subtle)]">esente IVA</span>
                 </div>
-                <p className="text-xs text-[var(--text-muted)] mt-3 leading-relaxed">
-                  Edizione ufficialmente confermata (max 18 partecipanti totali). Include le due giornate intensive, laboratorio di co-design con supervisione 1-a-1, materiali operativi e catering completo (2 pranzi + coffee break continui).
+                <p className="text-xs text-[var(--text-muted)] mt-2.5 leading-relaxed">
+                  Quota pensata per rimanere sostenibile anche per chi viaggia da fuori regione.
+                  Comprende entrambe le giornate, il laboratorio di co-design con supervisione 1-a-1,
+                  materiali operativi e 2 pranzi + coffee break.
                 </p>
               </div>
-              <p className="text-[11px] text-[var(--text-subtle)] mt-4 pt-3 border-t border-[var(--border-color)]">
-                Prezzo finito omnicomprensivo, senza costi nascosti.
+              <p className="text-[11px] text-[var(--text-subtle)] pt-3 border-t border-[var(--border-color)]">
+                Prezzo finito omnicomprensivo, senza costi aggiuntivi.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-sky-500/40 relative flex flex-col justify-between">
-              <div className="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-bold text-xs uppercase shadow-sm">
-                Budget Formazione 2026
-              </div>
+            <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] flex flex-col justify-between space-y-3">
               <div>
-                <div className="text-xs uppercase font-bold text-sky-600 dark:text-sky-400 mb-1">Aziende, Team &amp; P.IVA</div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-[var(--text-main)] leading-tight pt-1">
-                  Fattura entro il 31/12
+                <div className="inline-flex items-center space-x-1.5 text-xs uppercase font-bold tracking-wider text-sky-600 dark:text-sky-400">
+                  <Building2 className="w-3.5 h-3.5" />
+                  <span>Aziende, Team &amp; P.IVA</span>
                 </div>
-                <p className="text-xs text-[var(--text-muted)] mt-3 leading-relaxed">
-                  Possibilità di emettere <strong>fattura immediata su esercizio 2026</strong> (esente IVA) per partecipare a gennaio 2027. Disponibili inoltre <strong>pacchetti team dedicati</strong> per 2 o più colleghi e slot di Partnership aziendale.
+                <div className="text-lg sm:text-xl font-bold text-[var(--text-main)] mt-1.5">
+                  Fatturazione su budget 2026 &amp; pacchetti team
+                </div>
+                <p className="text-xs text-[var(--text-muted)] mt-2 leading-relaxed">
+                  Per aziende e professionisti con P.IVA è possibile richiedere l&apos;emissione della
+                  fattura entro il <strong>31 dicembre 2026</strong> (esente IVA) per partecipare a
+                  gennaio 2027, oppure concordare quote dedicate per 2 o più colleghi.
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[var(--border-color)]">
+              <div className="pt-3 border-t border-[var(--border-color)]">
                 <a
-                  href="mailto:alan.mattiassi@gmail.com?subject=Iscrizione%20Aziendale%20%2F%20Budget%202026%20-%20Masterclass%20Psicologia%20del%20Gioco"
-                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline underline-offset-4 transition-colors"
+                  href="mailto:alan.mattiassi@gmail.com?subject=Informazioni%20Masterclass%20Psicologia%20del%20Gioco"
+                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline underline-offset-4"
                 >
-                  <span>Richiedi fatturazione 2026 o pacchetto team &rarr;</span>
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>Scrivimi per domande o iscrizioni aziendali &rarr;</span>
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Nota Location & Conferma */}
-          <div className="mt-6 max-w-3xl mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 sm:p-5 text-left text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed flex items-start space-x-3">
-            <MapPin className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-            <div>
-              <strong className="text-[var(--text-main)]">Edizione confermata &amp; scelta della sede:</strong>{" "}
-              l&apos;aula di Gennaio 2027 è ufficialmente confermata, consentendoti di pianificare viaggio e soggiorno con piena serenità. Stiamo definendo la sede definitiva tra le location più curate dell&apos;area Udine/Pordenone (facilmente raggiungibili anche in treno) e comunicheremo l&apos;indirizzo esatto e le convenzioni alberghiere direttamente agli iscritti.
-            </div>
-          </div>
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed text-center max-w-2xl mx-auto">
+            Stiamo definendo la sede definitiva tra le location più curate dell&apos;area Udine/Pordenone
+            (comodamente raggiungibili in treno) e comunicheremo indirizzo esatto e convenzioni alberghiere
+            direttamente agli iscritti.
+          </p>
         </div>
       </section>
 
-      {/* 7. Interactive Form Section */}
-      <section id="iscrizione" className="max-w-4xl mx-auto px-4 sm:px-8 space-y-8 relative">
+      {/* 8. Registration & Waitlist Form */}
+      <section id="iscrizione" className="max-w-4xl mx-auto px-4 sm:px-8 space-y-8 relative scroll-mt-24">
         <span id="priority-list" className="absolute -top-24 pointer-events-none" />
         <MasterclassPriorityForm />
       </section>
