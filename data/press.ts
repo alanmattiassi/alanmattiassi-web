@@ -13,6 +13,18 @@ export interface PressItem {
 
 export const pressItems: PressItem[] = [
   {
+    id: "PRESS-18",
+    data: "2026-12-18",
+    anno: 2026,
+    titolo: "Con ‘Let's Go! Story&Play’, la storia di Gorizia diventa un gioco",
+    testata: "Il Goriziano",
+    url: "https://www.ilgoriziano.it/articolo/con-lets-go-storyplay-la-storia-di-gorizia-diventa-un-gioco-18-dicembre-2026",
+    estratto: "Nel progetto 'Let's Go! Story&Play' promosso dal Comune di Gorizia con il contributo della Regione FVG, lo psicologo Alan Mattiassi ha progettato l'Edu-Larp cooperativo 'Convergenza: il miracolo della feritoia', portando gli studenti a immedesimarsi nei personaggi e nei contesti storici della città.",
+    tipologia: "articolo",
+    tag: "Edu-Larp & Didattica",
+    highlight: true,
+  },
+  {
     id: "PRESS-17",
     data: "2026-12-17",
     anno: 2026,
