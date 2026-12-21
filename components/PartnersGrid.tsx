@@ -77,13 +77,13 @@ export default function PartnersGrid() {
               title={partner.description ? `${partner.name} — ${partner.description}` : partner.name}
               className="group p-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-color)] hover:border-[var(--border-strong)] transition-all flex flex-col items-center text-center justify-between space-y-3"
             >
-              <div className="w-16 h-16 sm:w-20 sm:h-20 relative flex items-center justify-center p-2 rounded-lg bg-white/95 border border-slate-200/70 shadow-sm group-hover:scale-105 transition-transform">
+              <div className="partner-logo-badge w-16 h-16 sm:w-20 sm:h-20 relative flex items-center justify-center p-2 rounded-lg border shadow-sm group-hover:scale-105">
                 <Image
                   src={partner.logo}
                   alt={partner.name}
                   width={70}
                   height={70}
-                  className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                  className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0"
                 />
               </div>
 

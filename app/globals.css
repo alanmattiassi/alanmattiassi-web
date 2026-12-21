@@ -1216,3 +1216,47 @@ html[data-theme] button.theme-preview-card[data-preview-theme="light-vibrant"] .
 .animate-red-flash {
   animation: redFlashPulse 0.45s ease-out forwards;
 }
+
+/* ==========================================================================
+   PARTNER LOGO BADGES (CARD-TINTED IN DARK THEMES, SMOOTH SYNCED HOVER)
+   ========================================================================== */
+.partner-logo-badge {
+  isolation: isolate;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(226, 232, 240, 0.7);
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.partner-logo-badge img {
+  transition:
+    filter 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark-neon"] .partner-logo-badge {
+  background-color: #6a81a0;
+  border-color: rgba(148, 178, 214, 0.28);
+}
+
+html[data-theme="dark-elegant"] .partner-logo-badge {
+  background-color: #73758b;
+  border-color: rgba(180, 182, 210, 0.25);
+}
+
+html[data-theme^="dark-"] .partner-logo-badge img {
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+html[data-theme^="dark-"] .group:hover .partner-logo-badge {
+  background-color: #ffffff;
+  border-color: rgba(226, 232, 240, 0.9);
+}
+
+html[data-theme^="dark-"] .group:hover .partner-logo-badge img {
+  opacity: 1;
+}
