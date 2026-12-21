@@ -79,6 +79,12 @@ export const partners: Partner[] = [
     "description": "Formazione professionale, aggiornamento docenti e metodologie ludiche nell'istruzione tecnica"
   },
   {
+    "name": "Fondazione \"I Lincei per la Scuola\"",
+    "category": "Education & Scuole",
+    "logo": "/images/fondazione-lincei-scuola.png",
+    "description": "Formazione e aggiornamento docenti promossi dall'Accademia Nazionale dei Lincei per la didattica innovativa"
+  },
+  {
     "name": "Redrim",
     "category": "Aziende & Consulenza",
     "logo": "/images/redrim.png",
