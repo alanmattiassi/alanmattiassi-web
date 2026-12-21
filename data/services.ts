@@ -157,7 +157,7 @@ export const services: Service[] = [
     longDesc: "Con oltre 10 anni di ricerca sperimentale e ruoli apicali nel Game Science Research Center (IMT Lucca), sviluppiamo scale di misurazione validate e conduciamo studi su campioni internazionali (PSA, Nature Human Behaviour, Canadian Journal of Exp. Psychology).",
     benefits: [
       "Modello mcSQ per la misurazione del quoziente strategico",
-      "H-Index Scopus: 8 con oltre 245 citazioni internazionali",
+      "H-Index Scopus: 9 con 288 citazioni internazionali",
       "Network di ricerca con atenei in Italia, Europa e Americhe",
       "Supervisione metodologica per tesi e paper accademici"
     ],
@@ -168,7 +168,7 @@ export const services: Service[] = [
     longDescEn: "With over a decade of experimental research and lead roles at the Game Science Research Center (IMT Lucca), we engineer validated psychometric scales and conduct multi-lab international investigations (PSA, Nature Human Behaviour, Canadian Journal of Experimental Psychology).",
     benefitsEn: [
       "mcSQ framework for quantifying strategic problem-solving competence",
-      "Scopus H-Index 8 with over 245+ international citations",
+      "Scopus H-Index 9 with 288 international citations",
       "Global collaborative research network across Europe and the Americas",
       "Methodological supervision for academic dissertations and journal articles"
     ],

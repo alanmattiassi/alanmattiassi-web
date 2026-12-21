@@ -30,8 +30,8 @@ export default function StatRibbon() {
       color: "from-indigo-400 to-purple-500",
     },
     {
-      value: "H-Index 8",
-      label: "Scopus #245+ Citations",
+      value: "H-Index 9",
+      label: "Scopus #288 Citations",
       detail: isEn ? "International peer-reviewed research" : "Ricerca peer-reviewed internazionale",
       icon: TrendingUp,
       color: "from-amber-400 to-orange-500",

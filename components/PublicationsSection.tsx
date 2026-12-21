@@ -45,7 +45,7 @@ export default function PublicationsSection() {
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <span className="text-[var(--border-strong)] mx-2">&bull;</span>
-            <span className="text-[var(--text-main)] font-medium">H-Index (Scopus): 8 &bull; Citations #245+</span>
+            <span className="text-[var(--text-main)] font-medium">H-Index (Scopus): 9 &bull; Citations #288</span>
           </p>
         </div>
 

@@ -198,9 +198,9 @@ export default function AboutPage() {
             </div>
 
             <div className="p-6 rounded-2xl bg-[var(--bg-card-subtle)] border border-[var(--border-color)]">
-              <div className="text-3xl sm:text-4xl font-extrabold text-sky-400">H-Index 8</div>
+              <div className="text-3xl sm:text-4xl font-extrabold text-sky-400">H-Index 9</div>
               <div className="text-xs text-[var(--text-muted)] mt-2 font-medium">
-                Scopus Score con oltre 245 citazioni scientifiche internazionali
+                Scopus Score con 288 citazioni scientifiche internazionali
               </div>
             </div>
 
